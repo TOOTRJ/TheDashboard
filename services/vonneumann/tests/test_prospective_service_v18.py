@@ -17,7 +17,7 @@ with deny_network():
     from vonneumann.core.prospective_capacity import NORMAL_LIMIT_BYTES, MAX_ITERATION_BYTES
     from vonneumann.core.prospective_recovery import RecoveryPolicy
     from vonneumann.core.prospective_runtime import ProspectiveRuntime, RuntimeRefused, RuntimePending, JournalClosing
-    from vonneumann.core.prospective_terminal import prepare_rescue
+    from vonneumann.core.prospective_terminal import prepare_rescue, TerminalBundle
     from vonneumann.research.prospective_ga_v3_policy import V3Config
     from vonneumann.server.prospective_service import ProspectivePaperService, SourceBatch
     from vonneumann.server.prospective_source_feed import ProspectiveSourceFeed
@@ -366,6 +366,80 @@ class V18SeededServiceTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual((self.journal.calls['prepare'], self.journal.calls['apply']), (1, 1))
         self.assertEqual(len(self.journal.rows), len(self.fixture['entries']))
         self.assertEqual(service.runtime.state.to_dict()['positions'], self.original_positions)
+
+    async def test_applied_head_requires_exact_terminal_original_get_before_state_publication(self):
+        # Ordinary storage/readback fault adapters: this does NOT claim an
+        # induced PostgreSQL trigger failure or privileged native exploit.
+        for fault in ('missing', 'different_original', 'unavailable', 'cancelled'):
+            with self.subTest(fault=fault):
+                self.journal = NativeJournal(self.fixture['entries'])
+                rescue = prepare_rescue(self.fixture['runtime'], inputs_for_mark(self.fresh,
+                    serial=1500, generation=1, offset=1_000_000))
+                self.journal.rescue = {'head_sequence': len(self.journal.rows),
+                    'head_sha256': self.journal.rows[-1].sha256,'wire':rescue.wire,'sha256':rescue.sha256}
+                self.journal.accounted += len(rescue.wire)+512
+                service = await self.service(restored=True)
+                before_state, before_sequence = service.runtime.state, service.runtime.sequence
+                original_get = self.journal.get
+                async def faulty_get(command, mode=fault):
+                    record = self.journal.closing
+                    if record is not None and record['phase'] == 'applied':
+                        expected = TerminalBundle(record['bundle_wire']).entries[-1]
+                        if command == expected.to_dict()['command_id']:
+                            if mode == 'missing': return None
+                            if mode == 'different_original': return self.fixture['entries'][0]
+                            if mode == 'cancelled': raise asyncio.CancelledError()
+                            raise TimeoutError()
+                    return await original_get(command)
+                self.journal.get = faulty_get
+                request = str(uuid4())
+                await service.stop(OWNER, request); await service._task
+                status = await service.status(OWNER)
+                self.assertEqual(status['phase'], 'pending')
+                self.assertTrue(status['requires_reconciliation'])
+                self.assertIs(service.runtime.state, before_state)
+                self.assertEqual(service.runtime.sequence, before_sequence)
+                original = await self.journal.get_closing()
+                self.assertEqual(original['request_id'], request)
+                self.assertEqual((self.journal.calls['prepare'],self.journal.calls['apply']), (1,1))
+                self.assertIsNone(service._automatic_close_id)
+                self.assertEqual(len(self.journal.controls),1)
+                self.journal.get = original_get
+                await service.stop(OWNER, request); await service._task
+                self.assertEqual((await service.status(OWNER))['phase'],'stopped')
+                self.assertEqual((self.journal.calls['prepare'],self.journal.calls['apply']), (1,1))
+                self.assertEqual((await self.journal.get_closing())['bundle_wire'], original['bundle_wire'])
+                self.assertIsNone(service._automatic_close_id)
+                self.assertEqual(service.runtime.state.to_dict()['positions'], self.original_positions)
+
+    async def test_repeated_empty_original_scan_cannot_publish_an_ahead_applied_head(self):
+        service = await self.service(restored=True)
+        original_apply, actual_head = self.journal.apply_terminal, self.journal.head
+        phantom = {}
+        async def head():
+            return phantom if phantom else await actual_head()
+        async def applied_without_original(request,digest):
+            result = await original_apply(request,digest)
+            phantom.update(await actual_head())
+            missing = self.journal.rows.pop()
+            self.journal.by_id.pop(missing.to_dict()['command_id'])
+            return result
+        self.journal.apply_terminal, self.journal.head = applied_without_original, head
+        before_state, before_sequence = service.runtime.state, service.runtime.sequence
+        request = str(uuid4())
+        await service.stop(OWNER,request); await service._task
+        self.assertEqual((await service.status(OWNER))['phase'],'pending')
+        self.assertIs(service.runtime.state,before_state)
+        original = await self.journal.get_closing()
+        scans = self.journal.calls['scan']
+        await service.stop(OWNER,request); await service._task
+        self.assertEqual((await service.status(OWNER))['phase'],'pending')
+        self.assertIs(service.runtime.state,before_state)
+        self.assertEqual(service.runtime.sequence,before_sequence)
+        self.assertLessEqual(self.journal.calls['scan']-scans, 4)
+        self.assertEqual((self.journal.calls['prepare'],self.journal.calls['apply']), (1,1))
+        self.assertEqual((await self.journal.get_closing())['bundle_wire'], original['bundle_wire'])
+        self.assertIsNone(service._automatic_close_id)
 
     async def test_recovery_page_limit_stops_reads_and_hides_verified_but_incomplete_prefix(self):
         original = self.journal.scan

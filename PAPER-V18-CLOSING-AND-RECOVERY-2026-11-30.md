@@ -35,6 +35,15 @@ protocol/body/scope proof. Generic missing readback does not prove exclusion.
 
 Initialized closure uses **one exact cached Stop**. It independently replays that
 original against the verified frozen prefix before publishing the applied state.
+Original-bearing native inserts require a returned row; the terminal row must
+match the exact intended scope, identity, sequence, hash and bytes. The service
+also independently fetches every terminal original before publishing `stopped`,
+including during cold or remote-prefix recovery. Applied metadata and a matching
+head alone cannot substitute for the retained entry. Missing, changed, failed or
+cancelled readback preserves the original pending intent, bundle and submission
+latches. A stable ahead-head with no original cannot spin into a successful
+recovery. Functional journal-fault regressions cover these application outcomes;
+no privileged schema-fault experiment is claimed as executed.
 Head-zero terminal closure uses an empty bundle. An ordinary pre-seeding owner
 Stop remains resumable only when no permanent closing intent is outstanding.
 Legacy initialized heads without a rescue remain readable but cannot resume.
@@ -116,6 +125,11 @@ checkpoint import, pickle, or state-mirror cast is enabled by this release.
 - The composed frontend passes 498 cases. Status distinguishes resumable warmup
   Stop from permanent closing, preserves original retries and owner isolation,
   reports the paper data budget, and calls the displayed epoch a search epoch.
+- An actual hosted ordinary shard used 1,377 of its 1,500-second phase limit.
+  The complete 21-case protocol-18 service module moves to ordinary shard 1;
+  every test, original repetition and existing deadline is retained. The real
+  discovery Counter and all unrelated assignments are checked independently.
+  The corrected source still requires all eight actual CI jobs to pass.
 - Public health adds a bounded boot-time fingerprint of public runtime source,
   UID, Python version and process nonce. It reads no environment values. This is
   a source observation, not remote attestation or proof of model acceptance.

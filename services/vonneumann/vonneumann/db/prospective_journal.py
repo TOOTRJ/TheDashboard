@@ -24,7 +24,7 @@ HOST = 'db.fxpxsciltakyypunglzr.supabase.co'
 MAX_REPLY = 32 * 1024 * 1024
 # Exact maintained forward18 body; validated independently of a server-supplied
 # version. Update only with a reviewed forward source and native contract tests.
-RPC_BODY_SHA256 = '182319e926c3aa7eb343802aee38fec610354d167de647f1c41923f877a54710'
+RPC_BODY_SHA256 = '68b4e05da3ca906562687318578978d167af8c7ba24df6dff1f9c80156e9d60a'
 PROTOCOL = 18
 MAX_TERMINAL_BUNDLE = 1_400_000
 

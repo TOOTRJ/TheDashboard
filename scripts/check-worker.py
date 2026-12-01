@@ -33,6 +33,11 @@ HEAVY_MODULE_SHARDS = {
     # shard 3 without remapping any other module or changing cases/deadlines.
     "tests.test_prospective_ga_v3_model": 3,
     "tests.test_source_admission_v3": 3,
+    # Run46587196544's ordinary2 used1377/1500s. Its complete19-case service18
+    # block spans191s between first/last completions (259s from its predecessor,
+    # including setup). Move this whole defining module to ordinary1; retain
+    # every case, alias segment and deadline. The next hosted run must pass.
+    "tests.test_prospective_service_v18": 1,
     "tests.test_provider_ga_components": 1,
     "tests.test_portable_ga_model": 2,
     "tests.test_ga_active_model": 2,

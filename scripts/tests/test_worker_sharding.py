@@ -152,6 +152,7 @@ class WorkerShardingTests(unittest.TestCase):
         expected_hints = {
             'tests.test_prospective_ga_v3_model': 3,
             'tests.test_source_admission_v3': 3,
+            'tests.test_prospective_service_v18': 1,
             'tests.test_provider_ga_components': 1,
             'tests.test_portable_ga_model': 2,
             'tests.test_ga_active_model': 2,
@@ -169,6 +170,32 @@ class WorkerShardingTests(unittest.TestCase):
             with self.subTest(module=module):
                 self.assertEqual(worker.module_shard(module), expected)
                 self.assertIn(worker.module_shard(module), (1, 2))
+        # The service module moves cohesively; the real discovered case multiset
+        # and every unrelated assignment remain exactly the previous partition.
+        moved = 'tests.test_prospective_service_v18'
+        original = tuple(worker.flatten_tests(worker.discover_suite('offline')))
+        with patch.object(worker, 'HEAVY_MODULE_SHARDS',
+                          {key: value for key, value in worker.HEAVY_MODULE_SHARDS.items() if key != moved}):
+            before_tests, before_shards, _ = worker.partition_offline(unittest.TestSuite(original))
+        after_tests, after_shards, _ = worker.partition_offline(unittest.TestSuite(original))
+        self.assertEqual(before_tests, after_tests)
+        self.assertEqual(after_tests, original)
+        original_ids = Counter(test.id() for test in original)
+        before_by_index = {index: shard for shard, indices in before_shards.items() for index in indices}
+        after_by_index = {index: shard for shard, indices in after_shards.items() for index in indices}
+        self.assertTrue(any(test.__class__.__module__ == moved for test in original))
+        for shards in (before_shards, after_shards):
+            self.assertEqual(Counter(index for indices in shards.values() for index in indices),
+                             Counter(range(len(original))))
+            self.assertEqual(Counter(original[index].id() for indices in shards.values() for index in indices),
+                             original_ids)
+        for index, test in enumerate(original):
+            if test.__class__.__module__ == moved:
+                self.assertEqual((before_by_index[index], after_by_index[index]), (2, 1))
+            else:
+                self.assertEqual(after_by_index[index], before_by_index[index])
+        self.assertEqual(worker.OFFLINE_SHARDS, (1, 2, 3))
+        self.assertEqual(worker.CHILD_DEADLINES['offline'], 1500)
 
     def test_partition_rejects_omissions_duplicates_invented_members_split_modules_and_reordering(self):
         tests = (cases('tests.test_provider_ga_components') + cases('tests.test_portable_ga_model')

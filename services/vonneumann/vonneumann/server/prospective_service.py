@@ -156,15 +156,17 @@ class ProspectivePaperService:
     async def _begin_close(self, reason, request_id=None):
         self._stop_requested = True
         self._phase = 'stopping'
-        if request_id is None:
-            if self._automatic_close_id is None:
-                self._automatic_close_id = str(uuid4())
-            request_id = self._automatic_close_id
         # Save the original before dispatch. Uncertain responses reconcile by
         # getter only; this method never generates a replacement intent.
-        if self._closing_intent_id is not None:
+        if self._closing_intent_id is not None or self._closing_original is not None:
+            if self._closing_intent_id is None:
+                self._closing_intent_id = self._closing_original['request_id']
             result = await self._journal.get_closing()
         else:
+            if request_id is None:
+                if self._automatic_close_id is None:
+                    self._automatic_close_id = str(uuid4())
+                request_id = self._automatic_close_id
             self._closing_intent_id = request_id
             try:
                 result = await self._journal.begin_close(request_id, reason)
@@ -194,6 +196,7 @@ class ProspectivePaperService:
 
     async def _replay_into(self, following, budget):
         following.begin_restore()
+        empty_ahead = None
         while True:
             budget.check()
             rows = await self._journal.scan(after_sequence=following.sequence, limit=25)
@@ -206,10 +209,18 @@ class ProspectivePaperService:
             if self._closing:
                 return False
             if rows:
+                empty_ahead = None
                 continue
             if self._require_capacity_protocol:
                 head = await self._head()
                 if head['sequence'] > following.sequence:
+                    ahead = head['sequence'], head['sha256']
+                    if ahead == empty_ahead:
+                        raise RuntimePending('native_head_original_missing')
+                    # One empty page may precede a concurrently committed
+                    # head. A second empty read after that SAME observed head
+                    # cannot prove its missing original; never spin or publish.
+                    empty_ahead = ahead
                     continue
                 if (head['sequence'], head['sha256']) != (following.sequence, following.head_sha256):
                     raise RuntimeRefused('native_head_digest_mismatch')
@@ -265,6 +276,10 @@ class ProspectivePaperService:
                     self._phase, self._initialized = 'pending', False
                 except asyncio.CancelledError:
                     raise
+                except RuntimePending:
+                    self._stop_requested = True
+                    self._phase, self._initialized = 'pending', False
+                    self._last_failure = 'original_recovery_readback_unresolved'
                 except Exception:
                     if self._require_capacity_protocol and self._native_head is not None:
                         try:
@@ -298,6 +313,9 @@ class ProspectivePaperService:
                     required_authority_us=(self._recovery_policy.max_seconds + 120) * 1_000_000)
                 if head['phase'] != 'open':
                     self._closing_record(await self._journal.get_closing())
+                    if self._closing_original is None:
+                        raise RuntimePending('original_closing_intent_unresolved')
+                    await self._verify_applied_terminal_originals(self._closing_original)
                 elif not admission['can_collect']:
                     await self._begin_close('capacity' if admission['reason'] == 'normal_capacity'
                         else 'credential_deadline')
@@ -325,6 +343,8 @@ class ProspectivePaperService:
                     self.runtime.state.to_dict()['source']['history_sha256'])
             self._last_control = self._control(await self._journal.latest_control())
             terminal = self.runtime.state is not None and self.runtime.state.to_dict()['status'] == 'stopped'
+            if self._require_capacity_protocol and terminal:
+                await self._verify_applied_terminal_originals(self._closing_original)
             if self._require_capacity_protocol and self.runtime.state is not None and not terminal:
                 rescue = await self._get_rescue()
                 verify_terminal(self.runtime, terminal_from_rescue(self.runtime, self.run_id, rescue))
@@ -368,6 +388,11 @@ class ProspectivePaperService:
                     self._phase, self._last_failure = 'failed', 'paper_stop_reconciliation_failed'
             except RuntimePending:
                 if self._closing:
+                    self._phase, self._last_failure = 'pending', 'original_transition_unresolved'
+                    return
+                if self._require_capacity_protocol and self._closing_original is not None:
+                    # A retained closing original needs readback reconciliation,
+                    # not another automatic Stop attempt or new local identity.
                     self._phase, self._last_failure = 'pending', 'original_transition_unresolved'
                     return
                 if self._require_capacity_protocol:
@@ -420,6 +445,20 @@ class ProspectivePaperService:
             self._recovery_budget.check(bytes=len(rescue.wire), pages=1)
         return rescue
 
+    async def _verify_terminal_originals(self, bundle):
+        for expected in bundle.entries:
+            try:
+                original = await self._journal.get(expected.to_dict()['command_id'])
+            except (Exception, asyncio.CancelledError):
+                raise RuntimePending('original_terminal_readback_unresolved') from None
+            if (type(original) is not JournalEntry or original.wire != expected.wire
+                or original.sha256 != expected.sha256):
+                raise RuntimePending('original_terminal_readback_unresolved')
+
+    async def _verify_applied_terminal_originals(self, record):
+        if record is not None and record['phase'] == 'applied':
+            await self._verify_terminal_originals(TerminalBundle(record['bundle_wire']))
+
     async def _refresh_native_prefix(self):
         """A winning remote Stop may already include its economic Stop command.
 
@@ -438,6 +477,11 @@ class ProspectivePaperService:
             raise RuntimeRefused('native_head_regressed')
         if self._require_capacity_protocol and head['phase'] == 'open':
             raise RuntimeRefused('native_prefix_reconciliation_requires_closing')
+        if self._require_capacity_protocol:
+            record = self._closing_record(await self._journal.get_closing())
+            if record is None:
+                raise RuntimePending('original_closing_intent_unresolved')
+            await self._verify_applied_terminal_originals(record)
         # Replay into a separate runtime. The old owned prefix stays fully
         # verified while this replacement is built; no partial after-state is
         # exposed or admitted for new collection.
@@ -459,6 +503,9 @@ class ProspectivePaperService:
             for participant in (self.artifacts, self._feed):
                 if hasattr(participant, 'set_recovery_budget'):
                     participant.set_recovery_budget(None)
+        if self._require_capacity_protocol:
+            record = self._closing_record(await self._journal.get_closing())
+            await self._verify_applied_terminal_originals(record)
         self.runtime = following
         if (not self._require_capacity_protocol or head['phase'] == 'open') and hasattr(
                 self._feed, 'set_consumed_history_sha256'):
@@ -635,6 +682,7 @@ class ProspectivePaperService:
         # Closing is permanent. Finish only this task's owned provider cleanup;
         # pending source bytes are retained for exact forensic/readback evidence.
         await self._feed.close()
+        await self._verify_applied_terminal_originals(record)
         if self.runtime.pending:
             try:
                 await self.runtime.reconcile()
@@ -680,6 +728,7 @@ class ProspectivePaperService:
         head = await self._head()
         if (following.sequence, following.head_sha256) != (head['sequence'], head['sha256']):
             raise RuntimeRefused('native_terminal_head_mismatch')
+        await self._verify_terminal_originals(bundle)
         self.runtime = following
         self._phase = 'stopped'
 

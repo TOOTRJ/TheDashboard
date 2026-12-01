@@ -224,7 +224,7 @@ BEGIN
    IF c.action<>'stop' OR c.sequence<>(SELECT max(sequence) FROM vn_paper_v6.controls WHERE owner_id=b.owner_id AND run_id=b.run_id) THEN RAISE EXCEPTION 'paper_original_conflict'; END IF;
    close_control_cost=0;
   ELSE
-   INSERT INTO vn_paper_v6.controls(owner_id,run_id,request_id,action) VALUES(b.owner_id,b.run_id,close_id,'stop') RETURNING * INTO c;
+   INSERT INTO vn_paper_v6.controls(owner_id,run_id,request_id,action) VALUES(b.owner_id,b.run_id,close_id,'stop') RETURNING * INTO STRICT c;
    close_control_cost=512;
   END IF;
   UPDATE vn_paper_v6.runs SET closing_phase='closing',closing_request_id=close_id,closing_reason=close_reason,
@@ -276,7 +276,11 @@ BEGIN
   bundle=convert_from(r.terminal_wire,'UTF8')::jsonb;seq=r.revision;prior=r.head;total_cost=0;
   FOR item IN SELECT value FROM jsonb_array_elements(bundle->'entries') LOOP
    raw=decode(item#>>'{}','base64');document=convert_from(raw,'UTF8')::jsonb;seq=seq+1;prior=encode(sha256(raw),'hex');
-   INSERT INTO vn_paper_v6.entries(owner_id,run_id,command_id,sequence,sha256,wire) VALUES(b.owner_id,b.run_id,(document->>'command_id')::uuid,seq,prior,raw);
+   INSERT INTO vn_paper_v6.entries(owner_id,run_id,command_id,sequence,sha256,wire)
+    VALUES(b.owner_id,b.run_id,(document->>'command_id')::uuid,seq,prior,raw) RETURNING * INTO STRICT e;
+   IF (e.owner_id,e.run_id,e.command_id,e.sequence,e.sha256,e.wire) IS DISTINCT FROM
+    (b.owner_id,b.run_id,(document->>'command_id')::uuid,seq,prior,raw) THEN
+    RAISE EXCEPTION 'paper_terminal_retained_original_refused'; END IF;
    total_cost=total_cost+octet_length(raw)+512;
   END LOOP;
   UPDATE vn_paper_v6.runs SET closing_phase='applied',revision=seq,head=prior,bytes=bytes+total_cost
@@ -288,13 +292,13 @@ BEGIN
   IF c.action IS DISTINCT FROM 'start' THEN
    IF c.action IS DISTINCT FROM 'stop' THEN RAISE EXCEPTION 'paper_control_closed'; END IF;
    INSERT INTO vn_paper_v6.rejections(owner_id,run_id,command_id,wire,stop_request_id,rescue_sha256)
-    VALUES(b.owner_id,b.run_id,key_id,raw,c.request_id,rescue_digest) RETURNING * INTO j;
+    VALUES(b.owner_id,b.run_id,key_id,raw,c.request_id,rescue_digest) RETURNING * INTO STRICT j;
    UPDATE vn_paper_v6.runs SET bytes=bytes+octet_length(raw)+512 WHERE owner_id=b.owner_id AND run_id=b.run_id RETURNING * INTO STRICT r;
    RETURN jsonb_build_object('refused',true,'reason','stop_committed','wire',encode(j.wire,'base64'),'stop_request_id',j.stop_request_id,'rescue_sha256',j.rescue_sha256);
   END IF;
   IF (body->>'expected_sequence')::bigint IS DISTINCT FROM r.revision OR body->>'expected_sha256' IS DISTINCT FROM r.head THEN RAISE EXCEPTION 'paper_revision_conflict'; END IF;
   INSERT INTO vn_paper_v6.entries(owner_id,run_id,command_id,sequence,sha256,wire,rescue_sha256)
-   VALUES(b.owner_id,b.run_id,key_id,r.revision+1,encode(sha256(raw),'hex'),raw,rescue_digest) RETURNING * INTO e;
+   VALUES(b.owner_id,b.run_id,key_id,r.revision+1,encode(sha256(raw),'hex'),raw,rescue_digest) RETURNING * INTO STRICT e;
   UPDATE vn_paper_v6.runs SET revision=e.sequence,head=e.sha256,bytes=bytes+write_cost,
    rescue_wire=rescue_raw,rescue_sha256=rescue_digest,rescue_for_sequence=e.sequence,rescue_for_sha256=e.sha256
    WHERE owner_id=b.owner_id AND run_id=b.run_id RETURNING * INTO STRICT r;
@@ -317,7 +321,7 @@ BEGIN
   SELECT * INTO a FROM vn_paper_v6.artifacts WHERE owner_id=b.owner_id AND run_id=b.run_id AND kind=body->>'kind' AND sha256=digest;
   IF FOUND THEN IF a.wire IS DISTINCT FROM raw THEN RAISE EXCEPTION 'paper_original_conflict'; END IF;
   ELSE
-   INSERT INTO vn_paper_v6.artifacts(owner_id,run_id,kind,sha256,wire) VALUES(b.owner_id,b.run_id,body->>'kind',digest,raw) RETURNING * INTO a;
+   INSERT INTO vn_paper_v6.artifacts(owner_id,run_id,kind,sha256,wire) VALUES(b.owner_id,b.run_id,body->>'kind',digest,raw) RETURNING * INTO STRICT a;
    UPDATE vn_paper_v6.runs SET bytes=bytes+octet_length(raw)+512 WHERE owner_id=b.owner_id AND run_id=b.run_id RETURNING * INTO STRICT r;
   END IF;
   RETURN jsonb_build_object('wire',encode(a.wire,'base64'));
@@ -357,7 +361,7 @@ BEGIN
     END IF;
     stamp=clock_timestamp();digest=encode(sha256(raw),'hex');
     INSERT INTO vn_paper_v6.sources(owner_id,run_id,packet_id,sha256,wire,accepted_at,receipt_sha256)
-     VALUES(b.owner_id,b.run_id,key_id,digest,raw,stamp,encode(sha256(convert_to(b.owner_id::text||'/'||b.run_id::text||'/'||key_id::text||'/'||digest||'/'||stamp::text,'UTF8')),'hex')) RETURNING * INTO s;
+     VALUES(b.owner_id,b.run_id,key_id,digest,raw,stamp,encode(sha256(convert_to(b.owner_id::text||'/'||b.run_id::text||'/'||key_id::text||'/'||digest||'/'||stamp::text,'UTF8')),'hex')) RETURNING * INTO STRICT s;
     UPDATE vn_paper_v6.runs SET bytes=bytes+octet_length(raw)+512 WHERE owner_id=b.owner_id AND run_id=b.run_id RETURNING * INTO STRICT r;
    END IF;
   END IF;
@@ -378,7 +382,7 @@ BEGIN
   SELECT * INTO c FROM vn_paper_v6.controls WHERE owner_id=b.owner_id AND run_id=b.run_id AND request_id=key_id;
   IF FOUND THEN IF c.action IS DISTINCT FROM body->>'action' THEN RAISE EXCEPTION 'paper_original_conflict'; END IF;
   ELSE
-   INSERT INTO vn_paper_v6.controls(owner_id,run_id,request_id,action) VALUES(b.owner_id,b.run_id,key_id,body->>'action') RETURNING * INTO c;
+   INSERT INTO vn_paper_v6.controls(owner_id,run_id,request_id,action) VALUES(b.owner_id,b.run_id,key_id,body->>'action') RETURNING * INTO STRICT c;
    UPDATE vn_paper_v6.runs SET bytes=bytes+512 WHERE owner_id=b.owner_id AND run_id=b.run_id RETURNING * INTO STRICT r;
   END IF;
   RETURN to_jsonb(c);
