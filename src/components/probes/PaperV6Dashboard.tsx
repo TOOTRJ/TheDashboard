@@ -101,11 +101,23 @@ export function PaperV6DashboardSession({ owner, token, apiOverride }: Props) {
   const verified = status !== null && verifiedFor === credentials && !closed;
   const sameTarget = retainedIntent === null || retainedIntent.run === status?.run;
   const stoppedBeforeSeeding = status?.phase === 'stopped' && projection === null && status.sequence === 0;
+  const terminal = status?.operational?.terminal === true;
   const canStart = verified && !busy && retainedIntent === null && !status?.busy
-    && !status?.requiresReconciliation && (status?.phase === 'idle' || stoppedBeforeSeeding);
+    && !status?.requiresReconciliation && status?.operational?.canStart !== false
+    && !terminal && (status?.phase === 'idle' || stoppedBeforeSeeding);
+  const closingExplanation = status?.operational?.closeReason === 'capacity'
+    ? 'This paper run reached its retained-data limit. Space for its final Stop is reserved.'
+    : status?.operational?.closeReason === 'credential_deadline'
+      ? 'This paper run reached its authorized operating deadline.'
+      : status?.operational?.closeReason === 'history_gap'
+        ? 'This paper run closed after a missing observation minute. Saved history is preserved.'
+        : status?.operational?.closeReason === 'recovery'
+          ? 'This paper run closed because recovery could not finish within its verified limits.'
+          : 'New activity is permanently closed for this paper run. Saved balances and history are preserved.';
 
   async function command(action: 'start' | 'stop') {
     if (!api || !status || active.current !== credentials || operation.current || !verified || !sameTarget) return;
+    if (action === 'start' && terminal) return;
     if (intent.current && intent.current.action !== action && !(intent.current.action === 'start' && action === 'stop')) return;
     const interruptedStart = action === 'stop' && intent.current?.action === 'start' ? intent.current : null;
     if (interruptedStart) setEarlierStart(interruptedStart);
@@ -137,11 +149,11 @@ export function PaperV6DashboardSession({ owner, token, apiOverride }: Props) {
     <section aria-label="Paper worker controls" className="space-y-3 rounded-lg border p-4">
       <p role="status">Worker: {closed ? 'closed by configuration' : status?.phase.replaceAll('_', ' ') ?? 'unverified'}.</p>
       <p className="break-all text-sm">Run: {status?.run ?? 'awaiting verified owner-bound status'}.</p>
-      {status && <p>Generation {status.generation} · source epoch {status.epoch} · committed transition {status.sequence}.</p>}
+      {status && <p>Generation {status.generation} · search epoch {status.epoch} · committed transition {status.sequence}.</p>}
       <div className="flex flex-wrap gap-3">
         <button className="rounded border px-3 py-2 disabled:opacity-50" disabled={!canStart} onClick={() => void command('start')}>Start paper trading</button>
         <button className="rounded border px-3 py-2 disabled:opacity-50" disabled={!verified || busy || !sameTarget || retainedIntent?.action === 'stop' || (!['recovering', 'warming_up', 'waiting_data', 'running', 'risk_halted', 'failed', 'pending'].includes(status?.phase ?? '') && retainedIntent?.action !== 'start')} onClick={() => void command('stop')}>Stop and retain holdings</button>
-        {retainedIntent && <button className="rounded border px-3 py-2 disabled:opacity-50" disabled={!verified || busy || !sameTarget} onClick={() => void command(retainedIntent.action)}>Retry original {retainedIntent.action}</button>}
+        {retainedIntent && <button className="rounded border px-3 py-2 disabled:opacity-50" disabled={!verified || busy || !sameTarget || (terminal && retainedIntent.action === 'start')} onClick={() => void command(retainedIntent.action)}>Retry original {retainedIntent.action}</button>}
         <button className="rounded border px-3 py-2" onClick={() => setRefresh(n => n + 1)}>Refresh status and history</button>
       </div>
       {retainedIntent && <p role="status">Original {retainedIntent.action} request retained. Refreshing does not create another request.</p>}
@@ -154,7 +166,10 @@ export function PaperV6DashboardSession({ owner, token, apiOverride }: Props) {
       {status?.warmup && <p>Accepted warmup observations: {status.warmup.observed} of {status.warmup.required} required one-minute observations.</p>}
       {status?.warmup?.historyGap && <p role="status">A minute is missing from the retained source history. This run cannot reconstruct it; evolution remains blocked. Stop this run and configure a new paper pilot.</p>}
       {status?.phase === 'risk_halted' && <p role="alert">The paper risk boundary halted this run. Inspect the committed balances and assessments; Stop retains the recorded holdings.</p>}
-      {status?.phase === 'stopped' && (stoppedBeforeSeeding
+      {terminal && <p role="status">{closingExplanation}{status?.phase !== 'stopped' ? ' The final Stop is still being verified.' : ''} A new pilot requires a separately configured run.</p>}
+      {status?.operational?.operatorRequired && <p role="alert">An operator must verify the retained original operation before another pilot can be started.</p>}
+      {status?.operational?.capacity && <p className="text-sm">Paper data budget used: {(status.operational.capacity.accountedBytes / 1048576).toFixed(2)} MiB. Collection is bounded separately from the space reserved for closing.</p>}
+      {status?.phase === 'stopped' && !terminal && (stoppedBeforeSeeding
         ? <p>Paper trading stopped before candidates were seeded. Retained reference observations remain available.{canStart ? ' Start paper trading again to continue collecting for this run.' : ' Start remains unavailable until the worker state and original controls are verified.'}</p>
         : <p>Paper trading is stopped. Cash, open holdings and evaluation history remain retained. Another pilot requires a separately configured run.</p>)}
       {problem && <p role="alert" className="text-red-400">{problem}</p>}

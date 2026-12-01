@@ -36,10 +36,14 @@ export type PaperV6Member = { id: string; name: string; generation: number; fast
   cash: string; initialCash: string; equity: string | null; parents: string[] | null; closedTrades: number | null; drawdown: string | null };
 export type PaperV6Projection = { reserveCash: string; totalEquity: string | null; asset: string;
   population: number; members: PaperV6Member[]; openPositions: number };
+export type PaperV6Operational = { protocol: 18 | null; canStart: boolean; terminal: boolean;
+  closeReason: string | null; operatorRequired: boolean;
+  capacity: { accountedBytes: number; normalLimit: number; reserveBytes: number; remainingBytes: number } | null };
 export type PaperV6Status = { owner: string; run: string; phase: string; sequence: number;
   revision: number | null; generation: number; epoch: number; busy: boolean; requiresReconciliation: boolean;
   lastRequest: string | null; recoverySequence: number; projection: PaperV6Projection | null;
-  warmup: { observed: number; required: number; historyGap: boolean } | null };
+  warmup: { observed: number; required: number; historyGap: boolean } | null;
+  operational: PaperV6Operational | null };
 export type PaperV6Assessment = { probe: string; generation: number; status: string;
   eligible: boolean; reason: string; fitness: number | null; roi: number | null; closedTrades: number | null; drawdown: string | null };
 export type PaperV6HistoryRow = { sequence: number; kind: string; assessments: PaperV6Assessment[] };
@@ -72,6 +76,30 @@ function projection(value: unknown): PaperV6Projection | null {
       if (typeof position.closed !== 'boolean') return unavailable(); return !position.closed; }).length };
 }
 
+function operational(value: unknown): PaperV6Operational | null {
+  if (value === undefined || value === null) return null;
+  const row = object(value);
+  if ((row.protocol !== null && row.protocol !== 18) || typeof row.can_start !== 'boolean'
+    || typeof row.terminal !== 'boolean' || (row.can_start && (row.terminal || row.protocol === null))) return unavailable();
+  const closeReason = row.close_reason === null ? null : text(row.close_reason, 64);
+  let capacity: PaperV6Operational['capacity'] = null;
+  if (row.capacity !== null) {
+    const cap = object(row.capacity);
+    capacity = { accountedBytes: integer(cap.accounted_bytes), normalLimit: integer(cap.normal_limit),
+      reserveBytes: integer(cap.reserve_bytes), remainingBytes: integer(cap.remaining_bytes) };
+    if (capacity.normalLimit === 0 || capacity.remainingBytes > capacity.normalLimit
+      || !Number.isSafeInteger(capacity.normalLimit + capacity.reserveBytes)) return unavailable();
+  }
+  let operatorRequired = false;
+  if (row.recovery !== undefined && row.recovery !== null) {
+    const recovery = object(row.recovery);
+    if (typeof recovery.operator_required !== 'boolean') return unavailable();
+    operatorRequired = recovery.operator_required;
+  }
+  return { protocol: row.protocol as 18 | null, canStart: row.can_start, terminal: row.terminal,
+    closeReason, capacity, operatorRequired };
+}
+
 export function parsePaperV6Status(value: unknown, owner: string, run?: string): PaperV6Status {
   const row = scope(value, owner, run);
   if (!PHASES.has(String(row.phase)) || typeof row.busy !== 'boolean' || typeof row.requires_reconciliation !== 'boolean') return unavailable();
@@ -82,6 +110,7 @@ export function parsePaperV6Status(value: unknown, owner: string, run?: string):
     busy: row.busy, requiresReconciliation: row.requires_reconciliation,
     lastRequest: row.last_request_id === null ? null : identity(row.last_request_id),
     recoverySequence: integer(row.recovery_sequence ?? row.sequence), projection: projection(row.projection),
+    operational: operational(row.operational),
     warmup: warmup === null ? null : { observed: integer(warmup.observed_minutes), required: integer(warmup.required_minutes), historyGap: warmup.history_gap === true } };
 }
 

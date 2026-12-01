@@ -32,7 +32,7 @@ function harness(options={}) {
  let activeOwner=owner,failures=options.failures??0,workerFails=false;
  const state={version:6,owner_id:owner,run_id:run,phase:options.phase??'idle',sequence:options.sequence??0,revision:0,generation:0,epoch:0,
   busy:options.busy??false,requires_reconciliation:options.requiresReconciliation??false,last_request_id:null,projection:options.projection??null,
-  warmup:options.warmup??null};
+  warmup:options.warmup??null,operational:options.operational};
  const api={async status(signal){calls.push({kind:'status',signal});if(workerFails)throw Error('private-server-error');return {...state,owner_id:activeOwner};},
   async history(after,limit,signal){calls.push({kind:'history',after,limit,signal});if(options.historyFails)throw Error('private-history-error');
    return {version:6,owner_id:activeOwner,run_id:run,through_sequence:state.sequence,next_sequence:state.sequence,
@@ -75,7 +75,7 @@ function harness(options={}) {
 test('actual v6 dashboard starts, observes later generations, then stops the owner run',async()=>{
  const h=harness();await h.flush();h.click('Start paper trading');await h.flush();
  assert.match(h.text(),/Worker: running/);assert.equal(h.disabled('Start paper trading'),true);
- h.state.generation=2;h.state.epoch=3;h.tick();await h.flush();assert.match(h.text(),/Generation 2 · source epoch 3/);
+ h.state.generation=2;h.state.epoch=3;h.tick();await h.flush();assert.match(h.text(),/Generation 2 · search epoch 3/);
  h.click('Stop and retain holdings');await h.flush();assert.match(h.text(),/Worker: stopped/);
  assert.deepEqual(h.calls.filter(call=>['start','stop'].includes(call.kind)).map(call=>call.kind),['start','stop']);h.dispose();
 });
@@ -100,6 +100,23 @@ test('a stopped economic model or nonzero committed sequence still requires a se
   assert.match(h.text(),/Another pilot requires a separately configured run/);
   assert.equal(h.calls.filter(call=>call.kind==='start').length,0);h.dispose();
  }
+});
+test('native terminal closing disables Start even before seeding and explains the retained-data boundary',async()=>{
+ for(const phase of ['idle','stopping','stopped']){
+  const h=harness({phase,operational:{protocol:18,can_start:false,terminal:true,close_reason:'capacity',
+   capacity:{accounted_bytes:1048576,normal_limit:1070596096,reserve_bytes:3145728,remaining_bytes:1069547520},recovery:null}});
+  await h.flush();assert.equal(h.disabled('Start paper trading'),true);
+  assert.match(h.text(),/Space for its final Stop is reserved/);
+  assert.match(h.text(),/new pilot requires a separately configured run/);
+  assert.match(h.text(),/1.00 MiB/);assert.doesNotMatch(h.text(),/continue collecting for this run/);
+  assert.equal(h.calls.filter(call=>call.kind==='start').length,0);h.dispose();
+ }
+});
+test('verified native recovery refusal cannot be mistaken for a resumable head-zero warmup Stop',async()=>{
+ const h=harness({phase:'stopped',operational:{protocol:18,can_start:false,terminal:true,close_reason:'recovery',
+  capacity:null,recovery:{operator_required:true}}});await h.flush();
+ assert.equal(h.disabled('Start paper trading'),true);
+ assert.match(h.text(),/recovery could not finish/);assert.match(h.text(),/operator must verify the retained original/);h.dispose();
 });
 test('stopped warmup cannot restart while reconciliation, pending work or a retained Stop is unresolved',async()=>{
  for(const options of [{phase:'stopped',requiresReconciliation:true},{phase:'stopped',busy:true},{phase:'pending'}]){
