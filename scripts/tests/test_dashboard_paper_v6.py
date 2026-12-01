@@ -117,6 +117,33 @@ class PaperOperatorTests(unittest.TestCase):
         self.assertLessEqual(len(sql.encode()),65536)
         self.assertEqual(operator._source()[1],operator.BASE_SHA256)
 
+    def test_source_readers_use_all_three_migrations_in_relocated_fixture_checkout(self):
+        relocated = self.folder / 'relocated-checkout'
+        migrations = relocated / 'supabase/migrations'
+        migrations.mkdir(parents=True)
+        originals = (operator.MIGRATION, operator.HARDENING, operator.CLOSING)
+        copies = tuple(migrations / source.name for source in originals)
+        expected = tuple(source.read_bytes() for source in originals)
+        for target, raw in zip(copies, expected):
+            target.write_bytes(raw)
+        original_read = Path.read_bytes
+        reads = []
+
+        def relocated_read(path):
+            self.assertIn(path, copies, 'Source reader used a machine-specific checkout')
+            reads.append(path)
+            return original_read(path)
+
+        with patch.object(operator, 'ROOT', relocated), \
+                patch.object(operator, 'MIGRATION', copies[0]), \
+                patch.object(operator, 'HARDENING', copies[1]), \
+                patch.object(operator, 'CLOSING', copies[2]), \
+                patch.object(Path, 'read_bytes', relocated_read):
+            sources = (operator._source()[0], operator._hardening_source()[0], operator._closing_source()[0])
+            self.assertEqual(tuple(source.encode() for source in sources), expected)
+            self.assertIn(base64.b64encode(expected[2]).decode(), operator.closing_install_sql(sources[2]))
+        self.assertEqual(set(reads), set(copies))
+
     def test_closing_unknown_reply_reconciles_one_original_without_retry(self):
         record=operator.prepare_closing()
         client=type('Client',(),{'verify':lambda _:None,'query':lambda *args,**kwargs:(_ for _ in ()).throw(TimeoutError())})()

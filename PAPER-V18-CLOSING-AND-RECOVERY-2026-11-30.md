@@ -107,7 +107,10 @@ checkpoint import, pickle, or state-mirror cast is enabled by this release.
   Stop, both run-lock orders, exact accounting, nullable-row refusal, migration
   OID/ACL/history preservation, finite same-OID renewal and expired-role refusal.
   The earlier 22-case two-entry design was superseded before installation.
-- Focused native transport and operator suites pass 17 and 19 cases. Capacity
+- Focused native transport and operator suites pass 17 and 20 cases. The operator
+  checks include an actually relocated checkout; native CI fixtures bind only
+  their imported test operator to that checkout, preserving the production
+  operator's exact macOS project boundary. Capacity
   has 12 unit and two actual PostgreSQL physical-storage cases. Service tests
   cover genuine gaps, risk/restart, unresolved closing and owned cleanup.
 - The composed frontend passes 498 cases. Status distinguishes resumable warmup

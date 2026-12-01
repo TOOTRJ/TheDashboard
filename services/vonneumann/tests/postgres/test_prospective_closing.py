@@ -32,6 +32,13 @@ NORMAL_LIMIT=1070596096
 ROOT=MIGRATIONS.parents[1]
 spec=importlib.util.spec_from_file_location('closing_native_operator',ROOT/'scripts/dashboard-paper-v6.py')
 operator=importlib.util.module_from_spec(spec);spec.loader.exec_module(operator)
+# The operator deliberately pins the production checkout on macOS. This uniquely
+# imported test instance must instead read the actual fixture checkout on Linux
+# CI as well as macOS; no production operator defaults are changed.
+operator.ROOT=ROOT
+operator.MIGRATION=BASE
+operator.HARDENING=HARDENING
+operator.CLOSING=CLOSING
 
 
 def canonical(value):return json.dumps(value,sort_keys=True,separators=(',',':')).encode()
