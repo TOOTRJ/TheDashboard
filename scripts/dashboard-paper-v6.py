@@ -33,6 +33,9 @@ BASE_SHA256 = 'd49f9646f15584a36df82c8704383bd8cc8f279d5f8064d631d7a013b56ddc44'
 HARDENING = ROOT / 'supabase/migrations/20261118010000_vonneumann_paper_v6_search_path.sql'
 HARDENING_STATE = DIRECTORY / 'search-path-hardening-original.json'
 HARDENING_VERSION, HARDENING_NAME = '20261118010000', 'vonneumann_paper_v6_search_path'
+CLOSING = ROOT / 'supabase/migrations/20261130010000_vonneumann_paper_v6_closing.sql'
+CLOSING_STATE = DIRECTORY / 'closing-original.json'
+CLOSING_VERSION, CLOSING_NAME = '20261130010000', 'vonneumann_paper_v6_closing'
 # Installation originals remain fixed. Selecting a credential bundle changes
 # only this process's credential path, never schema history or global identity.
 BUNDLE_ROOT = ROOT / 'ssl/paper-v6-pilot-originals'
@@ -62,7 +65,8 @@ def _management():
 def _migration_source(path):
     _require(not path.is_symlink() and path.parent.resolve() == ROOT / 'supabase/migrations')
     raw = path.read_bytes()
-    _require(0 < len(raw) <= 24576 and raw.endswith(b'COMMIT;\n')
+    maximum = 40960 if path == CLOSING else 24576
+    _require(0 < len(raw) <= maximum and raw.endswith(b'COMMIT;\n')
         and len(re.findall(rb'^BEGIN;$', raw, re.M)) == 1
         and len(re.findall(rb'^COMMIT;$', raw, re.M)) == 1)
     return raw.decode('utf-8'), hashlib.sha256(raw).hexdigest()
@@ -76,6 +80,10 @@ def _source():
 
 def _hardening_source():
     return _migration_source(HARDENING)
+
+
+def _closing_source():
+    return _migration_source(CLOSING)
 
 
 def select_bundle(name):
@@ -206,7 +214,7 @@ def _verify_hardening_receipt(client, record=None):
     return {'version': HARDENING_VERSION, 'sha256': digest}
 
 
-def verify_schema(client, record=None, *, require_hardening=True):
+def verify_schema(client, record=None, *, require_hardening=True, require_closing=True):
     record = _original_schema() if record is None else record
     source, digest = _source()
     _require(record['sha256'] == digest)
@@ -215,7 +223,8 @@ def verify_schema(client, record=None, *, require_hardening=True):
         "encode(sha256(convert_to(statements[1],'UTF8')),'hex') AS sha256 "
         "FROM supabase_migrations.schema_migrations WHERE version=$1", (VERSION,))
     _require(row == {'name': NAME, 'one_source': True, 'sha256': digest}, 'original_schema_receipt_mismatch')
-    function_body = source.split('AS $f$', 1)[1].split('$f$;', 1)[0]
+    function_source = _closing_source()[0] if require_closing else source
+    function_body = function_source.split('AS $f$', 1)[1].split('$f$;', 1)[0]
     expected_body = hashlib.sha256(function_body.encode()).hexdigest()
     path_check = "p.proconfig=ARRAY['search_path=pg_catalog, pg_temp']::text[]"
     if not require_hardening:
@@ -237,6 +246,9 @@ def verify_schema(client, record=None, *, require_hardening=True):
         'base_contract_verified': True, 'security_verified': require_hardening}
     if require_hardening:
         result['hardening'] = _verify_hardening_receipt(client)
+    if require_closing:
+        _require(require_hardening, 'closing_requires_original_hardening')
+        result['closing'] = _verify_closing_receipt(client)
     return result
 
 
@@ -255,7 +267,7 @@ def apply_schema(client):
     except Exception:
         pass
     # Original version/hash readback, never retry the DDL on a missing reply.
-    result = verify_schema(client, record)
+    result = verify_schema(client, record, require_closing=False)
     record['state'] = 'installed_verified'; _write(SCHEMA_STATE, record, replace=True)
     return result
 
@@ -282,7 +294,7 @@ def _original_hardening():
 def preflight_hardening(client, record=None):
     record = _original_hardening() if record is None else record
     _require(record['sha256'] == _hardening_source()[1])
-    verify_schema(client, require_hardening=False)
+    verify_schema(client, require_hardening=False, require_closing=False)
     row = _one(client, "SELECT NOT EXISTS(SELECT 1 FROM supabase_migrations.schema_migrations WHERE version=$1) AS version_absent", (HARDENING_VERSION,))
     _require(row == {'version_absent': True}, 'hardening_version_already_present_reconcile_only')
     return {'base_verified': True, 'hardening_version_absent': True}
@@ -290,7 +302,7 @@ def preflight_hardening(client, record=None):
 
 def verify_hardening(client, record=None):
     record = _original_hardening() if record is None else record
-    result = verify_schema(client)
+    result = verify_schema(client, require_closing=False)
     _require(result['hardening'] == {'version': record['version'], 'sha256': record['sha256']})
     return result['hardening']
 
@@ -306,6 +318,106 @@ def apply_hardening(client):
     except Exception: pass
     result = verify_hardening(client, record)
     record['state'] = 'installed_verified'; _write(HARDENING_STATE, record, replace=True)
+    return result
+
+
+def closing_install_sql(source):
+    """Retain one original inside the same transaction without doubling source.
+
+    The management transport keeps its existing 64KiB query bound. One encoded
+    original is decoded, executed without its sole transaction wrapper, then
+    retained as that exact original in migration history before outer COMMIT.
+    """
+    _require(source == _closing_source()[0])
+    encoded = base64.b64encode(source.encode()).decode('ascii')
+    return ("BEGIN;\nDO $paper_v18_install$\nDECLARE original text := convert_from(decode('"+encoded+"','base64'),'UTF8'); body text;\n"
+        "BEGIN\n body=replace(original,E'\\nBEGIN;\\n',E'\\n'); body=left(body,length(body)-length(E'COMMIT;\\n'));\n"
+        " EXECUTE body;\n INSERT INTO supabase_migrations.schema_migrations(version,name,statements) VALUES('"
+        +CLOSING_VERSION+"','"+CLOSING_NAME+"',ARRAY[original]);\nEND $paper_v18_install$;\nCOMMIT;\n")
+
+
+def prepare_closing():
+    source, digest = _closing_source()
+    record = {'format': 1, 'version': CLOSING_VERSION, 'name': CLOSING_NAME,
+        'sha256': digest, 'base_sha256': _source()[1], 'hardening_sha256': _hardening_source()[1],
+        'state': 'prepared', 'migration_bytes': len(source.encode()),
+        'prepared_at': datetime.now(timezone.utc).isoformat()}
+    _write(CLOSING_STATE, record)
+    return record
+
+
+def _original_closing():
+    record = _read(CLOSING_STATE)
+    _require(record.get('version') == CLOSING_VERSION and record.get('sha256') == _closing_source()[1]
+        and record.get('base_sha256') == _source()[1] and record.get('hardening_sha256') == _hardening_source()[1],
+        'original_closing_source_changed')
+    return record
+
+
+def _verify_closing_receipt(client):
+    source, digest = _closing_source()
+    row = _one(client, "SELECT name, cardinality(statements)=1 AS one_source, "
+        "encode(sha256(convert_to(statements[1],'UTF8')),'hex') AS sha256 "
+        "FROM supabase_migrations.schema_migrations WHERE version=$1", (CLOSING_VERSION,))
+    _require(row == {'name': CLOSING_NAME, 'one_source': True, 'sha256': digest}, 'original_closing_receipt_mismatch')
+    columns = _one(client, "SELECT array_agg(a.attname::text ORDER BY a.attname) AS columns "
+        "FROM pg_attribute a WHERE a.attrelid='vn_paper_v6.runs'::regclass AND a.attnum>0 AND NOT a.attisdropped")
+    expected = sorted(['owner_id','run_id','revision','head','bytes','protocol_version','closing_phase',
+        'closing_request_id','closing_reason','frozen_revision','frozen_head','terminal_wire','terminal_sha256',
+        'rescue_wire','rescue_sha256','rescue_for_sequence','rescue_for_sha256'])
+    _require(columns == {'columns': expected}, 'installed_closing_columns_mismatch')
+    return {'version': CLOSING_VERSION, 'sha256': digest, 'protocol': 18,
+        'accounting': 'payload-plus-fixed-metadata-v18',
+        'admitted_head_rescue_required': True, 'terminal_entries_max': 1,
+        'rpc_body_sha256': hashlib.sha256(source.split('AS $f$',1)[1].split('$f$;',1)[0].encode()).hexdigest()}
+
+
+def preflight_closing(client, record=None):
+    record = _original_closing() if record is None else record
+    _require(record['sha256'] == _closing_source()[1])
+    verify_schema(client, require_closing=False)
+    row = _one(client, "SELECT "
+        "NOT EXISTS(SELECT 1 FROM supabase_migrations.schema_migrations WHERE version=$1) AS version_absent, "
+        "NOT EXISTS(SELECT 1 FROM vn_paper_v6.bindings b JOIN pg_roles r ON r.rolname=b.login WHERE r.rolcanlogin) AS all_nologin, "
+        "NOT EXISTS(SELECT 1 FROM pg_stat_activity a JOIN vn_paper_v6.bindings b ON a.usename=b.login WHERE a.pid<>pg_backend_pid()) AS no_old_sessions, "
+        "(SELECT oid::bigint FROM pg_proc WHERE oid='vn_paper_v6.rpc(text,jsonb)'::regprocedure) AS rpc_oid, "
+        "(SELECT encode(sha256(convert_to(proacl::text,'UTF8')),'hex') FROM pg_proc WHERE oid='vn_paper_v6.rpc(text,jsonb)'::regprocedure) AS rpc_acl_sha256", (CLOSING_VERSION,))
+    _require(all(row.get(key) is True for key in ('version_absent','all_nologin','no_old_sessions'))
+        and type(row.get('rpc_oid')) is int and row['rpc_oid']>0
+        and type(row.get('rpc_acl_sha256')) is str and re.fullmatch('[a-f0-9]{64}',row['rpc_acl_sha256']) is not None,
+        'closing_install_not_quiescent_or_version_present')
+    return row
+
+
+def verify_closing(client, record=None):
+    record = _original_closing() if record is None else record
+    result = verify_schema(client)['closing']
+    _require(result['version'] == record['version'] and result['sha256'] == record['sha256'])
+    identity = _one(client, "SELECT oid::bigint AS rpc_oid, encode(sha256(convert_to(proacl::text,'UTF8')),'hex') AS rpc_acl_sha256 "
+        "FROM pg_proc WHERE oid='vn_paper_v6.rpc(text,jsonb)'::regprocedure")
+    _require(identity['rpc_oid'] == record['rpc_oid'], 'closing_original_oid_changed')
+    # Installation must preserve the complete original ACL. Later, legitimate
+    # direct grants to a new scoped pilot login change that ACL; those remain
+    # subject to verify_schema's no-public/API and per-login restrictions.
+    if record['state'] == 'installed_verified':
+        _require(record.get('acl_preserved_at_install') is True, 'closing_install_acl_receipt_missing')
+    else:
+        _require(identity['rpc_acl_sha256'] == record['rpc_acl_sha256'], 'closing_original_acl_changed')
+    return result
+
+
+def apply_closing(client):
+    record = _original_closing()
+    _require(record['state'] == 'prepared', 'closing_already_submitted_reconcile_only')
+    gate = preflight_closing(client, record)
+    record.update({key: gate[key] for key in ('rpc_oid','rpc_acl_sha256')})
+    sql = closing_install_sql(_closing_source()[0])
+    record['state'] = 'submitted_or_uncertain'; _write(CLOSING_STATE, record, replace=True)
+    client.verify()
+    try: _query(client, sql, read_only=False)
+    except Exception: pass
+    result = verify_closing(client, record)
+    record.update(state='installed_verified',acl_preserved_at_install=True); _write(CLOSING_STATE, record, replace=True)
     return result
 
 
@@ -560,6 +672,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=('prepare', 'plan', 'apply-schema', 'verify',
         'prepare-hardening', 'plan-hardening', 'apply-hardening', 'verify-hardening',
+        'prepare-closing', 'plan-closing', 'apply-closing', 'verify-closing',
         'prepare-credentials', 'issue-credentials', 'verify-credentials', 'rollback',
         'prepare-renewal', 'apply-renewal', 'reconcile-renewal'))
     parser.add_argument('--bundle')
@@ -581,6 +694,9 @@ def main(argv=None):
     elif action == 'prepare-hardening':
         record = prepare_hardening()
         result = {'state': record['state'], 'version': HARDENING_VERSION, 'sha256': record['sha256']}
+    elif action == 'prepare-closing':
+        record = prepare_closing()
+        result = {'state': record['state'], 'version': CLOSING_VERSION, 'sha256': record['sha256']}
     else:
         client = _management()
         if action == 'plan':
@@ -592,6 +708,11 @@ def main(argv=None):
         elif action == 'verify-hardening':
             record = _original_hardening(); result = verify_hardening(client, record)
             record['state'] = 'installed_verified'; _write(HARDENING_STATE, record, replace=True)
+        elif action == 'plan-closing': result = preflight_closing(client)
+        elif action == 'apply-closing': result = apply_closing(client)
+        elif action == 'verify-closing':
+            record = _original_closing(); result = verify_closing(client, record)
+            record.update(state='installed_verified',acl_preserved_at_install=True); _write(CLOSING_STATE, record, replace=True)
         elif action == 'prepare-credentials':
             record = prepare_credentials(client, owner_id=args.owner_id, owner_email=args.owner_email)
             result = {'state': record['state'], 'owner_id': record['owner_id'], 'run_id': record['run_id'],

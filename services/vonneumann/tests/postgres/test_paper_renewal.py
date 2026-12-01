@@ -14,7 +14,7 @@ class RenewalNativeTests(unittest.TestCase):
     def setUpClass(cls):
         if os.environ.get(harness.OPT_IN)!='1':raise unittest.SkipTest('Explicit isolated PostgreSQL opt-in required')
         cls.db=harness.IsolatedPostgres();cls.addClassCleanup(cls.db.close);cls.db.start()
-        for name in ('20261117010000_vonneumann_paper_v6.sql','20261118010000_vonneumann_paper_v6_search_path.sql'):
+        for name in ('20261117010000_vonneumann_paper_v6.sql','20261118010000_vonneumann_paper_v6_search_path.sql','20261130010000_vonneumann_paper_v6_closing.sql'):
             cls.db.sql((ROOT/'supabase/migrations'/name).read_text())
     def setUp(self):
         now=datetime.now(timezone.utc);self.old=(now+timedelta(hours=2)).isoformat();self.new=(now+timedelta(hours=3)).isoformat()
@@ -32,11 +32,25 @@ class RenewalNativeTests(unittest.TestCase):
         self.assertEqual(self.db.scalar(f"SELECT rolvaliduntil='{self.new}'::timestamptz AND NOT rolinherit AND rolconnlimit=2 FROM pg_roles WHERE oid={self.oid};"),'t')
         self.assertEqual(self.db.scalar(f"SELECT expires_at='{self.new}'::timestamptz FROM vn_paper_v6.bindings WHERE login='{self.login}';"),'t')
         self.assertEqual(self.db.scalar(f"SELECT rolpassword FROM pg_authid WHERE oid={self.oid};"),password)
+        # Exact forward18 function is usable with the same restricted role/OID
+        # and reports the finite extended deadline, not a fresh credential.
+        import json
+        head=json.loads(self.db.scalar("SELECT vn_paper_v6.rpc('head',$v$"+json.dumps({'owner_id':self.owner,'run_id':self.run})+"$v$::jsonb);",role=self.login))
+        self.assertEqual(head['protocol'],18)
+        self.assertEqual(head['expires_at_us'],int(datetime.fromisoformat(self.new).timestamp()*1000000))
         spec=importlib.util.spec_from_file_location('renewal_close_fixture',ROOT/'scripts/dashboard-paper-v6.py')
         operator=importlib.util.module_from_spec(spec);spec.loader.exec_module(operator)
         effective={**self.record,'valid_until':self.new}
         self.db.sql(operator.credential_close_sql(effective))
         self.assertEqual(self.db.scalar(f"SELECT NOT rolcanlogin FROM pg_roles WHERE oid={self.oid};"),'t')
+        self.assertEqual(self.db.scalar(f"SELECT rolpassword IS NULL FROM pg_authid WHERE oid={self.oid};"),'t')
+        self.assertEqual(self.db.scalar(f"SELECT expires_at<=clock_timestamp() FROM vn_paper_v6.bindings WHERE login='{self.login}';"),'t')
+    def test_expired_original_role_cannot_be_renewed_under_forward18(self):
+        expired=(datetime.now(timezone.utc)-timedelta(seconds=1)).isoformat()
+        self.db.sql(f"ALTER ROLE {self.login} VALID UNTIL '{expired}'; UPDATE vn_paper_v6.bindings SET expires_at='{expired}' WHERE login='{self.login}';")
+        original={**self.record,'previous_deadline':expired}
+        self.assertNotEqual(self.db.sql(r.renew_sql(original),check=False).returncode,0)
+        self.assertEqual(self.db.scalar(f"SELECT oid={self.oid} AND rolvaliduntil='{expired}'::timestamptz FROM pg_roles WHERE rolname='{self.login}';"),'t')
     def test_wrong_oid_refuses_without_extending_either_deadline(self):
         changed={**self.record,'role_oid':self.oid+10000}
         self.assertNotEqual(self.db.sql(r.renew_sql(changed),check=False).returncode,0);self.unchanged()

@@ -86,10 +86,39 @@ class PaperV6APITests(OfflineTestMixin, unittest.IsolatedAsyncioTestCase):
     async def test_closed_state_and_default_auth(self):
         async with self.client(service=False) as client:
             self.assertEqual((await client.get("/v6/status")).status_code, 503)
-            self.assertEqual((await client.get("/health")).json(), {"alive": True, "version": "paper-service-v6"})
+            health = (await client.get("/health")).json()
+            self.assertEqual((health['alive'], health['version']), (True, 'paper-service-v6'))
+            self.assertEqual(health['runtime']['format'], 'dashboard-runtime-public-source-v1')
+            self.assertRegex(health['runtime']['sha256'], '^[a-f0-9]{64}$')
         async with httpx.AsyncClient(transport=httpx.ASGITransport(app=create_app()), base_url="https://paper.invalid") as client:
             self.assertEqual((await client.get("/v6/status")).status_code, 401)
             self.assertEqual((await client.get("/docs")).status_code, 404)
+
+    async def test_production_closed_v6_rollback_uses_current_routes_without_private_credentials(self):
+        from vonneumann.server.paper_app import configured_app
+        env = {'VN_SERVICE_MODE': 'paper-v6-closed', 'PYTHON_DOTENV_DISABLED': '1',
+            'VN_DOTENV_DISABLED': '1', 'VN_ENVIRONMENT': 'production',
+            'SUPABASE_URL': 'https://fxpxsciltakyypunglzr.supabase.co',
+            'VN_ALLOWED_ORIGINS': ORIGIN, 'SUPABASE_PUBLISHABLE_KEY': 'sb_publishable_synthetic'}
+        async def user():
+            return VerifiedUser(USER_A, int(time.time()) + 300)
+        app = configured_app(env, verify=user)
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url='https://paper.invalid') as client:
+            health = await client.get('/health')
+            self.assertEqual(health.status_code, 200)
+            self.assertEqual(health.json()['version'], 'paper-service-v6')
+            for path in ('/v6/status', '/v6/history'):
+                response = await client.get(path)
+                self.assertEqual(response.status_code, 503)
+                self.assertEqual(response.json(), {'detail': 'Paper service is closed'})
+            for path in ('/v6/start', '/v6/stop'):
+                self.assertEqual((await client.post(path, json={'request_id': str(uuid4())})).status_code, 503)
+        for key in ('JUPITER_API_KEY', 'VN_PAPER_DB_PASSWORD', 'RAILWAY_TOKEN',
+                    'BIRDEYE_API_KEY', 'VN_ECONOMIC_PASSWORD', 'VN_RELAY_PASSWORD'):
+            with self.assertRaises(RuntimeError):
+                configured_app({**env, key: 'synthetic-private-value'}, verify=user)
+        with self.assertRaises(RuntimeError):
+            configured_app({**env, 'VN_ALLOWED_ORIGINS': 'https://other.invalid'}, verify=user)
 
     async def test_origin_and_bounded_exact_json_controls(self):
         request = str(uuid4())
@@ -140,7 +169,7 @@ class PaperV6APITests(OfflineTestMixin, unittest.IsolatedAsyncioTestCase):
 
         journal, feed = ControlledJournal(), WaitingFeed()
         service = ProspectivePaperService(journal, feed,
-            V3Config(OWNER, RUN, MARKET, feed.current_binding, fill_policy()), artifacts=EmptyArtifacts())
+            V3Config(OWNER, RUN, MARKET, feed.current_binding, fill_policy()), artifacts=EmptyArtifacts(), require_capacity_protocol=False)
         async def user():
             return VerifiedUser(OWNER, int(time.time()) + 300)
         app = create_app(service, verify=user)
@@ -186,7 +215,7 @@ class PaperV6APITests(OfflineTestMixin, unittest.IsolatedAsyncioTestCase):
                 return await super().scan(after_sequence, limit)
         journal, feed = RecoveringJournal(), WaitingFeed()
         service = ProspectivePaperService(journal, feed,
-            V3Config(OWNER, RUN, MARKET, feed.current_binding, fill_policy()), artifacts=EmptyArtifacts())
+            V3Config(OWNER, RUN, MARKET, feed.current_binding, fill_policy()), artifacts=EmptyArtifacts(), require_capacity_protocol=False)
         async def user():
             return VerifiedUser(OWNER, int(time.time()) + 300)
         app = create_app(service, verify=user)

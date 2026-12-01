@@ -66,6 +66,24 @@ test('v6 history is owner-bound and contiguous; aborted assessments cannot becom
   status:'aborted',selection_eligible:false,fitness_float64:null,roi_float64:null});
  assert.equal(m.parsePaperV6History(aborted,owner,run,1,25).records[0].assessments[0].fitness,null);
 });
+test('native operating bounds preserve permanent closing and refuse malformed or contradictory controls',()=>{
+ const m=module(),value=status();value.operational={protocol:18,can_start:false,terminal:true,close_reason:'history_gap',
+  capacity:{accounted_bytes:1024,normal_limit:1070596096,reserve_bytes:3145728,remaining_bytes:1070595072},
+  recovery:{operator_required:true}};
+ const parsed=m.parsePaperV6Status(value,owner,run);
+ assert.equal(parsed.operational.canStart,false);assert.equal(parsed.operational.terminal,true);
+ assert.equal(parsed.operational.closeReason,'history_gap');assert.equal(parsed.operational.operatorRequired,true);
+ assert.equal(parsed.operational.capacity.accountedBytes,1024);
+ assert.equal(m.parsePaperV6Status(status(),owner).operational,null);
+ for(const mutate of [
+  v=>v.operational.protocol=19,v=>v.operational.can_start=true,v=>v.operational.terminal='false',
+  v=>v.operational.close_reason='x'.repeat(65),v=>v.operational.capacity.accounted_bytes=-1,
+  v=>v.operational.capacity.remaining_bytes=1070596097,v=>v.operational.recovery.operator_required='false',
+ ]){const invalid=structuredClone(value);mutate(invalid);assert.throws(()=>m.parsePaperV6Status(invalid,owner));}
+ value.operational={protocol:null,can_start:false,terminal:false,close_reason:null,capacity:null,recovery:null};
+ assert.equal(m.parsePaperV6Status(value,owner).operational.protocol,null);
+ value.operational.can_start=true;assert.throws(()=>m.parsePaperV6Status(value,owner));
+});
 test('v6 responses have a finite byte budget and never reveal private server errors',async()=>{
  for(const response of [new Response('private-driver-secret',{status:500}),new Response('x'.repeat(262145)),
   new Response(new Uint8Array([255])),json({detail:'private-provider-key'},401)]){

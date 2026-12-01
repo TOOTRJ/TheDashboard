@@ -76,11 +76,17 @@ class RailwayIdentityTests(unittest.TestCase):
     'serviceName':helper.SERVICE_NAME,'numReplicas':1,'sleepApplication':False,'restartPolicyType':'NEVER',
     'overlapSeconds':0,'drainingSeconds':30,'healthcheckPath':'/health','healthcheckTimeout':60,
     'ipv6EgressEnabled':True,'latestDeployment':None},
-   'serviceInstanceLimits':{'containers':{'cpu':0.25,'memoryBytes':500000000}}}
+   'serviceInstanceLimits':{'containers':{'cpu':0.5,'memoryBytes':500000000}}}
   def execute(token,document,variables=None):
    if variables is None:return {'projectToken':{'projectId':helper.PROJECT,'environmentId':helper.ENVIRONMENT}}
    return good if 'service' in variables else project_metadata()
-  self.assertEqual(helper.verify_service('synthetic',execute)['resource_limits']['vcpus'],0.25)
+  self.assertEqual(helper.verify_service('synthetic',execute)['resource_limits']['vcpus'],0.5)
+  good['serviceInstanceLimits']['containers']['cpu']=0.25
+  with self.assertRaises(helper.Refused):helper.verify_service('synthetic',execute)
+  self.assertEqual(helper.verify_service('synthetic',execute,expected_vcpus=0.25)['resource_limits']['vcpus'],0.25)
+  good['serviceInstanceLimits']['containers']['cpu']=0.5
+  for unsupported in (True,1,1.0,0.75):
+   with self.assertRaises(helper.Refused):helper.verify_service('synthetic',execute,expected_vcpus=unsupported)
   for section,field in [('service','projectId'),('service','id'),('serviceInstance','environmentId'),
                         ('serviceInstance','numReplicas'),('serviceInstance','ipv6EgressEnabled')]:
    old=good[section][field];good[section][field]='mismatch'

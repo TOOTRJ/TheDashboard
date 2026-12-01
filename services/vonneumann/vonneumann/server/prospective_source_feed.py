@@ -15,7 +15,7 @@ from uuid import UUID, uuid4, uuid5
 from ..core.prospective_artifacts import (
     SourceRecipe, SourceRecipeReader, history_recipe, mark_recipe, series_recipe,
 )
-from ..core.prospective_runtime import _decoded, _encoded
+from ..core.prospective_runtime import _decoded, _encoded, JournalClosing
 from ..market import provider_acquisition_v3 as acquisition
 from ..market import provider_derivation_v3 as derivation
 from ..market import prospective_source_v3 as source
@@ -113,6 +113,7 @@ class ProspectiveSourceFeed:
         self._closed, self._restored, self._busy = False, False, False
         self._sample_started_ns = None
         self._last_success_monotonic_us = None
+        self._recovery_budget = None
         # Process counters reset on restart. Only counts, byte lengths and fixed
         # safe diagnostics enter status; no raw bodies, URLs, keys or exceptions.
         self._metrics = {'source_process_sample_attempts': 0,
@@ -181,6 +182,13 @@ class ProspectiveSourceFeed:
 
     ack_history = set_consumed_history_sha256
 
+    def set_recovery_budget(self, budget):
+        self._recovery_budget = budget
+
+    def _restore_check(self, **charge):
+        if self._recovery_budget is not None:
+            self._recovery_budget.check(**charge)
+
     def _mark_clock(self, mark):
         # These immutable objects were constructed/replayed through the public
         # parser. Cache only bookkeeping clocks, bound to the identical object.
@@ -222,7 +230,9 @@ class ProspectiveSourceFeed:
         return receipt
 
     async def _check_seal(self, reference):
+        self._restore_check()
         original = await self.journal.get_source(reference.seal_id)
+        self._restore_check(pages=1, bytes=0 if original is None else len(original.get('wire', b'')))
         expected = acquisition.canonical({'kind': 'seal',
             'start_second': reference.start_second, 'end_second': reference.end_second,
             'records_sha256': reference.records_sha256,
@@ -235,14 +245,19 @@ class ProspectiveSourceFeed:
         cached = {}
         for kind in ('mark', 'history', 'series'):
             for digest, wire in await self.store.scan(kind):
+                self._restore_check()
                 recipe = SourceRecipe(wire)
                 _require((recipe.kind, recipe.sha256) == (kind, digest))
                 cached[(kind, digest)] = wire
+                self._restore_check()
+                await asyncio.sleep(0)
         reader = SourceRecipeReader(self.binding.owner_id, self.binding.run_id,
             lambda kind, digest: cached[(kind, digest)])
         originals, after_sequence = {}, 0
         while True:
+            self._restore_check()
             rows = await self.journal.source_inventory(after_sequence=after_sequence, limit=25)
+            self._restore_check(pages=1, bytes=sum(len(row['wire']) for row in rows))
             if not rows:
                 break
             for row in rows:
@@ -251,8 +266,10 @@ class ProspectiveSourceFeed:
                 _require(row['packet_id'] not in originals)
                 originals[row['packet_id']] = row
                 after_sequence = row['sequence']
+                await asyncio.sleep(0)
         marks = []
         for (kind, digest), wire in cached.items():
+            self._restore_check()
             if kind != 'mark':
                 continue
             mark = reader(kind, digest); reference = mark.to_dict()['reference']
@@ -272,10 +289,18 @@ class ProspectiveSourceFeed:
                     for key, value in reference.items()}))
             _require(original.sha256 == digest and replay.wire == wire)
             marks.append(mark)
+            self._restore_check()
+            await asyncio.sleep(0)
         marks.sort(key=lambda mark: int(mark.to_dict()['reference']['ingest_sequence']))
         _require(len({mark.to_dict()['reference']['ingest_sequence'] for mark in marks}) == len(marks))
-        histories = sorted((reader(kind, digest) for kind, digest in cached if kind == 'history'),
-            key=lambda item: int(item.to_dict()['range']['end']))
+        histories = []
+        for kind, digest in cached:
+            if kind == 'history':
+                self._restore_check()
+                histories.append(reader(kind, digest))
+                self._restore_check()
+                await asyncio.sleep(0)
+        histories.sort(key=lambda item: int(item.to_dict()['range']['end']))
         for previous, current in zip(histories, histories[1:]):
             _require(current.to_dict()['previous_history_sha256'] == previous.sha256,
                 'source_history_branch_or_gap')
@@ -301,6 +326,24 @@ class ProspectiveSourceFeed:
         # packets and replay recipes remain in the scoped native journal.
         self._trim_marks()
         self._restored = True
+
+    async def verify_provenance(self):
+        """Verify a frozen native inventory without touching owned live intent.
+
+        A remote winning append can add source dependencies after cold restore.
+        A separate reader checks their original native clocks, packets and seals
+        before the service accepts that prefix. It never invokes the provider
+        factory and leaves this feed's pending original/cadence/publication state
+        untouched, including an uncertain packet caught by the closing fence.
+        """
+        verifier = ProspectiveSourceFeed(self.binding, self.package_sha256,
+            self.journal, self.store, self.transport_factory,
+            interval_seconds=self.interval_seconds)
+        verifier.set_recovery_budget(self._recovery_budget)
+        try:
+            await verifier.restore()
+        finally:
+            await verifier.close()
 
     async def _retain_pending(self):
         packet_id, wire = self._pending
@@ -463,6 +506,14 @@ class ProspectiveSourceFeed:
             self._sample_duration()
             history, series = self._publications[0] if self._publications else (None, None)
             return SourceBatch(mark, history, series)
+        except JournalClosing:
+            # The transport verified a permanent native fence. Preserve this
+            # exact pending source/artifact and let the controller finish Stop;
+            # never relabel a generic SQL failure as this known outcome.
+            self._metrics['source_process_failures'] += 1
+            self._metrics['source_last_safe_error'] = 'source_collection_closed'
+            self._sample_duration()
+            raise
         except (Exception, asyncio.CancelledError):
             # The owning service stops on this fixed diagnostic. Pending bytes
             # stay available for exact same-ID reconciliation in this process.

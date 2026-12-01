@@ -1,5 +1,20 @@
 # Picomatch development tooling review — November 17, 2026
 
+## Resolution — November 30, 2026
+
+[GitHub withdrew GHSA-fc5q-39xc-vjpf](https://github.com/advisories/GHSA-fc5q-39xc-vjpf)
+on November 18 because it is not a security issue. Fresh November 30 full and
+production public npm scans return zero findings without accepting an exception.
+The obsolete active exception is removed; package and lockfile versions are
+unchanged. The exact November 17 policy is retained only as a test fixture, so
+the strict graph, nested-path, runtime-exposure and expiry tests continue to run.
+The active policy rejects the old synthetic finding as unreviewed.
+
+The assessment below records the historical November 17 evidence and does not
+describe a current exception or an outstanding patch requirement.
+
+## Historical November 17 assessment
+
 The fresh full npm audit reports 14 high development dependency findings from
 one leaf advisory, [GHSA-fc5q-39xc-vjpf](https://github.com/advisories/GHSA-fc5q-39xc-vjpf).
 The separate production audit reports zero findings. The affected installed
