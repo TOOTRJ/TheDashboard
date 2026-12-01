@@ -1,10 +1,38 @@
 # How the selected paper probes and evolution work
 
-Reviewed against the hosted `paper-v5` implementation on 2026-10-08. This
-describes the selected finite, two-gene genetic-algorithm pilot. Older probe
-settings and other experimental solvers in the repository are not the current
-hosted profile. Paper money and USD reference prices do not represent Solana
-wallet balances or executed swaps.
+## Current production v6 scope — November 20, 2026
+
+The maintained prospective `paper-v6` runtime is deployed through PR121. Its new
+owner-bound run has passed a bounded provider/Start/Stop canary and stopped-source
+restart; **continuous collection is stopped before the native closing/capacity
+gate**. It has no production assessment or replacement yet. The older v5 owner
+hour below is historical acceptance of a different hosted profile.
+
+V6 retains two integer genes: fast EMA 3–12 and slow EMA 15–60, a 460-pair domain.
+Eight equally funded candidates use the same qualifying observations and common
+evaluation window. Original model inputs, random state, accounts, assessments
+and lineage are retained for deterministic replay. The current prospective
+source is Jupiter Price V3 plus Solana RPC chain/context evidence. It builds
+15-minute **sampled closes** from complete observed minutes; Birdeye historical
+candles are not required for this profile. These are USD reference observations,
+not executable swap quotes, provider OHLCV or wallet fills.
+
+The first warmup needs 915 qualifying observed minutes, then a full 60-minute
+evaluation: at least 975 qualifying minutes (16h15m), plus alignment/gaps and
+scheduling, before replacement. Synthetic history and the earlier run do not
+satisfy this new run's gate. Fitness/mechanical replay does not establish market
+profitability; fee, spread and slippage inputs remain uncalibrated scenarios.
+Do not infer the old v5 one-replacement limit or zero-cost configuration from the
+historical table below. [Current implementation](PAPER-V6-IMPLEMENTATION-2026-11-17.md),
+[PR121 acceptance](RELEASE-PR121-ACCEPTANCE-2026-11-20.md), and
+[remaining empirical work](TODO.md#active-production-paper-plan--november-17-2026).
+
+## Historical paper-v5 rules and owner-hour profile — October 8, 2026
+
+The rest of this document describes the selected finite v5 two-gene pilot as
+reviewed on October 8. Its data source, cost and lifecycle settings are historical,
+not the current v6 operating configuration. Paper money and USD reference prices
+do not represent Solana wallet balances or executed swaps.
 
 **A probe is one candidate strategy and its independent paper account.** It has
 a fixed genome for its evaluation window, a unique identity, cash, positions,
@@ -12,7 +40,7 @@ observed equity/risk, trade history, generation and ancestry. A colony compares
 eight probes against the same observations. Evolution changes numeric strategy
 parameters; it does not rewrite its own software.
 
-| Selected setting | Current value |
+| Historical v5 setting | Recorded value |
 | --- | --- |
 | Colony paper capital | $1,000 USD |
 | Founders | Eight accounts, $100 each; $200 reserve |

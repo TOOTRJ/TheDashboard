@@ -110,10 +110,17 @@ test("duplicate paths and oversized graphs cannot amplify evaluator work", () =>
 });
 
 const current = new Date("2026-11-17T22:00:00Z");
+const historicalPicomatchPolicy = JSON.parse(readFileSync(new URL("./fixtures/picomatch-policy-2026-11-17.json", import.meta.url), "utf8"));
 function picomatchFixture() {
   const value = JSON.parse(readFileSync(new URL("./fixtures/picomatch-audit-2026-11-17.json", import.meta.url), "utf8"));
-  return { ...value, policy: structuredClone(activePolicy) };
+  return { ...value, policy: structuredClone(historicalPicomatchPolicy) };
 }
+test("the active policy retains no withdrawn exceptions and refuses the historical Picomatch finding", () => {
+  assert.deepEqual(activePolicy, { version: 1, exceptions: [] });
+  const value = picomatchFixture();
+  assert.throws(() => assessAudit(value.report, value.lock, activePolicy,
+    { mode: "full", now: current }), /Unreviewed advisory/);
+});
 test("the November17 exception admits exactly fourteen dev findings and fifteen pinned lock paths", () => {
   const value = picomatchFixture();
   const result = assessAudit(value.report, value.lock, value.policy, { mode: "full", now: current });
@@ -125,7 +132,7 @@ test("the November17 exception admits exactly fourteen dev findings and fifteen 
   assert.throws(() => assessAudit(value.report, value.lock, value.policy, { mode: "production", now: current }), /Production/);
 });
 
-test("the current exception rejects changed nested paths, versions, runtime exposure and dependency edges", () => {
+test("the historical exception rejects changed nested paths, versions, runtime exposure and dependency edges", () => {
   for (const mutate of [
     value => { value.lock.packages["node_modules/tinyglobby/node_modules/picomatch"].version = "4.0.8"; },
     value => { value.lock.packages["node_modules/picomatch"].dev = false; },
@@ -143,7 +150,7 @@ test("the current exception rejects changed nested paths, versions, runtime expo
   }
 });
 
-test("the current exception expires without permitting missing or altered advisory graph evidence", () => {
+test("the historical exception expires without permitting missing or altered advisory graph evidence", () => {
   const value = picomatchFixture();
   assert.throws(() => assessAudit(value.report, value.lock, value.policy,
     { mode: "full", now: new Date("2026-11-24T00:00:00Z") }), /Expired/);

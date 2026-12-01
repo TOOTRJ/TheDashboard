@@ -8,42 +8,43 @@ cloud tools: another project uses the same local and cloud accounts.
 ## Nestegg (retirement calculator)
 
 The feature at `/nestegg` is documented in [README-NESTEGG.md](README-NESTEGG.md).
-Its financial-model, privacy, result-identity and export audit items remain open
-in [TODO.md](TODO.md); existing outputs are not independently accepted financial
+Its remaining financial-model, export-quality and broader audit items are listed
+in [TODO.md](TODO.md). Completed account/session privacy repairs retain their
+accepted scope; existing financial outputs are not independently accepted
 projections.
 
-## Current implementation status — 2026-11-17
+## Current implementation status — 2026-11-20
 
 Vercel hosts the authenticated dashboard, Supabase stores application data and the
-paper ledger, and Railway hosts the Python worker. PR119 and documentation PR120
-are merged. The first continuous run reached bootstrap but failed before its
-first evaluation; its original owner Stop is now independently verified at head
-2, with zero open positions and all history retained. The next local reliability
-candidate addresses repeated mark parsing and stale-sample/current-mark recovery,
-plus finite credential renewal. Its release and a fresh pilot's complete
-observation gate remain pending. The dated checkpoint in
-[the preflight](CONFIGURATION-PREFLIGHT.md) records the evidence and boundaries.
+paper ledger, and Railway hosts the Python worker. PR121's reviewed reliability
+and finite-renewal code is merged and deployed; all eight exact-head CI jobs pass.
+The replacement run passed the actual owner Start/Stop/provider-original canary
+and a same-image stopped-source restart. Its retained prefix is 2 sources, 1 mark,
+2 controls, head 0, and no economic entries. The old stopped run and its history
+are preserved; its exact retired database login is now closed.
 
-The active work joins the two-EMA prospective model to durable observations,
-restartable state, owner controls and dashboard history. Initial warm-up requires
-915 complete qualifying minutes, followed by a full 60-minute evaluation before
-the first replacement. Source adoption and the bounded native/hosted launch
-checks are accepted. Stale-sample recovery, finite credential renewal, genuine-gap
-succession and terminal/storage headroom remain prioritized in the active TODO
-before claiming reliable unattended operation.
+**Continuous collection remains stopped pending native closing/Stop capacity
+reservation and its acceptance tests.** The representative seeded planning scenario
+is 58.40 MiB/hour at ideal 20-second intervals; the current cap does not reserve
+terminal work. A private 3 MiB proposal is not installed or fully proved. After
+that gate, the prospective two-EMA model needs 915 complete qualifying warmup
+minutes plus a full 60-minute evaluation before the first replacement. No
+production v6 evaluation, replacement, profitability or unattended acceptance is
+claimed. [Release evidence](RELEASE-PR121-ACCEPTANCE-2026-11-20.md).
 
-This personal application uses one production Supabase database and one Vercel
-project. Pull requests retain offline verification; only `main` automatically
-deploys to Vercel production. Branch previews and separate staging databases are
-not required. Railway releases target only the pinned Dashboard worker. Private
-worker credentials stay in that service; browser variables never carry them.
+This personal app uses one production Supabase database and one Vercel project.
+Reviewed pull requests and offline checks precede merges; only `main` deploys to
+Vercel production. Branch previews are disabled. Railway releases separately
+target the pinned Dashboard worker. Private worker credentials remain in that
+service; browser variables never carry them. The finite pilot role expires
+November 27, 2026 at 20:51:42.328016 UTC and has no automatic renewal.
 
 See [TODO.md](TODO.md) for the active ordered checklist,
 [MVP-READINESS.md](MVP-READINESS.md) for acceptance details,
 [CONFIGURATION-PREFLIGHT.md](CONFIGURATION-PREFLIGHT.md) for target/release evidence,
-and [RAILWAY-SETUP.md](RAILWAY-SETUP.md) for worker configuration. Further data/cost
-research and the broader dashboard audit can run alongside implementation. Live
-funding, signing, swaps and activation require separate authorization.
+and [RAILWAY-SETUP.md](RAILWAY-SETUP.md) for worker configuration. Data/cost research
+and the broader dashboard audit can proceed alongside the capacity gate.
+Live funding, signing, swaps and activation require separate authorization.
 
 ## Getting Started
 
@@ -111,7 +112,7 @@ Real PostgreSQL cases require the reviewed native wheel bundle and `scripts/chec
 --allow-isolated-postgres` and the reviewed owned fixture setup. Their passing
 results establish the tested scope, not hosted source, COMMIT, quota or latency
 acceptance. [CI gates and isolation](CI-VERIFICATION.md) document the three
-independent verification gates, seven required jobs and their first-run acceptance requirement. Actual browser
+independent verification gates, eight required jobs and their first-run acceptance requirement. Actual browser
 acceptance and broader audit closeout remain separate QA work.
 
 ## Release boundaries
@@ -122,10 +123,11 @@ Railway identities before consequential operations. Use only the dedicated
 Dashboard Vercel profile; retain the other agent's credentials, tools and processes.
 
 A dashboard Git deployment does not deploy or activate the Python worker.
-The ordered next steps are strict portable configuration repair, complete
-independent version 2 SQL semantics, atomic native compact effects, exact
-restoration, verified retention and new-version reader compatibility, then
-closed-package and bounded hosted acceptance. Prepare migration verification and
-evidence-preserving rollback before any authorized forward application. Expanding
-genes, replacing optimizers and real execution follow their separate research
-and authorization gates.
+The next production gate is native closing/terminal reserve and exact capacity
+accounting, followed by a reviewed supervised observation window, real v6
+replacement and seeded-model recovery. Gap succession, checkpoint/retention and
+finite renewal complete unattended continuity later. Prepare forward migration
+verification and a closed compatible rollback before any authorized installation.
+Gene expansion, optimizer changes and real execution follow their separate
+research and authorization gates. Historical laboratory plans do not supersede
+[the active TODO](TODO.md#active-production-paper-plan--november-17-2026).

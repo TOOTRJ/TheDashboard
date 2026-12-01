@@ -1,4 +1,15 @@
-# Dependency security review — current advisory review 2026-11-17
+# Dependency security review — current advisory review 2026-11-30
+
+Full and production public npm scans both return **zero findings**, with no
+accepted exceptions. GitHub withdrew [GHSA-fc5q-39xc-vjpf](https://github.com/advisories/GHSA-fc5q-39xc-vjpf)
+on November 18 because it is not a security issue. The obsolete active policy
+entry is removed; package and lockfile versions are unchanged. The exact old
+policy remains only in a historical test fixture, retaining all graph/path,
+runtime-exposure and expiry regressions. The active policy refuses the old
+synthetic finding rather than allowing a withdrawn advisory indefinitely.
+[Resolution and historical evidence](security/PICOMATCH-REVIEW-2026-11-17.md).
+
+## Historical November 17 review
 
 The fresh production npm audit is clean. The full audit now reports 14 high
 development graph findings from the newly reviewed picomatch advisory

@@ -1,33 +1,58 @@
 # Dashboard configuration and access preflight
 
-## Reliability follow-up — November 20, 2026 MST
+## Current production acceptance — November 20, 2026 MST
 
-The first continuous paper run reached bootstrap but failed before evaluation or
-replacement. The exact owner-bound database scope retained 2,017 sources and
-1,982 artifacts. The final status showed no pending source and zero source-feed
-failures, but 15.107 seconds of sample processing and 14.612 seconds since the
-earliest original receipt. Repeated full-wire parsing of roughly 1,674 retained
-marks in status/rolling-cache bookkeeping is an avoidable fresh-path cost. A
-local equivalent-original benchmark measured 0.656 seconds for the old scan and
-0.000427 seconds for cached trim plus status; this is not target-host acceptance.
-The independently reproduced stale-pending latch is a separate defect.
+[PR121](https://github.com/TOOTRJ/TheDashboard/pull/121) is merged as
+`4d5afc73b7fa1c7975150fd315303cc3abd392e5`; its tree matches reviewed head
+`eea01c3a078087d474260cdf8f170720f4637048`. All eight jobs in
+[CI run 44816584737](https://github.com/TOOTRJ/TheDashboard/actions/runs/44816584737)
+passed. Exact Dashboard Vercel production [deployment detail wQuLktFJc51vDJQ78UsVT6oQAiZ9](https://vercel.com/orderoftheredjester/the-dashboard/wQuLktFJc51vDJQ78UsVT6oQAiZ9)
+is READY, and exact Railway deployment
+`51616703-20b1-49c6-88cf-ee0978768299` is SUCCESS/running from the reviewed export.
+Branch previews remain disabled; no additional cloud environments were created.
 
-The original owner Stop was sent once and independently matched in native
-storage. The HTTP acknowledgment was not observed; it was not blindly retried.
-Native head is now 2, and authenticated browser status is stopped with no open
-positions. All source history remains retained. An already missing history
-interval cannot be repaired by changing clocks or replaying a new identity.
+The release fixes typed stale-sample recovery, cleanup before clearing or
+publishing work, repeated mark parsing in bookkeeping, and current-mark admission.
+Structural/causal defects and uncertain storage still fail closed; no original
+bytes, clocks or freshness limits were relaxed. The finite credential-renewal
+operator is released with lifecycle locking and full role/table/column ACL
+regressions. No renewal or new schema migration was applied.
 
-The next local candidate includes narrow stale-sample classification, cleanup
-before clearing pending work, identity-bound process bookkeeping, and a pure
-current-mark preflight before economic preparation. It also includes finite
-credential renewal with immutable initial bytes, serialized lifecycle operations,
-exact role/OID/binding checks and native permission postconditions. No renewal or
-new schema migration has been applied. Release requires the composed exact-head
-checks, review and explicit hosted acceptance; a new owner-bound run must pass
-its own complete warmup/evaluation gate. See [the active TODO](TODO.md#active-production-paper-plan--november-17-2026).
+The replacement owner-bound run `f917c736-8687-46bc-9756-8e353346cb04` passed the
+bounded actual owner Start → samples → Stop canary. Both HTTP request IDs match
+their native originals. The settled retained prefix is **2 sources, 1 mark,
+2 controls, head 0, 16,477 bytes, zero economic entries and rejections**. One
+complete Jupiter/RPC trio was independently reconstructed; original mark receipt
+ages were 1.268440/0.809809/0.493566 seconds. The other source is a retained
+incomplete Stop-cleanup attempt with zero provider HTTP requests. It is not a
+second accepted market observation.
 
-## Production paper pilot checkpoint — November 17, 2026 MST
+A same-image restart was acknowledged. Fresh owner-authenticated status restored
+the same run, original Stop and head 0, one accepted source record, no pending
+work/reconciliation, and zero process-local sampling/provider counters. All 27
+Railway variables and the native prefix were unchanged. The retired old pilot
+login is now independently verified closed, with zero sessions; its head 2,
+2,017 sources and 29,107,236 retained bytes remain intact. The new pilot role was
+not changed. Its finite deadline is **November 27, 2026 at 20:51:42.328016 UTC
+(13:51 MST)**; there is no automatic renewal.
+
+Fresh November 20 full/production advisory checks return zero findings and no
+accepted exceptions after GitHub withdrew `GHSA-fc5q-39xc-vjpf`. Remove its obsolete
+policy exception and update the dated review in a separate small PR; the earlier
+November 17 counts remain historical. No policy or lock change is included here.
+
+**Collection remains stopped.** Before continuous collection, implement and
+accept native closing/Stop capacity reservation and exact accounting. The
+representative seeded planning scenario is 58.40 MiB/hour at ideal 20-second
+intervals, not measured sustained hosted throughput or a storage guarantee. A
+3 MiB terminal reservation is a private proposal, not installed or fully proved.
+Then begin a reviewed qualifying observation window: 915 complete warmup minutes
+plus the full 60-minute evaluation means at least 975 qualifying minutes
+(16h15m), plus alignment, gaps and scheduling, before the first replacement.
+No production v6 evaluation/replacement, profitability or unattended acceptance
+is claimed. [Release evidence and remaining gates](RELEASE-PR121-ACCEPTANCE-2026-11-20.md).
+
+## Historical production paper pilot checkpoint — November 17, 2026 MST
 
 PR119 is merged as `39789c7821421b51050330b039b3578c12574f89`; tree
 `5eb5875503c1c25274c1b552417cdfe6603f59a0` matches tested head
