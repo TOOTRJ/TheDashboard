@@ -1,0 +1,166 @@
+# PR122 paper closing and capacity release — December 1, 2026
+
+This records the production release of the maintained protocol-18 paper path.
+It distinguishes deployment acceptance from the owner-control canary, actual
+qualifying collection, and the separately unshipped checkpoint experiments.
+No wallet funding, signing, transaction broadcast or live trading is included.
+
+## Reviewed source and CI
+
+[PR122](https://github.com/TOOTRJ/TheDashboard/pull/122) merged at
+07:06:29 UTC as `cb7a56e4a1a17ca7b80e2853e283e77a6b7c0750`.
+Its reviewed head is `080b113c03a00b398af3316a8323f7c7f7ab6e71`;
+both have Git tree `a324f8902653c653e971ba303ce18917b0d6285a`.
+The repository identity was verified as `TOOTRJ/TheDashboard`, immutable
+repository ID `1141090963`, before merge. No direct push to main was used.
+
+All eight jobs of [exact-head CI run 46591208132](https://github.com/TOOTRJ/TheDashboard/actions/runs/46591208132)
+completed successfully. Ordinary suites executed 2,284 cases. Native suites
+executed 754 of 764 reported cases; the ten unexecuted cases are the explicit
+optional measurements, with zero unexpected or required-opt-in skips. All
+19 native closing cases and eight native renewal cases executed and passed.
+All original native test repetitions and current job deadlines were preserved.
+The complete-module shard balancing changes scheduling, not acceptance criteria.
+
+The obsolete withdrawn-advisory exception is removed. The development
+`cross-spawn` lock entry is upgraded to 7.1.2. Final full and production advisory
+gates report zero findings and no accepted exceptions. The historical policy
+fixtures remain available for regression coverage.
+
+## Exact production targets
+
+| Provider | Authorized target | Immutable identity |
+| --- | --- | --- |
+| Vercel | `the-dashboard`, owner `orderoftheredjester` | project `prj_wFUe9k9USVreOQcmQKNWRAVsx5fH`; team `team_8iNNxiNjrOseD4gdSCHkQEzF` |
+| Supabase | `The Dashboard`, organization `Valentine Jester` | project `fxpxsciltakyypunglzr`; organization `cqfnnaunmupdyobkyqfo` |
+| Railway | `The Dashboard Worker`, workspace `Red Jester's Projects` | project `38facb49-4de9-4d66-85aa-2861e0306dcf`; workspace `f3fcd4b2-e424-4c6b-ac33-91196ccc96e1` |
+| Railway runtime | `production` / `dashboard-paper-worker` | environment `9bbe52c6-2305-467a-bf39-8d5e1a98e4e4`; service `8e78ad4b-1d8f-43e7-898a-3882ac5053d7` |
+
+These identities were checked before their corresponding remote operations.
+Shared logins, other projects, account billing and organization-wide settings
+were not changed. The personal production-only process remains in force:
+reviewed PR, exact-head checks, merge, production verification; branch previews
+remain disabled.
+
+## Frontend accepted
+
+Vercel production deployment `dpl_AXYfH4vTUS4fpnsffJy5o6Ut81g8` is READY on
+the exact merge commit above. The canonical
+[Dashboard](https://the-dashboard-chi.vercel.app) alias resolves to that deployment.
+Anonymous `/login` returns 200 HTML, `/probes` redirects to the same-origin
+login, and `/api/v1/test?limit=1` refuses with 401 JSON. These are anonymous
+checks; they do not establish signed-in owner controls or economic correctness.
+
+## Forward database migration accepted
+
+Migration `20261130010000_vonneumann_paper_v6_closing.sql` is installed and
+verified as protocol 18. Its 34,709-byte migration has SHA256
+`3fd7e5de2a79b518be273bc06a482f78dc10c5c920d6b410eea7197d0cc6cd1c`.
+The installed RPC body SHA256 is
+`68b4e05da3ca906562687318578978d167af8c7ba24df6dff1f9c80156e9d60a`;
+RPC OID `86128` is preserved. Source migrations 16 and 17 remain unchanged.
+
+Independent read-only before/after captures matched all retained-original
+counts and digests: 1,983 artifacts, 2,019 sources, six controls, two entries,
+zero rejections, three bindings and two run heads. Only intended accounting
+and protocol/cache fields are excluded from that comparison. New pilot binding
+issuance occurs after this preservation check and is a separate authorized
+change. No original history was deleted or assigned to another account.
+
+The old expired November-20 pilot login is closed, password-cleared and
+session-free. Its run `f917c736-8687-46bc-9756-8e353346cb04` remains retained.
+A superseded, uninstalled migration draft was retained byte for byte as a
+private historical preparation; only the final migration hash above was applied.
+
+## Worker release and finite pilot
+
+The immutable worker export has 144 files / 2,114,945 bytes and manifest SHA256
+`ede1dfdf6a5a6357f003324afb3002230e7b34bf96da23e9142c67735cee545c`.
+The public runtime observation covers 142 files / 2,113,754 bytes with SHA256
+`50f01a120c822c1d84cad9b21588232a254794ca2c37492dae20498f16161ddb`.
+This is a source observation, not remote image attestation.
+
+The new compatible closed rollback deployment
+`39dfbb1e-5876-4661-a1e2-05a7e0ec2cbb` was accepted as SUCCESS and the sole
+active deployment before the paper upload. Its exact snapshot contains eight
+public configuration values and no database/provider credentials. Nine
+anonymous public HTTPS checks passed, including health source/UID/Python,
+401 owner-route refusals, 403 foreign-origin refusal, disabled documentation
+and legacy routes, and `Cache-Control: no-store` throughout.
+
+The service limits are verified as 0.5 vCPU and 500,000,000 bytes RAM. The first
+CPU-only API update unexpectedly reset memory to the platform default; release
+stopped on readback. A separately recorded compensation explicitly supplied
+both approved limits and verified that no other service settings changed.
+Future limit changes must specify both fields. The $20/month pilot ceiling is
+a design budget; these resource limits are not an account-wide spending cap.
+
+The fresh finite pilot is owner-bound to `theorderoftheredjester@gmail.com`,
+owner UUID `51406818-2224-4300-91ff-83fe73af40bd`, run
+`730bbbdb-9af1-4e94-a9cd-d3d5c6b6ebc5`, role OID `90273`. Its initial deadline
+is **December 8, 2026 at 07:22:01.062721 UTC**. Exact owner/run binding, role OID,
+deadline, two-connection limit, restricted attributes, no memberships, RPC-only
+access and absence of direct table/column permissions passed. No password or
+private original is included in this receipt.
+
+The paper configuration has 27 values. Exactly the five fresh run/login/password/
+market-epoch/principal-binding values differ from the previous paper snapshot;
+the other 22 values are byte-identical. Its deployment
+`60748965-98e6-45c2-80b0-d87f3718b8ba` was accepted at **07:29:43 UTC** as
+SUCCESS, the sole active deployment, with the exact 27-value snapshot and the
+closed rollback still available. The distinct paper process instance is
+`f27aec5a-10ee-4baa-ad6a-c5922b6d8617`; source, UID and Python match the accepted
+closed stage. The new run has zero sources, artifacts, entries, rejections or
+controls, head zero and no closing/rescue state. The owner canary baseline is
+saved. The worker is idle; owner controls and qualifying collection are not
+established by this deployment acceptance.
+
+At 07:30:11 UTC, the paper deployment also passed all nine anonymous HTTPS
+boundary checks with its exact runtime instance/source, UID and Python. The
+same source was deployed in the closed and paper stages; credentials enter only
+through the reviewed service variables.
+
+A bounded resource read identified the exact new paper deployment as latest
+SUCCESS and obtained both CPU/RAM usage and their matching limit series. Two
+60-second-average samples at 07:28/07:29 UTC had maximum CPU usage
+0.0335615167 vCPU against 0.5 (6.7123%) and memory 0.067596288 GB against the
+reported 0.49999872-GB limit (13.5193%). These are startup/idle samples, not
+active collection, evolution, replay, peak RSS or full-month cost acceptance.
+
+## Remaining acceptance gates
+
+1. Complete an actual owner Start → usable warmup observation → Stop canary.
+   Correlate both native original control IDs and independently replay the
+   retained source/mark. User-reported UI evidence must not be relabeled as an
+   observed HTTP 202 response.
+2. Start the supervised qualifying run after the canary. Require 915 genuine
+   qualifying warmup minutes, the full 60-minute common evaluation, first
+   replacement and following generation. Verify assessments, holdings, costs,
+   lineage and dashboard history. Gaps/alignment can lengthen the minimum 975
+   minutes. Synthetic fixture time does not count.
+3. Measure actual current-deployment CPU/RAM, provider/native latency, source
+   continuity, logical and physical storage, replay behavior and cost. The
+   maintained 900-second / 128-MiB / 1,024-entry / 4,096-page full-recovery limits
+   remain safety bounds rather than a checkpoint or a success guarantee.
+4. Finish reviewed checkpoint/source-cache continuity separately. Existing
+   experiments are not in the maintained runtime or installed protocol. The
+   one-sample/minute checkpoint size measurement does not prove the production
+   two-samples/minute profile fits; held-position, risk/Stop, key-loss and
+   uncertain-install composition plus actual hosted restart remain open.
+
+The 1,024-entry limit counts economic journal entries, not source observations.
+Warmup can retain roughly 1,830 observations at the intended 30-second cadence
+before creating an economic model. The 120-observation economic measurement
+spans only 59 minutes 30 seconds; it must neither be called a complete hour nor
+be projected across warmup. Existing source and economic measurements suggest
+the first qualification may fit the current budget, but a composed production-
+density trace has not established that result. Following-generation acceptance
+also does not imply indefinite operation. Checkpoints improve recovery cost;
+they do not reduce retained-original storage or remove the need for a reviewed
+retention/succession policy.
+
+The worker retains its NEVER restart policy. Two EMA genes remain the search
+space. Neither this release nor the experiments authorize unattended operation,
+profit claims or live trading. See [current backlog](TODO.md),
+[maintained mechanism](PAPER-V18-CLOSING-AND-RECOVERY-2026-11-30.md) and
+[capacity evidence](services/vonneumann/PAPER-CAPACITY-BOUNDS-2026-11-30.md).

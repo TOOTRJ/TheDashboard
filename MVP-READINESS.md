@@ -1,15 +1,63 @@
 # Evolutionary trading bot MVP readiness
 
-## November 30 prepared implementation
+## December 1 release position and remaining paper gates
 
-The ordered native closing/rescue, capacity and bounded recovery candidate is
-ready for composed review/CI; it is not production acceptance. The old expired
-pilot role is closed with all history retained. New schema/source/closed-rollback
-and owner-canary gates precede a fresh real 975-minute qualification window.
-Fast checkpoint/source-cache continuation remains a separate uncompleted task.
-[Exact candidate scope and limits](PAPER-V18-CLOSING-AND-RECOVERY-2026-11-30.md).
+PR122 source, exact-head eight-job CI, Vercel production and Supabase protocol 18
+installation are accepted. Reviewed `080b113c03a00b398af3316a8323f7c7f7ab6e71` and
+main merge `cb7a56e4a1a17ca7b80e2853e283e77a6b7c0750` have the same tree. CI ran
+2,284 ordinary and 754 native cases; ten allowlisted optional measurements were
+unexecuted, with zero required-opt-in or unexpected skips. The canonical Vercel
+production deployment is READY from the merge. [Release receipt](RELEASE-PR122-ACCEPTANCE-2026-12-01.md).
 
-## Current production acceptance — November 20, 2026 MST
+Native closing, a fitting conditional Stop at each admitted head, terminal
+original readback, complete logical accounting and bounded full-original recovery
+are implemented. The 1-GiB native budget retains 3 MiB for closing; the service
+reserves 28,839,936 bytes per whole iteration and bounds recovery at 900 seconds,
+128 MiB of fetched wires, 1,024 economic journal entries and 4,096 pages.
+These are operating policy and finite proofs, not a
+promise of uninterrupted Railway recovery. The existing service has one 0.5-vCPU/
+500,000,000-byte replica within the $20/month pilot design ceiling; sustained
+CPU/RAM, physical storage, provider quota, latency and actual cost still need
+pilot measurements.
+
+The new same-source closed-v6 rollback (`39dfbb1e…`) is accepted. Fresh owner-bound
+run `730bbbdb-9af1-4e94-a9cd-d3d5c6b6ebc5` expires December 8 at 07:22:01 UTC
+(00:22:01 MST), without automatic renewal. Paper deployment
+`60748965-98e6-45c2-80b0-d87f3718b8ba` passed idle acceptance at 07:29:43 UTC
+on December 1 as the sole active deployment. Reviewed source, UID 10001/CPython 3.12.14
+and exact 27-variable snapshot match; fresh native head 0 retains zero economic,
+source, artifact, control and rejection rows at that checkpoint. It is not
+collecting. Nine public HTTPS checks and early idle resource samples pass. Finish
+owner Start→sample→Stop/native-original and restart checks before supervised
+collection; no new owner canary is claimed here.
+
+The immediate sequence is: accept that fresh hosted canary, begin supervised
+collection, then verify 915 qualifying warmup minutes plus a full 60-minute common
+evaluation (at least 975 minutes/16h15m, plus alignment and gaps). Accept the first
+replacement and following generation with assessments, holdings, lineage and
+history. A working deployment, warmup or bootstrap alone does not close PAPER-06
+or establish profitability.
+
+Fast native 19/HMAC/source-cache work is unshipped research. Its cash-only joined
+proof uses a separately pinned synthetic clock; actual production two-samples/minute
+checkpoint fit under 8 MiB, decoded/RSS bounds, held-state joins, cumulative source-tail
+budgets, key lifecycle and hosted continuity remain open. Keep two EMA genes.
+Live custody/signing/submission/risk/reconciliation and explicit activation follow
+paper acceptance; funding, signing and swaps remain separately authorized work.
+[Contract and gate order](PAPER-V18-CLOSING-AND-RECOVERY-2026-11-30.md) ·
+[Active TODO](TODO.md#active-production-paper-plan--november-17-2026).
+
+The 1,024-entry recovery cap counts economic journal entries, not source samples.
+At the intended 30-second cadence, 915 warmup minutes can produce about 1,830 source
+observations plus seals/recipes, with economic head 0 until bootstrap. Source
+records still consume byte/page/storage budgets. Do not project post-bootstrap
+economic growth over warmup; actual production qualification fit at this cadence
+remains unproved.
+
+All November 20 and earlier sections below are historical, including their expired
+role, former resource limits and obsolete rollback/security-cleanup status.
+
+## Historical production acceptance — November 20, 2026 MST
 
 [PR121](https://github.com/TOOTRJ/TheDashboard/pull/121) is merged as
 `4d5afc73b7fa1c7975150fd315303cc3abd392e5`; its tree matches reviewed head

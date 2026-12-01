@@ -1,12 +1,27 @@
 # Paper closing, operating bounds and recovery — November 30, 2026
 
-## Candidate scope and release gate
+## Released protocol 18 and remaining operating acceptance
 
-This is the prepared protocol-18 implementation, pending composed CI, reviewed
-merge, exact-target migration/deployment and hosted acceptance. It is not a
-record of a completed production evaluation or unattended continuity.
+PR122 is merged as `cb7a56e4a1a17ca7b80e2853e283e77a6b7c0750`, with the same
+tree as reviewed `080b113c03a00b398af3316a8323f7c7f7ab6e71`. All eight jobs in
+[CI run 46591208132](https://github.com/TOOTRJ/TheDashboard/actions/runs/46591208132)
+passed. Exact Vercel production is READY from the merge, and protocol 18 is
+installed in the verified Dashboard Supabase project with base 16/forward 17 and
+RPC OID/ACL preserved. The service's 0.5-vCPU/500,000,000-byte profile and a new
+same-source closed-v6 rollback (`39dfbb1e…`) are accepted.
 
-The verified production baseline remains PR121. Its November 20 pilot login
+Railway paper deployment `60748965-98e6-45c2-80b0-d87f3718b8ba` passed idle
+acceptance at 07:29:43 UTC on December 1. It is the sole active deployment, with
+the exact 27-variable snapshot, reviewed source, UID 10001 and CPython 3.12.14.
+Fresh run `730bbbdb-9af1-4e94-a9cd-d3d5c6b6ebc5` retains head 0 and zero economic,
+source, artifact, control and rejection rows at that checkpoint. Its finite
+login expires December 8 at 07:22:01 UTC (00:22:01 MST), without automatic renewal.
+All nine public HTTPS checks and two 60-second idle resource samples pass. Actual
+owner canary/restart, sustained collection/recovery measurements and genuine
+915+60-minute qualification remain pending. Idle is not active collection or a
+completed production evaluation. [Current release receipt](RELEASE-PR122-ACCEPTANCE-2026-12-01.md).
+
+The historical PR121 November 20 pilot login
 expired on November 27 and was closed on November 30 after exact project,
 original role and zero-session checks. Its head 0, two sources, one mark, two
 controls, 16,477 raw wire bytes and original Stop remain unchanged. No history
@@ -82,7 +97,7 @@ Measure aggregate growth and actual headroom during the pilot. Do not add
 TOAST twice when reporting table size, and do not infer seven days of capacity
 from a seven-day credential.
 
-The planned worker profile is one 0.5-vCPU / 500,000,000-byte replica, within the
+The accepted worker profile is one 0.5-vCPU / 500,000,000-byte replica, within the
 approved $20/month pilot design ceiling. At current container prices, full-month
 CPU/RAM use at those caps plans at about $15 before egress, taxes and unrelated
 account use. This is a project-only resource change, not a subscription,
@@ -92,8 +107,9 @@ and source/SQL latency remain hosted measurements. [Capacity evidence](services/
 ## Recovery implementation and remaining continuity work
 
 Recovery verifies original native packets/receipts/seals and replays the actual
-kernel. The policy is 900 seconds, 128 MiB of fetched wires, 1,024 entries and
-4,096 pages. It yields between owned work, keeps health/status/Stop available,
+kernel. The policy is 900 seconds, 128 MiB of fetched wires, 1,024 economic
+journal entries and 4,096 pages. It yields between owned work, keeps
+health/status/Stop available,
 and exposes operator-required state if a complete verified prefix is unavailable.
 It never publishes a partial model as recovered. Advanced remote prefixes also
 require a separate read-only provenance check that preserves live pending work.
@@ -103,11 +119,20 @@ recover without a missing minute on Railway. Actual dense-fixture replay of
 481 entries used 181.52 CPU seconds before real source/SQL work. A genuine gap
 cannot be filled by changing clocks or requesting retrospective prices.
 
+The 1,024-entry limit applies to economic journal entries, not warmup source
+observations. At the intended 30-second cadence, 915 warmup minutes can retain
+about 1,830 source observations plus seals/recipes while the economic head stays 0
+until bootstrap. Sources still consume the shared byte/page/storage budgets.
+The dense post-bootstrap economic growth measurement must not be projected over
+warmup. Actual whole-window qualification fit at production cadence is unproved.
+
 Fast authenticated checkpoint and source-cache continuation remain separate,
-uncompleted work. A candidate trusted-issuer/HMAC design needs an exact whitelist
-inverse and re-encoding proof for GA/RNG/cohort/ledger/history state, native
-head/tail binding, original source authority and safe key-loss behavior. No
-checkpoint import, pickle, or state-mirror cast is enabled by this release.
+unshipped research. The isolated native 19/HMAC proposal now has a cash-only
+joined source/kernel/tail proof using an explicitly synthetic clock; it is not
+canonical production or actual 15-hour collection. Actual production two-samples/
+minute fit under 8 MiB, decoded/RSS bounds, held-state joins, cumulative source-tail
+budgets, key lifecycle and hosted recovery remain unproved. No checkpoint import,
+pickle or state-mirror cast is enabled by this protocol 18 release.
 
 ## Local evidence and ordered production acceptance
 
@@ -129,25 +154,29 @@ checkpoint import, pickle, or state-mirror cast is enabled by this release.
   The complete 21-case protocol-18 service module moves to ordinary shard 1;
   every test, original repetition and existing deadline is retained. The real
   discovery Counter and all unrelated assignments are checked independently.
-  The corrected source still requires all eight actual CI jobs to pass.
+  All eight final-head jobs now pass: 2,284 ordinary and 754 native cases executed,
+  with ten allowlisted optional measurements unexecuted and zero required-opt-in
+  or unexpected skips. All 19 closing and eight renewal cases passed. The actual
+  discovery partition retains 3,048 occurrences and 54 original repeats; 14 focused
+  partition guards pass. These checks do not establish long-window operation.
 - Public health adds a bounded boot-time fingerprint of public runtime source,
   UID, Python version and process nonce. It reads no environment values. This is
   a source observation, not remote attestation or proof of model acceptance.
 
 The production order is:
 
-1. Accept all eight actual CI jobs on the final source, review/merge that tree,
-   and verify the exact Vercel, Supabase and Railway targets again.
-2. Prepare and apply the forward migration with all old bound roles `NOLOGIN`
-   and zero old sessions. Preserve base migrations 16/17, RPC OID/ACL and exact
-   source/history receipts. Unknown outcomes reconcile the same original.
-3. Accept a **new same-source closed-v6 rollback deployment** on the existing
-   Railway service. The historical `04c` deployment is removed and ineligible;
-   it cannot serve as the rollback. The new closed profile uses the exact eight
-   public service values and no provider/native/admin/management credentials.
-4. Issue a distinct, finite owner-bound pilot; deploy the same reviewed source
-   with its exact scoped credentials and unchanged provider values. Verify source,
-   runtime, configuration, rollback, auth/origin/no-store and actual owner controls.
+1. **Accepted:** all eight exact-head jobs, reviewed merge, exact Vercel release
+   and fresh GitHub/Supabase/Railway target identity checks.
+2. **Accepted:** forward 18 installed with old bound roles closed/session-free,
+   base 16/17 and RPC OID/ACL preserved. Unknown outcomes still reconcile the same
+   original; installation is not authority to trade.
+3. **Accepted:** a new same-source closed-v6 rollback with exactly eight public
+   values on the existing service. Historical removed `04c` remains ineligible.
+4. **Idle accepted; canary pending:** the new finite run and paper deployment
+   retain the exact scoped variables and reviewed source. Nine public checks and
+   early idle resource samples pass. Finish actual owner Start→sample→Stop/native
+   originals and same-image recovery before supervised collection. A build,
+   health check or idle status is insufficient.
 5. Observe at least 915 qualifying warmup minutes plus a full 60-minute common
    evaluation (at least 975 minutes, plus alignment/gaps). Verify the first
    replacement and following generation, cash/holdings, lineage and history.

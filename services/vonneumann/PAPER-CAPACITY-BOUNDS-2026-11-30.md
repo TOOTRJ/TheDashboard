@@ -1,10 +1,17 @@
 # Paper capacity and recovery bounds — November 30, 2026
 
-This is local candidate evidence, not production migration or pilot acceptance.
-No production writes, provider requests, account settings or billing changes were
-made by this capacity lane. [Machine-readable evidence](PAPER-CAPACITY-BOUNDS-2026-11-30.json)
+The measurements below are local evidence, with their original limits preserved.
+The maintained protocol and bounded-recovery policy were subsequently released
+through [PR122 production acceptance](../../RELEASE-PR122-ACCEPTANCE-2026-12-01.md).
+That release verifies protocol 18 and an idle paper worker at 0.5 CPU / 500 MB;
+it does not turn these local measurements into hosted throughput, restart or
+continuous-pilot acceptance. No production writes, provider requests, account
+settings or billing changes were made by this capacity measurement lane itself.
+[Machine-readable evidence](PAPER-CAPACITY-BOUNDS-2026-11-30.json)
 separates exact logical policy, representative model measurements and physical
-storage. Full composed CI and exact-target release remain separate gates.
+storage. Exact-head composed CI and idle release passed subsequently; actual
+owner controls, qualifying collection and current-deployment operating
+measurements remain separate gates.
 
 ## Logical accounting and terminal reservation
 
