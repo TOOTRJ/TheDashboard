@@ -11,6 +11,7 @@ from dataclasses import dataclass
 from copy import deepcopy
 import hashlib
 from typing import Callable, Iterable, Protocol
+from uuid import UUID
 
 from ..market import provider_acquisition_v3 as acquisition
 from ..market import prospective_source_v3 as source
@@ -28,6 +29,31 @@ class RuntimeRefused(RuntimeError):
 
 class RuntimePending(RuntimeRefused):
     """The original append may have committed; reconcile its original identity."""
+
+
+class JournalClosing(RuntimeRefused):
+    """Native admission is closed; this alone never resolves a pending write."""
+
+
+class JournalExcluded(RuntimeRefused):
+    """Authenticated permanent exclusion of this exact ordinary original.
+
+    Only the native protocol-18 transport may construct this after checking its
+    immutable closing fence and independently looking up the original first.
+    A missing ordinary getter, timeout or local Stop is not this proof.
+    """
+    def __init__(self, wire, closing_request_id, frozen_sequence, frozen_sha256):
+        if type(wire) is not bytes or type(frozen_sequence) is not int or frozen_sequence < 0:
+            raise RuntimeRefused('invalid_closed_original_proof')
+        acquisition.uuid(closing_request_id)
+        if frozen_sequence == 0:
+            if frozen_sha256 is not None:
+                raise RuntimeRefused('invalid_closed_original_proof')
+        else:
+            acquisition.digest(frozen_sha256)
+        self.wire, self.closing_request_id = wire, closing_request_id
+        self.frozen_sequence, self.frozen_sha256 = frozen_sequence, frozen_sha256
+        super().__init__('original_permanently_excluded')
 
 
 class JournalRejected(RuntimeRefused):
@@ -186,6 +212,7 @@ class ProspectiveRuntime:
         self._state = None
         self._sequence, self._head_sha256 = 0, None
         self._pending = None
+        self._pending_rescue = None
         self._busy = False
         self._restoring = False
 
@@ -314,7 +341,7 @@ class ProspectiveRuntime:
         self._idle()
         return model.prepare_epoch_rollover(self._state, binding, inputs, ledger=self._ledger)
 
-    async def submit(self, candidate, *, command_id):
+    async def submit(self, candidate, *, command_id, rescue_factory=None):
         self._idle()
         acquisition.uuid(command_id)
         _require(type(candidate) is model.V3Candidate)
@@ -332,10 +359,34 @@ class ProspectiveRuntime:
         # candidate before handing an immutable operation to storage.
         replay = _replay(row, self._state, self._ledger, self._artifacts)
         _require(replay._wire == candidate._wire)
+        rescue = None
+        if rescue_factory is not None:
+            # This shadow accepts the genuine reproduced candidate, never its
+            # JSON after-mirror. Prove a fitting conditional Stop BEFORE handing
+            # either original to native storage; failure leaves the prior head
+            # and its already retained Stop available.
+            shadow = ProspectiveRuntime(self.owner_id, self.run_id, self._journal,
+                lambda kind, digest: self._artifacts(kind, digest))
+            shadow._ledger = deepcopy(self._ledger)
+            shadow._state = shadow._ledger.accept(replay)
+            shadow._ledger._accepted = {replay._wire: shadow._state}
+            shadow._sequence, shadow._head_sha256 = self._sequence + 1, entry.sha256
+            rescue = rescue_factory(shadow, entry)
+            _require(type(rescue) is JournalEntry)
+            rescue_row = rescue.to_dict()
+            _require((rescue_row['owner_id'], rescue_row['run_id'], rescue_row['sequence'],
+                rescue_row['previous_sha256'], rescue_row['witness']['kind'],
+                rescue_row['witness'].get('action')) == (self.owner_id, self.run_id,
+                    str(shadow.sequence + 1), entry.sha256, 'control', 'stop'))
+            shadow._accept(rescue)
+            _require(shadow.state.to_dict()['status'] == 'stopped')
+        self._pending_rescue = rescue
         self._pending, self._busy = entry, True
         try:
-            original = await self._journal.append(entry, expected_sequence=self._sequence,
-                expected_sha256=self._head_sha256)
+            arguments = {'expected_sequence': self._sequence, 'expected_sha256': self._head_sha256}
+            if rescue is not None:
+                arguments.update(rescue_wire=rescue.wire, rescue_sha256=rescue.sha256)
+            original = await self._journal.append(entry, **arguments)
             return self._finish(original)
         except JournalRejected as error:
             self._reject(error)
@@ -350,6 +401,7 @@ class ProspectiveRuntime:
         _require(type(original) is JournalEntry and original.wire == self._pending.wire)
         state = self._accept(original)
         self._pending = None
+        self._pending_rescue = None
         return state
 
     def _reject(self, error):
@@ -357,6 +409,18 @@ class ProspectiveRuntime:
             or error.reason != 'stop_committed'):
             raise RuntimePending('original_rejection_mismatch') from None
         self._pending = None
+        self._pending_rescue = None
+        raise error
+
+    def _exclude(self, error):
+        if self._pending is None or error.wire != self._pending.wire:
+            raise RuntimePending('original_exclusion_mismatch') from None
+        row = self._pending.to_dict()
+        if (UUID(row['command_id']).version != 4 or
+            acquisition.counter(row['sequence']) - 1 > error.frozen_sequence):
+            raise RuntimePending('original_exclusion_mismatch') from None
+        self._pending = None
+        self._pending_rescue = None
         raise error
 
     async def reconcile(self):
@@ -365,12 +429,22 @@ class ProspectiveRuntime:
         _require(self._pending is not None)
         self._busy = True
         try:
-            original = await self._journal.get(self._pending.to_dict()['command_id'])
+            # Protocol18 resolves by exact retained bytes, not an absence-only
+            # getter. Legacy fixture journals keep their original get contract.
+            if hasattr(self._journal, 'resolve'):
+                arguments = {} if self._pending_rescue is None else {
+                    'rescue_wire': self._pending_rescue.wire,
+                    'rescue_sha256': self._pending_rescue.sha256}
+                original = await self._journal.resolve(self._pending, **arguments)
+            else:
+                original = await self._journal.get(self._pending.to_dict()['command_id'])
             if original is None:
                 raise RuntimePending('original_transition_not_observed')
             return self._finish(original)
         except JournalRejected as error:
             self._reject(error)
+        except JournalExcluded as error:
+            self._exclude(error)
         except BaseException:
             raise RuntimePending('original_transition_unresolved') from None
         finally:

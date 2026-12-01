@@ -602,6 +602,32 @@ class ProspectiveSourceFeedTests(unittest.IsolatedAsyncioTestCase):
         with self.assertRaises(SourceFeedRefused):
             await self.feed()
 
+    async def test_separate_provenance_verifier_checks_native_receipts_without_touching_pending_packet(self):
+        feed = await self.feed(); first = await feed.next_observation()
+        feed._next_monotonic = None
+        with patch.object(feed, '_persist', AsyncMock(side_effect=SourceFeedRefused('fixture_retention_uncertain'))):
+            with self.assertRaises(SourceFeedRefused):
+                await feed.next_observation()
+        pending, native, owned_transport = feed._pending, feed._pending_native, feed._transport
+        self.assertIsNotNone(pending)
+        before_marks = list(feed._marks)
+        before_publications = list(feed._publications)
+        await feed.verify_provenance()
+        self.assertEqual(feed._pending, pending)
+        self.assertEqual(feed._pending_native, native)
+        self.assertIs(feed._transport, owned_transport)
+        self.assertEqual(feed._marks, before_marks)
+        self.assertEqual(feed._publications, before_publications)
+        self.assertEqual(len(self.http), 2)
+        self.assertEqual([len(fake.requests) for fake in self.http], [3, 3])
+        first_id = first.mark.to_dict()['reference']['record_admission_id']
+        self.journal.sources[first_id]['receipt_sha256'] = 'f'*64
+        with self.assertRaises(SourceFeedRefused):
+            await feed.verify_provenance()
+        self.assertEqual(feed._pending, pending)
+        self.assertIs(feed._transport, owned_transport)
+        self.assertEqual(len(self.http), 2)
+
     async def test_restart_reads_inventory_until_empty_and_preserves_sequence_gaps(self):
         feed = await self.feed()
         self.journal.source_sequence_stride, self.journal.source_page_size = 3, 1

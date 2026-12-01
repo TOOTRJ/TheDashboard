@@ -22,6 +22,8 @@ class PaperOperatorTests(unittest.TestCase):
         for name, value in (('ROOT', ROOT), ('MIGRATION', ROOT/'supabase/migrations/20261117010000_vonneumann_paper_v6.sql'),
                             ('HARDENING', ROOT/'supabase/migrations/20261118010000_vonneumann_paper_v6_search_path.sql'),
                             ('HARDENING_STATE', self.folder/'search-path-hardening-original.json'),
+                            ('CLOSING', ROOT/'supabase/migrations/20261130010000_vonneumann_paper_v6_closing.sql'),
+                            ('CLOSING_STATE', self.folder/'closing-original.json'),
                             ('DIRECTORY', self.folder), ('SCHEMA_STATE', self.folder/'schema-original.json'),
                             ('CREDENTIAL_STATE', self.folder/'credentials-original.json'),
                             ('BUNDLE_ROOT', self.folder/'bundles'), ('SELECTED_BUNDLE', None)):
@@ -104,6 +106,59 @@ class PaperOperatorTests(unittest.TestCase):
                 operator.verify_schema(client, {'sha256': operator.BASE_SHA256})
             self.assertIn("p.proconfig=ARRAY['search_path=pg_catalog, pg_temp']", query.call_args_list[1].args[1])
             self.assertNotIn("OR p.proconfig=ARRAY['search_path=pg_catalog']", query.call_args_list[1].args[1])
+
+    def test_closing_single_original_install_stays_inside_unchanged_management_bound(self):
+        source,digest=operator._closing_source()
+        sql=operator.closing_install_sql(source)
+        self.assertEqual(sql.count(base64.b64encode(source.encode()).decode()),1)
+        self.assertIn('EXECUTE body;',sql)
+        self.assertIn('ARRAY[original]',sql)
+        self.assertLessEqual(len(json.dumps({'query':sql,'parameters':[],'read_only':False}).encode()),operator.MAX_BODY)
+        self.assertLessEqual(len(sql.encode()),65536)
+        self.assertEqual(operator._source()[1],operator.BASE_SHA256)
+
+    def test_closing_unknown_reply_reconciles_one_original_without_retry(self):
+        record=operator.prepare_closing()
+        client=type('Client',(),{'verify':lambda _:None,'query':lambda *args,**kwargs:(_ for _ in ()).throw(TimeoutError())})()
+        gate={'rpc_oid':12345,'rpc_acl_sha256':'a'*64}
+        receipt={'version':record['version'],'sha256':record['sha256'],'protocol':18}
+        with patch.object(operator,'preflight_closing',return_value=gate),\
+            patch.object(operator,'verify_closing',return_value=receipt),patch.object(operator,'_query',side_effect=TimeoutError()) as write:
+            self.assertEqual(operator.apply_closing(client),receipt)
+            self.assertEqual(write.call_count,1)
+            with self.assertRaises(operator.Refused):operator.apply_closing(client)
+            self.assertEqual(write.call_count,1)
+        original=operator._original_closing()
+        self.assertEqual(original['state'],'installed_verified')
+        self.assertEqual(original['rpc_oid'],12345)
+        self.assertIs(original['acl_preserved_at_install'],True)
+
+    def test_unobserved_closing_outcome_stays_uncertain_and_cannot_be_reapplied(self):
+        operator.prepare_closing()
+        client=type('Client',(),{'verify':lambda _:None})()
+        with patch.object(operator,'preflight_closing',return_value={'rpc_oid':12345,'rpc_acl_sha256':'a'*64}),\
+            patch.object(operator,'verify_closing',side_effect=operator.Refused('original_not_observed')),\
+            patch.object(operator,'_query',side_effect=TimeoutError()) as write:
+            with self.assertRaises(operator.Refused):operator.apply_closing(client)
+            self.assertEqual(operator._original_closing()['state'],'submitted_or_uncertain')
+            with self.assertRaises(operator.Refused):operator.apply_closing(client)
+            self.assertEqual(write.call_count,1)
+
+    def test_closing_install_acl_proof_is_required_but_later_scoped_grants_are_permitted(self):
+        prepared=operator.prepare_closing()
+        record={**prepared,'state':'submitted_or_uncertain','rpc_oid':12345,'rpc_acl_sha256':'a'*64}
+        receipt={'version':record['version'],'sha256':record['sha256'],'protocol':18}
+        client=object()
+        with patch.object(operator,'verify_schema',return_value={'closing':receipt}) as secure,\
+            patch.object(operator,'_one',return_value={'rpc_oid':12345,'rpc_acl_sha256':'b'*64}):
+            with self.assertRaises(operator.Refused):operator.verify_closing(client,record)
+            installed={**record,'state':'installed_verified','acl_preserved_at_install':True}
+            self.assertEqual(operator.verify_closing(client,installed),receipt)
+            secure.assert_called_with(client)
+            with self.assertRaises(operator.Refused):operator.verify_closing(client,{**installed,'acl_preserved_at_install':False})
+        with patch.object(operator,'verify_schema',return_value={'closing':receipt}),\
+            patch.object(operator,'_one',return_value={'rpc_oid':12346,'rpc_acl_sha256':'a'*64}):
+            with self.assertRaises(operator.Refused):operator.verify_closing(client,{**record,'state':'installed_verified','acl_preserved_at_install':True})
 
     def test_uncertain_schema_reply_uses_original_readback_without_write_retry(self):
         operator.prepare()

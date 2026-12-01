@@ -103,7 +103,11 @@ def verify(project_token, execute=query):
         'verified': 'project/environment token and exact project/workspace metadata',
         'operations': 'read-only; no service, variables, deployment or billing changes'}
 
-def verify_service(project_token, execute=query):
+def verify_service(project_token, execute=query, *, expected_vcpus=0.5):
+    # The former quarter-CPU profile is permitted only when explicitly selected
+    # for pre-cutover readback. No resource mutation is performed by this helper.
+    if type(expected_vcpus) is not float or expected_vcpus not in (0.25, 0.5):
+        raise Refused('Unreviewed Dashboard resource profile')
     result = verify(project_token, execute)
     value = execute(project_token,
         'query DashboardService($service:String!,$environment:String!) { service(id:$service) { id name projectId } serviceInstance(serviceId:$service,environmentId:$environment) { serviceId environmentId serviceName numReplicas sleepApplication restartPolicyType overlapSeconds drainingSeconds healthcheckPath healthcheckTimeout ipv6EgressEnabled latestDeployment { id status } } serviceInstanceLimits(serviceId:$service,environmentId:$environment) }',
@@ -122,10 +126,10 @@ def verify_service(project_token, execute=query):
         raise Refused('Railway Dashboard service settings mismatch')
     resource = value.get('serviceInstanceLimits')
     limits = resource.get('containers') if isinstance(resource, dict) else None
-    if not isinstance(limits, dict) or limits.get('cpu') != 0.25 or limits.get('memoryBytes') != 500000000:
+    if not isinstance(limits, dict) or limits.get('cpu') != expected_vcpus or limits.get('memoryBytes') != 500000000:
         raise Refused('Railway Dashboard resource limits mismatch')
     result['service'] = instance
-    result['resource_limits'] = {'vcpus': 0.25, 'memory_bytes': 500000000}
+    result['resource_limits'] = {'vcpus': expected_vcpus, 'memory_bytes': 500000000}
     result['acceptance'] = 'settings only; deployed region/image, mode, TLS/auth and pilot need separate evidence'
     return result
 

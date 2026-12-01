@@ -111,6 +111,8 @@ export function PaperV6DashboardSession({ owner, token, apiOverride }: Props) {
       ? 'This paper run reached its authorized operating deadline.'
       : status?.operational?.closeReason === 'history_gap'
         ? 'This paper run closed after a missing observation minute. Saved history is preserved.'
+        : status?.operational?.closeReason === 'risk_halt'
+          ? 'The paper risk boundary halted this run. Recorded cash and holdings are retained.'
         : status?.operational?.closeReason === 'recovery'
           ? 'This paper run closed because recovery could not finish within its verified limits.'
           : 'New activity is permanently closed for this paper run. Saved balances and history are preserved.';

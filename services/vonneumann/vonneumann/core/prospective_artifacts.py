@@ -162,13 +162,21 @@ class SourceRecipeStore:
         self._journal = journal
         self._wires, self._order, self._sequence = {}, {}, 0
         self._lock = asyncio.Lock()
+        self._recovery_budget = None
         self.reader = SourceRecipeReader(owner_id, run_id,
             lambda kind, sha256: self._wires[(kind, sha256)])
+
+    def set_recovery_budget(self, budget):
+        self._recovery_budget = budget
 
     async def restore(self):
         async with self._lock:
             while True:
+                if self._recovery_budget is not None:
+                    self._recovery_budget.check()
                 rows = await self._journal.artifact_inventory(after_sequence=self._sequence, limit=100)
+                if self._recovery_budget is not None:
+                    self._recovery_budget.check(pages=1, bytes=sum(len(row['wire']) for row in rows))
                 if not rows:
                     break
                 for row in rows:
@@ -181,6 +189,7 @@ class SourceRecipeStore:
                         and (key not in self._wires or self._wires[key] == recipe.wire))
                     self._wires[key], self._order[key] = recipe.wire, row['sequence']
                     self._sequence = row['sequence']
+                    await asyncio.sleep(0)
 
     async def put(self, kind, sha256, wire):
         recipe = SourceRecipe(wire)

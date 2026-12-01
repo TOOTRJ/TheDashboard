@@ -2,7 +2,7 @@
 
 ## Active production paper plan — November 17, 2026
 
-Updated November 20, 2026 MST. This is the authoritative current order; dated
+Updated November 30, 2026 MST. This is the authoritative current order; dated
 checkpoints below retain their historical scope.
 
 **November 30 implementation in progress:** the dedicated Dashboard Vercel login
@@ -11,7 +11,13 @@ and Supabase target identities also match. The recorded November 27 pilot
 credential deadline has passed: do not renew an expired role or assume current
 collection. The ordered native closing, capacity and recovery changes are being
 implemented and tested offline before a forward production migration and a new
-qualifying run. The November 20 release receipts below remain historical
+qualifying run. The implementation is prepared with a per-head conditional Stop,
+one-way closing, complete logical accounting, explicit recovery bounds, genuine
+gap/risk closing and current dashboard controls. [Candidate scope, tests and
+remaining gates](PAPER-V18-CLOSING-AND-RECOVERY-2026-11-30.md). No protocol-18
+migration, new pilot credential or deployment has been applied yet. Fast
+checkpoint/source-cache continuity remains uncompleted; the initial recovery
+path verifies and replays originals within explicit bounds. The November 20 release receipts below remain historical
 evidence rather than a claim of fresh November 30 runtime acceptance.
 
 The user authorized one production deployment path for this personal app: the

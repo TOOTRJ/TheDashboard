@@ -16,10 +16,17 @@ import tempfile
 from uuid import UUID
 import psycopg
 
-from ..core.prospective_runtime import JournalEntry, JournalRejected
+from ..core.prospective_runtime import JournalEntry, JournalRejected, JournalClosing, JournalExcluded
+from ..core.prospective_terminal import rescue_id
+from ..core.prospective_capacity import NORMAL_LIMIT_BYTES, TERMINAL_RESERVE_BYTES, RUN_LIMIT_BYTES
 
 HOST = 'db.fxpxsciltakyypunglzr.supabase.co'
 MAX_REPLY = 32 * 1024 * 1024
+# Exact maintained forward18 body; validated independently of a server-supplied
+# version. Update only with a reviewed forward source and native contract tests.
+RPC_BODY_SHA256 = '182319e926c3aa7eb343802aee38fec610354d167de647f1c41923f877a54710'
+PROTOCOL = 18
+MAX_TERMINAL_BUNDLE = 1_400_000
 
 
 class JournalUnavailable(RuntimeError):
@@ -86,7 +93,7 @@ class ProspectiveSQLJournal:
                         raise JournalUnavailable('paper_connection_unverified')
                     # Byte cap is applied in SQL before bytes cross the wire.
                     cursor = await connection.execute('WITH x AS MATERIALIZED (SELECT vn_paper_v6.rpc(%s::text,%s::jsonb)::text AS v) SELECT octet_length(v), CASE WHEN octet_length(v)<=%s THEN convert_to(v,\'UTF8\') END FROM x',
-                        (operation,json.dumps({'owner_id':self.owner_id,'run_id':self.run_id,**body},separators=(',',':')),MAX_REPLY),prepare=False)
+                        (operation,json.dumps({'owner_id':self.owner_id,'run_id':self.run_id,'protocol':PROTOCOL,**body},separators=(',',':')),MAX_REPLY),prepare=False)
                     row = await cursor.fetchone()
                     if not row or type(row[0]) is not int or not 0 < row[0] <= MAX_REPLY or type(row[1]) is not bytes or len(row[1]) != row[0]:
                         raise JournalUnavailable('paper_readback_bound')
@@ -114,15 +121,85 @@ class ProspectiveSQLJournal:
             if not t.cancelled():
                 t.exception()
         task.add_done_callback(done)
-        return await asyncio.shield(task)
+        value = await asyncio.shield(task)
+        if type(value) is dict and value.get('closed') is True:
+            self._descriptor(value, closing=True)
+            raise JournalClosing('native_closing_committed')
+        return value
 
-    async def append(self, entry, *, expected_sequence, expected_sha256):
+    def _descriptor(self, value, *, closing=False):
+        """Authenticate the durable version/fence, never generic absence."""
+        try:
+            if (type(value) is not dict or type(value.get('protocol')) is not int
+                or value['protocol'] != PROTOCOL or value.get('rpc_body_sha256') != RPC_BODY_SHA256
+                or (value.get('owner_id'),value.get('run_id')) != (self.owner_id,self.run_id)
+                or value.get('phase') not in ('open','closing','prepared','applied')
+                or type(value.get('bytes')) is not int or type(value.get('accounted_bytes')) is not int
+                or value['bytes'] != value['accounted_bytes']
+                or not 0 <= value['bytes'] <= RUN_LIMIT_BYTES
+                or type(value.get('normal_limit')) is not int or value['normal_limit'] != NORMAL_LIMIT_BYTES
+                or type(value.get('reserve_bytes')) is not int or value['reserve_bytes'] != TERMINAL_RESERVE_BYTES
+                or type(value.get('rescue_ready')) is not bool
+                or type(value.get('expires_at_us')) is not int or not 0 < value['expires_at_us'] <= 2**63-1
+                or type(value.get('db_now_us')) is not int or not 0 <= value['db_now_us'] <= 2**63-1):
+                raise ValueError()
+            if value['phase'] == 'open':
+                if closing or any(value.get(key) is not None for key in
+                    ('request_id','reason','closing_reason','frozen_sequence','frozen_sha256','bundle_wire','bundle_sha256')):
+                    raise ValueError()
+            else:
+                _uuid(value['request_id'])
+                sequence = value['frozen_sequence']
+                if (type(sequence) is not int or not 0 <= sequence <= 2**63-1
+                    or value.get('closing_reason',value.get('reason')) not in ('owner_stop','capacity','credential_deadline','history_gap','recovery','risk_halt')
+                    or (sequence == 0 and value.get('frozen_sha256') is not None)
+                    or (sequence > 0 and (type(value.get('frozen_sha256')) is not str
+                        or re.fullmatch('[a-f0-9]{64}',value['frozen_sha256']) is None))):
+                    raise ValueError()
+            return value
+        except Exception:
+            raise JournalUnavailable('paper_capacity_proof_refused') from None
+
+    def _closing(self, value):
+        if value is None:
+            return None
+        value = self._descriptor(value,closing=True)
+        try:
+            if value['phase'] == 'closing':
+                if value.get('bundle_wire') is not None or value.get('bundle_sha256') is not None:
+                    raise ValueError()
+                return {**value,'bundle_wire':None,'bundle_sha256':None}
+            raw = _raw(value['bundle_wire'])
+            if not 1 <= len(raw) <= MAX_TERMINAL_BUNDLE or hashlib.sha256(raw).hexdigest() != value['bundle_sha256']:
+                raise ValueError()
+            return {**value,'bundle_wire':raw}
+        except Exception:
+            raise JournalUnavailable('paper_terminal_original_refused') from None
+
+    def _rescue_pair(self, wire, sha256):
+        if wire is None and sha256 is None:
+            return {}
+        if (type(wire) is not bytes or not 1 <= len(wire) <= 524288
+            or type(sha256) is not str or hashlib.sha256(wire).hexdigest() != sha256):
+            raise JournalUnavailable('paper_rescue_original_refused')
+        return {'rescue_wire':base64.b64encode(wire).decode('ascii'),'rescue_sha256':sha256}
+
+    def _paired_entry(self, value, rescue_sha256):
+        if value is not None and type(value) is not dict:
+            raise JournalUnavailable('invalid_paper_readback')
+        if value is not None and not (value.get('refused') is True and value.get('reason') == 'closing_committed'):
+            if value.get('rescue_sha256') != rescue_sha256:
+                raise JournalUnavailable('paper_rescue_receipt_mismatch')
+        return None if value is None else self._entry(value)
+
+    async def append(self, entry, *, expected_sequence, expected_sha256,
+            rescue_wire=None, rescue_sha256=None):
         if type(entry) is not JournalEntry:
             raise JournalUnavailable('invalid_paper_entry')
         value = await self._rpc('append',{'command_id':entry.to_dict()['command_id'],
             'expected_sequence':expected_sequence,'expected_sha256':expected_sha256,
-            'wire':base64.b64encode(entry.wire).decode('ascii')})
-        return self._entry(value)
+            'wire':base64.b64encode(entry.wire).decode('ascii'),**self._rescue_pair(rescue_wire,rescue_sha256)})
+        return self._paired_entry(value,rescue_sha256)
 
     def _entry(self, value):
         raw = _raw(value['wire'])
@@ -131,6 +208,11 @@ class ProspectiveSQLJournal:
         if (row['owner_id'],row['run_id']) != (self.owner_id,self.run_id):
             raise JournalUnavailable('paper_original_scope_mismatch')
         if value.get('refused') is True:
+            if value.get('reason') == 'closing_committed':
+                proof = self._descriptor(value,closing=True)
+                if UUID(row['command_id']).version != 4:
+                    raise JournalUnavailable('paper_exclusion_identity_refused')
+                raise JournalExcluded(raw,proof['request_id'],proof['frozen_sequence'],proof['frozen_sha256'])
             if value.get('reason') != 'stop_committed':
                 raise JournalUnavailable('paper_rejection_refused')
             _uuid(value['stop_request_id'])
@@ -140,6 +222,17 @@ class ProspectiveSQLJournal:
     async def get(self, command_id):
         value = await self._rpc('get',{'command_id':_uuid(command_id)})
         return None if value is None else self._entry(value)
+
+    async def resolve(self, entry, *, rescue_wire=None, rescue_sha256=None):
+        if type(entry) is not JournalEntry:
+            raise JournalUnavailable('invalid_paper_entry')
+        row = entry.to_dict()
+        if (row['owner_id'],row['run_id']) != (self.owner_id,self.run_id):
+            raise JournalUnavailable('paper_original_scope_mismatch')
+        value = await self._rpc('resolve',{'command_id':row['command_id'],
+            'expected_sequence':int(row['sequence'])-1,'expected_sha256':row['previous_sha256'],
+            'wire':base64.b64encode(entry.wire).decode('ascii'),**self._rescue_pair(rescue_wire,rescue_sha256)})
+        return self._paired_entry(value,rescue_sha256)
 
     async def scan(self, after_sequence=0, limit=25):
         values = await self._rpc('scan',{'after_sequence':after_sequence,'limit':min(limit,25)})
@@ -190,7 +283,56 @@ class ProspectiveSQLJournal:
         return await self._rpc('latest_control',{})
 
     async def head(self):
-        return await self._rpc('head',{})
+        value = self._descriptor(await self._rpc('head',{}))
+        if (type(value.get('sequence')) is not int or not 0 <= value['sequence'] <= 2**63-1
+            or (value['sequence'] == 0 and value.get('sha256') is not None)
+            or (value['sequence'] > 0 and (type(value.get('sha256')) is not str
+                or re.fullmatch('[a-f0-9]{64}',value['sha256']) is None))):
+            raise JournalUnavailable('paper_head_refused')
+        return value
+
+    async def get_closing(self):
+        return self._closing(await self._rpc('get_closing',{}))
+
+    async def get_rescue(self):
+        value = await self._rpc('get_rescue',{})
+        if value is None:
+            return None
+        self._descriptor(value)
+        try:
+            raw = _raw(value['wire']); original = JournalEntry(raw); row = original.to_dict()
+            sequence, head = value['head_sequence'], value['head_sha256']
+            if (type(sequence) is not int or not 1 <= sequence <= 2**63-1
+                or type(head) is not str or re.fullmatch('[a-f0-9]{64}',head) is None
+                or value.get('rescue_ready') is not True or type(value.get('rescue_for_sequence')) is not int
+                or value['rescue_for_sequence'] != sequence
+                or value.get('rescue_for_sha256') != head or original.sha256 != value.get('sha256')
+                or original.sha256 != value.get('rescue_sha256')
+                or (row['owner_id'],row['run_id']) != (self.owner_id,self.run_id)
+                or row['sequence'] != str(sequence+1) or row['previous_sha256'] != head
+                or row['command_id'] != rescue_id(self.owner_id,self.run_id,head)
+                or row['witness'].get('kind') != 'control' or row['witness'].get('action') != 'stop'):
+                raise ValueError()
+            return {**value,'wire':raw}
+        except Exception:
+            raise JournalUnavailable('paper_rescue_original_refused') from None
+
+    async def begin_close(self, request_id, reason):
+        if reason not in ('owner_stop','capacity','credential_deadline','history_gap','recovery','risk_halt'):
+            raise JournalUnavailable('paper_closing_reason_refused')
+        return self._closing(await self._rpc('begin_close',{'request_id':_uuid(request_id),'reason':reason}))
+
+    async def prepare_terminal(self, request_id, bundle_wire, sha256):
+        if (type(bundle_wire) is not bytes or not 1 <= len(bundle_wire) <= MAX_TERMINAL_BUNDLE
+            or type(sha256) is not str or hashlib.sha256(bundle_wire).hexdigest() != sha256):
+            raise JournalUnavailable('paper_terminal_original_refused')
+        return self._closing(await self._rpc('prepare_terminal',{'request_id':_uuid(request_id),
+            'wire':base64.b64encode(bundle_wire).decode('ascii'),'sha256':sha256}))
+
+    async def apply_terminal(self, request_id, sha256):
+        if type(sha256) is not str or re.fullmatch('[a-f0-9]{64}',sha256) is None:
+            raise JournalUnavailable('paper_terminal_original_refused')
+        return self._closing(await self._rpc('apply_terminal',{'request_id':_uuid(request_id),'sha256':sha256}))
 
     async def close(self):
         self._closed = True

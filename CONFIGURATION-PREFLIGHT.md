@@ -1,5 +1,17 @@
 # Dashboard configuration and access preflight
 
+## November 30 candidate and exact-target preflight
+
+The dedicated Vercel login is saved mode 0600 and resolves the exact project/team
+IDs. Production is still READY at `dpl_wQuLktFJc51vDJQ78UsVT6oQAiZ9` from PR121.
+Fresh GitHub, Supabase and Railway name/ID/owner checks match the allowed targets.
+The expired November 20 pilot role is now closed, with zero bound sessions and
+its original head/history unchanged. The candidate protocol-18 migration and
+new pilot are not installed. The planned 0.5-CPU profile is not yet applied.
+The old closed `04c` rollback is removed/ineligible; a fresh closed-v6 image and
+exact public-only snapshot must be accepted before paper activation.
+[Implementation/release order](PAPER-V18-CLOSING-AND-RECOVERY-2026-11-30.md).
+
 ## Current production acceptance — November 20, 2026 MST
 
 [PR121](https://github.com/TOOTRJ/TheDashboard/pull/121) is merged as

@@ -1,5 +1,14 @@
 # Evolutionary trading bot MVP readiness
 
+## November 30 prepared implementation
+
+The ordered native closing/rescue, capacity and bounded recovery candidate is
+ready for composed review/CI; it is not production acceptance. The old expired
+pilot role is closed with all history retained. New schema/source/closed-rollback
+and owner-canary gates precede a fresh real 975-minute qualification window.
+Fast checkpoint/source-cache continuation remains a separate uncompleted task.
+[Exact candidate scope and limits](PAPER-V18-CLOSING-AND-RECOVERY-2026-11-30.md).
+
 ## Current production acceptance — November 20, 2026 MST
 
 [PR121](https://github.com/TOOTRJ/TheDashboard/pull/121) is merged as

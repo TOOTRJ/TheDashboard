@@ -132,9 +132,26 @@ def create_app(service=None, *, verify=require_user):
     return app
 
 
-if os.environ.get('VN_SERVICE_MODE') == 'paper-v6':
-    from .prospective_configuration import configured_v6_service
-    from .paper_v6_api import create_app as create_v6_app
-    app = create_v6_app(configured_v6_service())
-else:
-    app = create_app(configured_service())
+def configured_app(environment=None, *, verify=require_user):
+    env = os.environ if environment is None else environment
+    mode = env.get('VN_SERVICE_MODE', 'closed')
+    if mode in ('paper-v6', 'paper-v6-closed'):
+        from .paper_v6_api import create_app as create_v6_app
+        if mode == 'paper-v6-closed':
+            if (env.get('PYTHON_DOTENV_DISABLED') != '1' or env.get('VN_DOTENV_DISABLED') != '1'
+                or env.get('VN_ENVIRONMENT') != 'production'
+                or env.get('SUPABASE_URL') != 'https://fxpxsciltakyypunglzr.supabase.co'
+                or env.get('VN_ALLOWED_ORIGINS') != ORIGIN
+                or not env.get('SUPABASE_PUBLISHABLE_KEY', '').startswith('sb_publishable_')
+                or any(env.get(key) for key in ('SUPABASE_SERVICE_ROLE_KEY', 'SUPABASE_SECRET_KEY',
+                    'RAILWAY_TOKEN', 'RAILWAY_API_TOKEN', 'JUPITER_API_KEY', 'VN_SOLANA_RPC_URL',
+                    'VN_PAPER_DB_LOGIN', 'VN_PAPER_DB_PASSWORD', 'BIRDEYE_API_KEY',
+                    'VN_ECONOMIC_LOGIN', 'VN_ECONOMIC_PASSWORD', 'VN_RELAY_LOGIN', 'VN_RELAY_PASSWORD'))):
+                raise RuntimeError('explicit_closed_paper_configuration_required')
+            return create_v6_app(verify=verify)
+        from .prospective_configuration import configured_v6_service
+        return create_v6_app(configured_v6_service(env), verify=verify)
+    return create_app(configured_service(env), verify=verify)
+
+
+app = configured_app()

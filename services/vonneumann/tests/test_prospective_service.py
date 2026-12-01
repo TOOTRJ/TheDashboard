@@ -78,7 +78,7 @@ class ProspectiveServiceTests(unittest.IsolatedAsyncioTestCase):
         self.journal, self.feed = ControlledJournal(), WaitingFeed()
         self.config = V3Config(OWNER, RUN, MARKET, self.feed.current_binding, fill_policy())
         self.service = ProspectivePaperService(self.journal, self.feed,
-            self.config, artifacts=EmptyArtifacts())
+            self.config, artifacts=EmptyArtifacts(), require_capacity_protocol=False)
 
     async def seeded_service(self, observations, *, sleep=asyncio.sleep):
         # These are literal provider-derived originals, not an imported JSON
@@ -99,7 +99,7 @@ class ProspectiveServiceTests(unittest.IsolatedAsyncioTestCase):
             async def restore(self): pass
         ready = ReadyArtifacts(); ready.reader = reader
         service = ProspectivePaperService(self.journal, self.feed, self.config,
-            artifacts=ready, sleep=sleep)
+            artifacts=ready, sleep=sleep, require_capacity_protocol=False)
         self.addAsyncCleanup(service.close)
         return service, runtime.state.to_dict(), reader
 
@@ -410,7 +410,7 @@ class ProspectiveServiceTests(unittest.IsolatedAsyncioTestCase):
         self.feed.next_observation = next_observation
         inputs = inputs_for_mark(observation, serial=100, generation=1)
         service = ProspectivePaperService(self.journal, self.feed, self.config,
-            artifacts=ready, clock=lambda binding: inputs.clock)
+            artifacts=ready, clock=lambda binding: inputs.clock, require_capacity_protocol=False)
         await service.start(OWNER, str(UUID(int=801)))
         await asyncio.wait_for(committed.wait(), 10)
         await service.stop(OWNER, str(UUID(int=802)))
@@ -462,7 +462,7 @@ class ProspectiveServiceTests(unittest.IsolatedAsyncioTestCase):
         self.feed.next_observation = next_observation
         inputs = inputs_for_mark(observation, serial=110, generation=1)
         service = ProspectivePaperService(self.journal, self.feed, self.config,
-            artifacts=ready, clock=lambda binding: inputs.clock)
+            artifacts=ready, clock=lambda binding: inputs.clock, require_capacity_protocol=False)
         await service.start(OWNER, str(UUID(int=811)))
         await service.wait_ready()
         await asyncio.wait_for(service._task, 15)
@@ -531,7 +531,7 @@ class ProspectiveServiceTests(unittest.IsolatedAsyncioTestCase):
             index = max(0, min(len(calls)-1, len(observations)-1))
             return inputs_for_mark(observations[index], serial=200+index, generation=1).clock
         service = ProspectivePaperService(self.journal, self.feed, self.config,
-            artifacts=ready, clock=clock, sleep=paced)
+            artifacts=ready, clock=clock, sleep=paced, require_capacity_protocol=False)
         try:
             await service.start(OWNER, str(UUID(int=822)))
             await asyncio.wait_for(waiting.wait(), 20)

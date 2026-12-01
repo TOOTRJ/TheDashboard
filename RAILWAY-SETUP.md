@@ -4,6 +4,21 @@ The user approved a **$20/month ceiling for the initial paper pilot** on 2026-10
 This is a spending constraint, not a selected paid subscription, resource estimate,
 production cadence or approval to change account-wide billing for other projects.
 
+## November 30 release preparation
+
+The new closing/rescue and bounded-recovery candidate plans one 0.5-vCPU/500-MB
+replica within the existing $20/month pilot design ceiling. The actual service
+still has its former 0.25 limit; no resource or billing change has occurred.
+The read-only helper's default now describes the planned 0.5 profile; pre-cutover
+inspection must explicitly select `expected_vcpus=0.25`.
+
+The former closed `04c` deployment is removed and no longer rollback-eligible.
+Accept a fresh same-reviewed-source deployment in `paper-v6-closed` mode with the
+exact eight public service variables before deploying the new finite paper run.
+That profile serves the current v6 closed response and constructs no provider
+or native client. The exact snapshot allowlist, rather than a generic environment
+deny-list, establishes credential-free acceptance. [Ordered plan](PAPER-V18-CLOSING-AND-RECOVERY-2026-11-30.md).
+
 ## Current production acceptance — November 20, 2026 MST
 
 [PR121](https://github.com/TOOTRJ/TheDashboard/pull/121) is merged as

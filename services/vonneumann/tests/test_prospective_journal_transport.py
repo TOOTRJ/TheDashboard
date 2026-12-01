@@ -17,12 +17,21 @@ from tests.security_support import OfflineTestMixin, USER_A, A1, A2, deny_networ
 with deny_network():
     import psycopg
     from tests.test_command_sql import certificate
-    from vonneumann.core.prospective_runtime import FORMAT, JournalEntry, JournalRejected
-    from vonneumann.db.prospective_journal import ProspectiveSQLJournal, JournalUnavailable, HOST, MAX_REPLY
+    from vonneumann.core.prospective_runtime import FORMAT, JournalEntry, JournalRejected, JournalClosing, JournalExcluded
+    from vonneumann.db.prospective_journal import ProspectiveSQLJournal, JournalUnavailable, HOST, MAX_REPLY, RPC_BODY_SHA256
 
 
 def encoded(raw):
     return base64.b64encode(raw).decode("ascii")
+
+
+def descriptor(**changes):
+    return {'owner_id':USER_A,'run_id':A1,'protocol':18,'rpc_body_sha256':RPC_BODY_SHA256,
+        'phase':'open','request_id':None,'reason':None,'frozen_sequence':None,'frozen_sha256':None,
+        'bundle_wire':None,'bundle_sha256':None,'bytes':512,'accounted_bytes':512,
+        'normal_limit':1070596096,'reserve_bytes':3145728,'expires_at_us':1893456000000000,
+        'rescue_ready':False,'rescue_sha256':None,'rescue_for_sequence':None,'rescue_for_sha256':None,
+        'db_now_us':1793491200000000,'sequence':0,'sha256':None,**changes}
 
 
 def entry(owner=USER_A, run=A1):
@@ -37,7 +46,7 @@ class Connection:
     def __init__(self, value=None):
         self.pgconn = SimpleNamespace(ssl_in_use=True)
         self.info = SimpleNamespace(server_version=170006)
-        self.value = {"sequence": 0, "sha256": None, "bytes": 0} if value is None else value
+        self.value = descriptor() if value is None else value
         self.row = None
         self.calls, self.commits, self.closed = [], 0, False
         self.commit_entered, self.close_entered = asyncio.Event(), asyncio.Event()
@@ -129,7 +138,7 @@ class ProspectiveJournalTransportTests(OfflineTestMixin, unittest.IsolatedAsynci
         self.assertIn("octet_length(v)<=%s", query)
         self.assertEqual(options, {"prepare": False})
         self.assertEqual(params[0], "head")
-        self.assertEqual(json.loads(params[1]), {"owner_id": USER_A, "run_id": A1})
+        self.assertEqual(json.loads(params[1]), {"owner_id": USER_A, "run_id": A1, "protocol":18})
         self.assertEqual(params[2], MAX_REPLY)
         self.assertEqual(self.connection.commits, 1)
         self.assertTrue(self.connection.closed)
@@ -276,6 +285,83 @@ class ProspectiveJournalTransportTests(OfflineTestMixin, unittest.IsolatedAsynci
             "wire": encoded(entry(owner=A1).wire), "stop_request_id": A1}
         with self.assertRaisesRegex(JournalUnavailable, "^paper_original_scope_mismatch$"):
             await self.journal.get(A2)
+
+    async def test_version_body_scope_and_frozen_fence_are_required_for_permanent_exclusion(self):
+        original=entry()
+        proof=descriptor(phase='closing',request_id=A2,reason='owner_stop',frozen_sequence=0,
+            refused=True,wire=encoded(original.wire))
+        proof['reason']='closing_committed'
+        # Native returns closing reason separately from refusal diagnostic.
+        # The durable reason remains fixed in closing_reason below.
+        proof['closing_reason']='owner_stop'
+        self.journal._rpc=AsyncMock(return_value=proof)
+        with self.assertRaises(JournalExcluded) as excluded:
+            await self.journal.resolve(original)
+        self.assertEqual(excluded.exception.wire,original.wire)
+        self.assertEqual(self.journal._rpc.call_args.args[0],'resolve')
+        for changes in ({'protocol':17},{'protocol':True},{'rpc_body_sha256':'0'*64},
+            {'owner_id':A1},{'phase':'open'},{'frozen_sequence':False},
+            {'frozen_sequence':1,'frozen_sha256':None},{'accounted_bytes':512.0},
+            {'db_now_us':2**63},{'expires_at_us':True}):
+            self.journal._rpc.return_value={**proof,**changes}
+            with self.subTest(changes=changes),self.assertRaises(JournalUnavailable):
+                await self.journal.resolve(original)
+        self.journal._rpc.return_value=None
+        self.assertIsNone(await self.journal.resolve(original))
+
+    async def test_terminal_first_original_methods_decode_only_matched_bounded_bundle(self):
+        raw=b'{"synthetic":"private terminal original"}'
+        value=descriptor(phase='prepared',request_id=A2,reason='owner_stop',frozen_sequence=0,
+            bundle_wire=encoded(raw),bundle_sha256=hashlib.sha256(raw).hexdigest())
+        self.journal._rpc=AsyncMock(return_value=value)
+        result=await self.journal.prepare_terminal(A2,raw,hashlib.sha256(raw).hexdigest())
+        self.assertEqual(result['bundle_wire'],raw)
+        self.assertEqual(self.journal._rpc.call_args.args,('prepare_terminal',{
+            'request_id':A2,'wire':encoded(raw),'sha256':hashlib.sha256(raw).hexdigest()}))
+        self.assertEqual((await self.journal.apply_terminal(A2,value['bundle_sha256']))['bundle_wire'],raw)
+        self.assertEqual((await self.journal.get_closing())['bundle_wire'],raw)
+        self.journal._rpc.return_value={**value,'bundle_sha256':'0'*64}
+        with self.assertRaisesRegex(JournalUnavailable,'^paper_terminal_original_refused$'):
+            await self.journal.get_closing()
+        self.journal._rpc.return_value=None
+        self.assertIsNone(await self.journal.get_closing())
+
+    async def test_native_known_closing_is_not_reported_as_uncertain_io(self):
+        self.connection.value=descriptor(phase='closing',request_id=A2,reason='capacity',frozen_sequence=0,closed=True)
+        with self.assertRaisesRegex(JournalClosing,'^native_closing_committed$'):
+            await self.journal.admit_source(A2,b'original')
+        self.assertEqual(self.connection.commits,1)
+        self.assertTrue(self.connection.closed)
+
+    async def test_ordinary_ack_and_resolve_bind_its_own_rescue_hash_not_a_later_cache(self):
+        original=entry();rescue=entry().wire;digest=hashlib.sha256(rescue).hexdigest()
+        self.journal._rpc=AsyncMock(return_value={'wire':encoded(original.wire),'rescue_sha256':digest})
+        result=await self.journal.append(original,expected_sequence=0,expected_sha256=None,
+            rescue_wire=rescue,rescue_sha256=digest)
+        self.assertEqual(result.wire,original.wire)
+        self.assertEqual(self.journal._rpc.call_args.args[1]['rescue_sha256'],digest)
+        self.assertEqual((await self.journal.resolve(original,rescue_wire=rescue,rescue_sha256=digest)).wire,original.wire)
+        self.journal._rpc.return_value={'wire':encoded(original.wire),'rescue_sha256':'f'*64}
+        with self.assertRaisesRegex(JournalUnavailable,'^paper_rescue_receipt_mismatch$'):
+            await self.journal.resolve(original,rescue_wire=rescue,rescue_sha256=digest)
+
+    async def test_head_bound_rescue_getter_authenticates_exact_current_head_and_wire(self):
+        original=entry();row=original.to_dict();head=original.sha256
+        from vonneumann.core.prospective_terminal import rescue_id
+        row.update(command_id=rescue_id(USER_A,A1,head),sequence='2',previous_sha256=head,
+            witness={'kind':'control','action':'stop'})
+        rescue=JournalEntry(json.dumps(row,sort_keys=True,separators=(',',':')).encode())
+        value=descriptor(sequence=1,sha256=rescue.sha256,head_sequence=1,head_sha256=head,
+            wire=encoded(rescue.wire),rescue_ready=True,rescue_sha256=rescue.sha256,
+            rescue_for_sequence=1,rescue_for_sha256=head)
+        self.journal._rpc=AsyncMock(return_value=value)
+        self.assertEqual((await self.journal.get_rescue())['wire'],rescue.wire)
+        for changes in ({'head_sha256':'0'*64},{'rescue_for_sequence':2},{'sha256':'f'*64},
+                {'rescue_ready':False},{'head_sequence':True}):
+            self.journal._rpc.return_value={**value,**changes}
+            with self.subTest(changes=changes),self.assertRaises(JournalUnavailable):await self.journal.get_rescue()
+        self.journal._rpc.return_value=None
+        self.assertIsNone(await self.journal.get_rescue())
 
 
 class LibpqServiceSelectionTests(unittest.TestCase):

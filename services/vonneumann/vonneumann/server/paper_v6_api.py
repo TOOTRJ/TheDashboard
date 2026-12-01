@@ -12,6 +12,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from .auth import VerifiedUser, require_user
+from .runtime_identity import runtime_identity
 
 ORIGIN = "https://the-dashboard-chi.vercel.app"
 MAX_RESPONSE_BYTES = 262144
@@ -95,7 +96,7 @@ def create_app(service=None, *, verify=require_user):
 
     @app.get("/health")
     async def health():
-        return {"alive": True, "version": "paper-service-v6"}
+        return {"alive": True, "version": "paper-service-v6", "runtime": runtime_identity()}
 
     def selected(user):
         if service is None:
