@@ -1,9 +1,22 @@
 # Dependency security review — current advisory review 2026-11-30
 
-Full and production public npm scans both return **zero findings**, with no
-accepted exceptions. GitHub withdrew [GHSA-fc5q-39xc-vjpf](https://github.com/advisories/GHSA-fc5q-39xc-vjpf)
+The first PR122 CI scan newly reported `cross-spawn` 7.0.6 in the development
+ESLint path. The lock now resolves just that transitive package to **7.1.2**;
+the parent range permits it, so no override or direct dependency is added.
+The maintainer fixes Windows batch-file command injection in
+[7.1.0](https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-ghv9-86vm-4v8m)
+and detection bypasses in
+[7.1.1](https://github.com/moxystudio/node-cross-spawn/security/advisories/GHSA-w3gc-668g-rf8f).
+[7.1.2](https://github.com/moxystudio/node-cross-spawn/releases/tag/v7.1.2)
+also restores batch-file directory behavior. Other lock entries, package ranges,
+production packages and Python dependencies are unchanged. Fresh full and
+production public scans both pass with **zero findings and no accepted
+exceptions** after the lock repair. Final composed CI remains required.
+
+Earlier November 30 full and production public npm scans returned zero findings.
+GitHub withdrew [GHSA-fc5q-39xc-vjpf](https://github.com/advisories/GHSA-fc5q-39xc-vjpf)
 on November 18 because it is not a security issue. The obsolete active policy
-entry is removed; package and lockfile versions are unchanged. The exact old
+entry is removed; that policy removal changes no package versions. The exact old
 policy remains only in a historical test fixture, retaining all graph/path,
 runtime-exposure and expiry regressions. The active policy refuses the old
 synthetic finding rather than allowing a withdrawn advisory indefinitely.
