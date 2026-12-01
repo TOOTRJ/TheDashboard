@@ -1,18 +1,49 @@
 # Dashboard configuration and access preflight
 
-## November 30 candidate and exact-target preflight
+## December 1 accepted source/native/idle release; owner acceptance pending
 
-The dedicated Vercel login is saved mode 0600 and resolves the exact project/team
-IDs. Production is still READY at `dpl_wQuLktFJc51vDJQ78UsVT6oQAiZ9` from PR121.
-Fresh GitHub, Supabase and Railway name/ID/owner checks match the allowed targets.
-The expired November 20 pilot role is now closed, with zero bound sessions and
-its original head/history unchanged. The candidate protocol-18 migration and
-new pilot are not installed. The planned 0.5-CPU profile is not yet applied.
-The old closed `04c` rollback is removed/ineligible; a fresh closed-v6 image and
-exact public-only snapshot must be accepted before paper activation.
-[Implementation/release order](PAPER-V18-CLOSING-AND-RECOVERY-2026-11-30.md).
+PR122 is merged as `cb7a56e4a1a17ca7b80e2853e283e77a6b7c0750`; its tree matches
+reviewed head `080b113c03a00b398af3316a8323f7c7f7ab6e71`. All eight jobs in
+[CI run 46591208132](https://github.com/TOOTRJ/TheDashboard/actions/runs/46591208132)
+passed: 2,284 ordinary and 754 native cases executed, ten allowlisted optional
+measurements unexecuted, zero required-opt-in/unexpected skips. Exact Vercel
+production `dpl_AXYfH4vTUS4fpnsffJy5o6Ut81g8` is READY from that merge and the
+canonical alias resolves to it; public login200, probes307→login and API401 pass.
 
-## Current production acceptance — November 20, 2026 MST
+Exact GitHub/Vercel/Supabase/Railway project and owner identities were verified.
+Protocol 18 is installed with base 16/forward 17 and RPC OID/ACL preserved. The
+expired old login is closed with its history retained. A fresh owner-bound run
+`730bbbdb-9af1-4e94-a9cd-d3d5c6b6ebc5` has a finite login expiring December 8 at
+07:22:01 UTC (00:22:01 MST), with no automatic renewal. The existing service now
+uses one 0.5-vCPU/500,000,000-byte replica. A same-source closed-v6 rollback
+(`39dfbb1e…`) with the exact eight public variables is accepted; removed `04c`
+is ineligible. No account-wide billing or other-project setting changed.
+
+Paper deployment `60748965-98e6-45c2-80b0-d87f3718b8ba` passed idle acceptance
+at 07:29:43 UTC on December 1 as the sole active deployment. Its reviewed source,
+UID 10001/CPython 3.12.14 and exact 27-variable snapshot match. Fresh native head 0
+has zero economic/source/artifact/control/rejection rows at that checkpoint;
+collection has not begun. Nine public HTTPS checks and early idle resource samples pass. Authenticated
+owner canary, original readbacks and same-image recovery still precede collection.
+Do not reuse November 20 canary evidence as acceptance of this new deployment.
+[Current receipt](RELEASE-PR122-ACCEPTANCE-2026-12-01.md) ·
+[Implemented bounds and remaining gates](PAPER-V18-CLOSING-AND-RECOVERY-2026-11-30.md).
+
+Bounded original replay is implemented; fast checkpoint/source-cache research
+remains unshipped. Actual production 2/minute size/RSS, held-state recovery,
+source-tail budgets and key lifecycle are unproved. Genuine975-minute production
+qualification, replacement/next generation and sustained continuity remain open.
+
+The 1,024-entry recovery cap counts economic journal entries, not source samples.
+At the intended 30-second cadence, 915 warmup minutes can produce about 1,830 source
+observations plus seals/recipes, with economic head 0 until bootstrap. Source
+records still consume byte/page/storage budgets. Do not project post-bootstrap
+economic growth over warmup; actual production qualification fit at this cadence
+remains unproved.
+
+All November 20 and earlier sections below are historical.
+
+## Historical production acceptance — November 20, 2026 MST
 
 [PR121](https://github.com/TOOTRJ/TheDashboard/pull/121) is merged as
 `4d5afc73b7fa1c7975150fd315303cc3abd392e5`; its tree matches reviewed head

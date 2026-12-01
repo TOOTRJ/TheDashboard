@@ -1,25 +1,62 @@
 # Dashboard-only Railway setup and remaining acceptance
 
 The user approved a **$20/month ceiling for the initial paper pilot** on 2026-10-07.
-This is a spending constraint, not a selected paid subscription, resource estimate,
-production cadence or approval to change account-wide billing for other projects.
+It does not authorize account-wide billing changes or edits to other projects.
 
-## November 30 release preparation
+## December 1 current release and remaining hosted gates
 
-The new closing/rescue and bounded-recovery candidate plans one 0.5-vCPU/500-MB
-replica within the existing $20/month pilot design ceiling. The actual service
-still has its former 0.25 limit; no resource or billing change has occurred.
-The read-only helper's default now describes the planned 0.5 profile; pre-cutover
-inspection must explicitly select `expected_vcpus=0.25`.
+PR122's reviewed source is merged as `cb7a56e4a1a17ca7b80e2853e283e77a6b7c0750`,
+identical to tested `080b113c03a00b398af3316a8323f7c7f7ab6e71`. All eight exact-head
+CI jobs passed, Vercel production is READY, and protocol 18 is installed in the
+verified Dashboard Supabase project with base 16/forward 17 preserved. Scope stays
+within the exact existing Dashboard project/workspace/environment/service.
 
-The former closed `04c` deployment is removed and no longer rollback-eligible.
-Accept a fresh same-reviewed-source deployment in `paper-v6-closed` mode with the
-exact eight public service variables before deploying the new finite paper run.
-That profile serves the current v6 closed response and constructs no provider
-or native client. The exact snapshot allowlist, rather than a generic environment
-deny-list, establishes credential-free acceptance. [Ordered plan](PAPER-V18-CLOSING-AND-RECOVERY-2026-11-30.md).
+The service now uses **one 0.5-vCPU/500,000,000-byte replica**; the project-only
+resource change is accepted. No account-wide subscription or billing setting
+changed. Use the helper's reviewed 0.5 profile for current verification; 0.25
+is the historical pre-cutover setting.
 
-## Current production acceptance — November 20, 2026 MST
+The new same-reviewed-source `paper-v6-closed` rollback (`39dfbb1e…`) is accepted
+with the exact eight public service variables and no provider/native/admin
+credentials. Its explicit snapshot allowlist establishes that scope. The removed
+historical `04c` image is not rollback-eligible and must not be selected.
+
+Fresh run `730bbbdb-9af1-4e94-a9cd-d3d5c6b6ebc5` has a finite owner-bound login
+expiring **December 8, 2026 at 07:22:01 UTC** (00:22:01 MST). The retired expired
+login is closed and original history retained; no renewal is automatic.
+Paper deployment `60748965-98e6-45c2-80b0-d87f3718b8ba` passed **idle acceptance
+at 07:29:43 UTC on December 1** as the sole active deployment. Its reviewed source,
+UID 10001/CPython 3.12.14 and exact 27-variable snapshot match. Process instance
+`f27aec5a-10ee-4baa-ad6a-c5922b6d8617` is distinct from the closed rollback. Fresh
+native head 0 retains zero economic/source/artifact/control/rejection rows at that
+checkpoint; it is not collecting. All nine public HTTPS checks passed at 07:30:11 UTC.
+Two 60-second idle samples reported at most 0.0335615167 vCPU and
+67,596,288 bytes of averaged memory usage
+(6.7123% of 0.5 vCPU and 13.5193% of the 499,998,720-byte measured memory limit).
+These startup samples do not prove collection, seeded replay or monthly cost.
+Complete signed-in owner checks, then the bounded original-ID Start→sample→Stop canary
+and same-image recovery against native originals before supervised collection.
+
+The 900-second/128-MiB/1,024-economic-entry/4,096-page full-original recovery policy is
+implemented. Hosted seeded recovery, physical/WAL growth, CPU/RAM, quota and
+actual monthly cost remain measured gates; NEVER restart policy stays in place.
+No 915+60-minute qualification, real replacement/next generation or unattended
+continuity is accepted. Native 19/HMAC/source-cache continuation remains unshipped
+research, including unproved production 2/minute checkpoint size/RSS and bounded
+tail recovery. [Current receipt](RELEASE-PR122-ACCEPTANCE-2026-12-01.md) ·
+[Detailed contract/order](PAPER-V18-CLOSING-AND-RECOVERY-2026-11-30.md).
+
+The 1,024-entry recovery cap counts economic journal entries, not source samples.
+At the intended 30-second cadence, 915 warmup minutes can produce about 1,830 source
+observations plus seals/recipes, with economic head 0 until bootstrap. Source
+records still consume byte/page/storage budgets. Do not project post-bootstrap
+economic growth over warmup; actual production qualification fit at this cadence
+remains unproved.
+
+All November 20 and earlier sections below preserve historical evidence, not the
+current role, resource limit, rollback eligibility or release status.
+
+## Historical production acceptance — November 20, 2026 MST
 
 [PR121](https://github.com/TOOTRJ/TheDashboard/pull/121) is merged as
 `4d5afc73b7fa1c7975150fd315303cc3abd392e5`; its tree matches reviewed head

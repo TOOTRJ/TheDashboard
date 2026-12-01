@@ -13,38 +13,47 @@ in [TODO.md](TODO.md). Completed account/session privacy repairs retain their
 accepted scope; existing financial outputs are not independently accepted
 projections.
 
-## Current implementation status — 2026-11-20
+## Current implementation status — December 1, 2026
 
-Vercel hosts the authenticated dashboard, Supabase stores application data and the
-paper ledger, and Railway hosts the Python worker. PR121's reviewed reliability
-and finite-renewal code is merged and deployed; all eight exact-head CI jobs pass.
-The replacement run passed the actual owner Start/Stop/provider-original canary
-and a same-image stopped-source restart. Its retained prefix is 2 sources, 1 mark,
-2 controls, head 0, and no economic entries. The old stopped run and its history
-are preserved; its exact retired database login is now closed.
+Vercel hosts the authenticated dashboard, Supabase stores application data and
+the paper ledger, and Railway hosts the Python worker. PR122 is merged and its
+eight exact-head CI jobs pass. The reviewed and merged trees match, canonical
+Vercel production is READY, and protocol 18 is installed with base 16/forward 17
+preserved. Native accounting now includes an installed 3-MiB terminal partition
+and a fitting conditional Stop at each admitted economic head; the former
+private reservation proposal is superseded.
 
-**Continuous collection remains stopped pending native closing/Stop capacity
-reservation and its acceptance tests.** The representative seeded planning scenario
-is 58.40 MiB/hour at ideal 20-second intervals; the current cap does not reserve
-terminal work. A private 3 MiB proposal is not installed or fully proved. After
-that gate, the prospective two-EMA model needs 915 complete qualifying warmup
-minutes plus a full 60-minute evaluation before the first replacement. No
-production v6 evaluation, replacement, profitability or unattended acceptance is
-claimed. [Release evidence](RELEASE-PR121-ACCEPTANCE-2026-11-20.md).
+The new Railway paper deployment passed idle/source/configuration acceptance,
+nine public HTTPS checks and two 60-second startup resource samples. It uses one
+0.5-vCPU/500,000,000-byte replica. It is **idle, not collecting**: the new owner
+Start→sample→Stop/native-original canary and same-image recovery remain pending.
+The retired expired login is closed and prior history is retained. The fresh
+finite pilot login expires **December 8, 2026 at 07:22:01 UTC** (00:22:01 MST), with no
+automatic renewal. [Current release evidence](RELEASE-PR122-ACCEPTANCE-2026-12-01.md).
+
+After owner acceptance, the prospective two-EMA model needs 915 complete qualifying
+warmup minutes plus a full 60-minute evaluation (at least 975 minutes/16h15m, plus
+alignment/gaps), then actual replacement and the following generation. The 1,024
+recovery-entry limit counts economic journal entries, not warmup source samples;
+actual full-window production fit at the intended 30-second cadence is unproved.
+No production qualification, profitability or unattended continuity is claimed.
+Fast checkpoint/source-cache work remains unshipped research; this release uses
+bounded verified replay of original evidence.
 
 This personal app uses one production Supabase database and one Vercel project.
 Reviewed pull requests and offline checks precede merges; only `main` deploys to
-Vercel production. Branch previews are disabled. Railway releases separately
+Vercel production. Branch previews remain disabled. Railway releases separately
 target the pinned Dashboard worker. Private worker credentials remain in that
-service; browser variables never carry them. The finite pilot role expires
-November 27, 2026 at 20:51:42.328016 UTC and has no automatic renewal.
+service; browser variables never carry them. Other projects, shared profiles and
+account-wide billing remain outside this release.
 
-See [TODO.md](TODO.md) for the active ordered checklist,
+See [TODO.md](TODO.md) for the current ordered checklist,
 [MVP-READINESS.md](MVP-READINESS.md) for acceptance details,
-[CONFIGURATION-PREFLIGHT.md](CONFIGURATION-PREFLIGHT.md) for target/release evidence,
-and [RAILWAY-SETUP.md](RAILWAY-SETUP.md) for worker configuration. Data/cost research
-and the broader dashboard audit can proceed alongside the capacity gate.
-Live funding, signing, swaps and activation require separate authorization.
+[CONFIGURATION-PREFLIGHT.md](CONFIGURATION-PREFLIGHT.md) for exact target evidence,
+and [RAILWAY-SETUP.md](RAILWAY-SETUP.md) for worker configuration. Data/cost
+research and the broader dashboard audit can proceed while genuine qualifying
+time elapses. Live funding, signing, swaps and activation require separate
+authorization.
 
 ## Getting Started
 

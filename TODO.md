@@ -2,131 +2,120 @@
 
 ## Active production paper plan — November 17, 2026
 
-Updated November 30, 2026 MST. This is the authoritative current order; dated
-checkpoints below retain their historical scope.
+Updated December 1, 2026 MST. This is the authoritative current order; the
+November 17 heading retains its existing link anchor. Dated checkpoints below
+are historical and do not override this status.
 
-**November 30 implementation in progress:** the dedicated Dashboard Vercel login
-is saved and its exact project/team IDs are freshly verified. GitHub, Railway
-and Supabase target identities also match. The recorded November 27 pilot
-credential deadline has passed: do not renew an expired role or assume current
-collection. The ordered native closing, capacity and recovery changes are being
-implemented and tested offline before a forward production migration and a new
-qualifying run. The implementation is prepared with a per-head conditional Stop,
-one-way closing, complete logical accounting, explicit recovery bounds, genuine
-gap/risk closing and current dashboard controls. [Candidate scope, tests and
-remaining gates](PAPER-V18-CLOSING-AND-RECOVERY-2026-11-30.md). No protocol-18
-migration, new pilot credential or deployment has been applied yet. Fast
-checkpoint/source-cache continuity remains uncompleted; the initial recovery
-path verifies and replays originals within explicit bounds. The November 20 release receipts below remain historical
-evidence rather than a claim of fresh November 30 runtime acceptance.
+**PR122 source/native release and Railway idle accepted; owner canary pending.**
+Reviewed head `080b113c03a00b398af3316a8323f7c7f7ab6e71` is merged as
+`cb7a56e4a1a17ca7b80e2853e283e77a6b7c0750`, with identical tree
+`a324f8902653c653e971ba303ce18917b0d6285a`. All eight jobs in
+[CI run 46591208132](https://github.com/TOOTRJ/TheDashboard/actions/runs/46591208132)
+passed: 2,284 ordinary cases and 754 native cases executed; ten explicitly
+allowlisted optional measurements were not executed, with zero required-opt-in
+or unexpected skips. The 19 closing and eight renewal cases passed. Vercel
+production `dpl_AXYfH4vTUS4fpnsffJy5o6Ut81g8` is READY from the merge and serves
+[the canonical Dashboard](https://the-dashboard-chi.vercel.app).
 
-The user authorized one production deployment path for this personal app: the
-existing **the-dashboard** Vercel project, **The Dashboard** Supabase project and
-**The Dashboard Worker** Railway project. Use reviewed `codex/` pull requests,
-offline checks and exact-head CI. Only `main` automatically deploys to Vercel;
-branch previews remain disabled. Do not provision additional environments.
+Protocol 18 is installed in the exact **The Dashboard** Supabase project, with
+base 16/forward 17 preserved. It provides one-way closing, a genuine fitting Stop
+at each admitted head, complete logical accounting, the 3-MiB terminal partition
+and bounded full-original recovery. The existing Railway service now has one
+0.5-vCPU / 500,000,000-byte replica; no account-wide billing setting changed.
+A new same-source credential-free closed-v6 rollback (`39dfbb1e…`) is accepted.
+The removed historical `04c` deployment is not a rollback candidate.
 
-**Current verified position:** PR121 is merged as `4d5afc73b7fa1c7975150fd315303cc3abd392e5`,
-with the same tree as reviewed head `eea01c3a078087d474260cdf8f170720f4637048`.
-All eight [CI jobs](https://github.com/TOOTRJ/TheDashboard/actions/runs/44816584737)
-passed. Exact Vercel production is READY and the reviewed Railway worker is
-running. The bounded replacement-run owner canary and same-image stopped-source
-restart passed. Collection remains **stopped before continuous acceptance**.
-[Exact release receipt](RELEASE-PR121-ACCEPTANCE-2026-11-20.md).
+The new finite owner-bound run is `730bbbdb-9af1-4e94-a9cd-d3d5c6b6ebc5`.
+Its login expires **December 8, 2026 at 07:22:01 UTC** (00:22:01 MST), with no
+automatic renewal. The retired expired login is closed and prior history remains
+retained. Railway paper deployment `60748965-98e6-45c2-80b0-d87f3718b8ba` passed
+**idle acceptance at 07:29:43 UTC on December 1** as the sole active deployment.
+The reviewed source, UID 10001/CPython 3.12.14 and exact 27-variable snapshot
+match; fresh native head 0 has zero economic/source/artifact/control/rejection
+rows at that checkpoint. Collection has not begun. Nine public HTTPS checks and
+two 60-second idle resource samples passed; owner
+canary/restart remains pending; no new continuous qualification or
+production replacement is claimed. [Current release receipt](RELEASE-PR122-ACCEPTANCE-2026-12-01.md) ·
+[Implemented contract and bounds](PAPER-V18-CLOSING-AND-RECOVERY-2026-11-30.md).
 
-The new run `f917c736-8687-46bc-9756-8e353346cb04` retains 2 sources, 1 mark,
-2 original controls, head 0 and 16,477 bytes, with no economic entries or
-rejections. Both actual HTTP Start/Stop IDs match native originals. One complete
-Jupiter/RPC trio passes public-parser replay; the second source is an incomplete
-Stop-cleanup attempt with no provider requests. Restart restores the original
-Stop/mark without new sampling. All 27 variables and native counts are unchanged.
-The previous run's head 2, 2,017 sources and 29,107,236 bytes remain retained;
-its exact retired login is closed and session-free. No account history was
-transferred. The new finite login expires November 27 at 20:51:42.328016 UTC
-(13:51 MST); renewal is manual and has not been applied.
+The user authorized one production path: existing **the-dashboard** on Vercel,
+**The Dashboard** on Supabase and **The Dashboard Worker** on Railway. Keep
+reviewed `codex/` pull requests, exact-head checks and verified targets. Only
+`main` automatically deploys to Vercel; previews remain disabled. No additional
+cloud environment, shared credential/profile or other project is required.
 
-| Order / ID | Status | Remaining scope and completion evidence |
+| Order / ID | Status | Remaining completion evidence |
 | --- | --- | --- |
-| PAPER-01 | Maintained mechanism released; offline multi-generation proof accepted | Keep two integer EMA genes, the 460-pair domain, equal candidate budgets and deterministic lineage. Offline evolution does not establish actual production replacement or profit. |
-| PAPER-02 | Original durability and stopped-source recovery accepted | Keep original-ID reconciliation and exact bytes/clocks. Broader overlap, seeded-model recovery and timing faults remain PAPER-05 work. |
-| PAPER-03 | Owner controls and dashboard integration accepted in bounded scope | Production Start/Stop, original-ID readback and restored stopped status pass. Actual completed-cohort/holdings/lineage/history acceptance follows the long pilot. A second user is not a personal-use launch prerequisite. |
-| PAPER-04 | PR121 exact frontend/worker/database/owner release accepted | Reviewed source/export, running deployment, auth/TLS, owner canary and same-image recovery are verified. Base migration16 and secure forward17 remain installed and unchanged. |
-| PAPER-05 | Fresh bounded canary and stopped-source restart accepted | Complete seeded-model recovery, overlap/fault checks, growing-history latency, physical storage, CPU/RAM, provider quota and hosting-cost measurements. Keep NEVER restart policy until a deliberate recovery policy is accepted. |
-| PAPER-06 | Continuous pilot stopped; native closing/capacity gate blocks resumption | After that gate, require 915 qualifying warmup minutes plus a full 60-minute evaluation: at least 975 qualifying minutes (16h15m), plus alignment/gaps. Accept a real replacement and following generation with restored holdings, lineage and history. |
-| PAPER-07 | Research and empirical comparison open | Same-domain equal-budget random/fixed EMA/cash/passive controls; representative point-in-time data, all-outcome costs, multiple seeds, untouched forward/holdout windows and reported ties/opportunities. Add no genes before evidence justifies them. |
+| PAPER-01 | Maintained mechanism released; offline multi-generation proof accepted | Keep two integer EMA genes, the 460-pair domain, equal budgets and deterministic lineage. Offline evolution is not actual production replacement or profit. |
+| PAPER-02 | Original durability released; bounded recovery implemented | Preserve original-ID reconciliation, exact bytes/clocks and complete replay. Actual seeded/held production recovery and latency remain qualification gates. |
+| PAPER-03 | Owner controls and dashboard mechanism released | Accept the fresh owner/run canary on the new deployment, then actual completed-cohort/holdings/lineage/history through the long pilot. A second user is not a personal-use launch prerequisite. |
+| PAPER-04 | PR122/CI/Vercel/migration18/closed rollback and paper idle accepted; owner canary pending | Finish authenticated owner canary/restart acceptance before collection; public checks and early idle resource samples pass. Historical PR121 evidence does not close this new gate. |
+| PAPER-05 | Conditional Stop, native capacity and bounded full-original recovery released | Accept the new canary/restart, then measure dense-prefix recovery, overlap/faults, physical storage, CPU/RAM, provider quota and actual cost. Keep NEVER restart policy pending deliberate operating acceptance. |
+| PAPER-06 | Genuine long-window production qualification pending | After hosted acceptance, collect 915 qualifying warmup minutes plus a full 60-minute common evaluation: at least 975 minutes (16h15m), plus alignment/gaps. Verify first replacement and following generation, holdings, lineage and complete history. |
+| PAPER-07 | Empirical strategy research open | Equal-budget same-domain random/fixed EMA/cash/passive controls; representative point-in-time data, all-outcome costs, multiple seeds, untouched holdouts and reported ties/opportunities. Add no genes before evidence justifies them. |
 
-**PAPER-08 reliability repair — released through PR121:** typed known-unavailable
-handling after exact source retention/readback and before artifact uncertainty;
-cleanup before clearing pending work or publishing a mark; identity-bound clock
-bookkeeping; and a pure current-mark preflight. Stale original bytes/clocks are
-retained. Generic structural/causal failure and uncertain artifact/native storage
-remain closed. Regression tests include stale source/readback, mixed defects,
-unknown/lost replies, altered originals, failed/cancelled cleanup, restart and
-cache identity/eviction. Small hosted canary acceptance does not establish
-large-prefix latency tails.
-
-**Finite renewal — implemented and released, not invoked:** immutable initial
-credentials and separate renewal originals, whole-lifecycle local locking,
-exact OID/binding/deadline checks, full permission-envelope guards including
-column-only privileges, concurrency regressions and unknown-result readback.
-Rehearse the exact selected new role before any finite extension. Never change
-initial credential bytes, infer success from a timeout, or widen privileges.
+**PAPER-08 reliability:** PR121's typed known-unavailable recovery and exact
+source retention remain released. PR122 adds durable native closing, per-head
+conditional Stop, original terminal readback before publishing stopped, complete
+accounting and bounded recovery. Generic structural/causal failure and uncertain
+storage remain closed; no original clock or freshness limit was relaxed.
 
 **Immediate dependency order:**
 
-1. **Native closing and terminal-capacity reserve — P1, before continuous Start.**
-   Implement/review the versioned dispatcher, accounting, capability negotiation,
-   immutable closing intent and prepared terminal originals. Bar new ordinary
-   writes after closing; preserve exact reads and safe reconciliation. Prove
-   pending writer/preparation races, permanent exclusion, maximum payloads,
-   duplicate controls, atomic rollover-plus-Stop, crashes and old/head-0 migration
-   compatibility. Prepare a forward migration, exact-target install checks and
-   a closed compatible rollback. The private 3 MiB reservation is a proposal;
-   neither the new protocol nor that reservation is installed or fully proved.
-2. **Capacity and operational bounds — P1, paired with step 1.** Account for
-   controls and every retained wire, verify counters against original rows,
-   measure PostgreSQL/index/TOAST growth and bound replay/Stop time. The
-   representative seeded 20-second planning scenario is 58.40 MiB/hour; the seven-day
-   login is not a seven-day storage budget. This is an offline workload estimate,
-   not a hosted throughput or worst-case guarantee. Do not merely raise the cap,
-   delete history, or relax freshness. Respect the $20/month pilot design ceiling.
-3. **Reviewed supervised collection — after steps 1–2.** Verify source/runtime,
-   schema capability, exact finite role/deadline, resource/quota envelope and
-   original Stop. Resume the stopped head-0 run only if the reviewed protocol
-   supports it and its authorization remains valid; otherwise prepare a new
-   owner-bound run and preserve prior history. Use a new original Start, monitor
-   fresh sample age/gaps/latency/storage and stop before the admitted limit.
-4. **Production evolution acceptance — after qualifying collection.** Complete
-   915 warmup minutes, the full 60-minute common evaluation, first replacement
-   and the following generation. Check equal capital, assessments, actual trades,
-   fees/scenario labels, cash/holdings, parents and complete dashboard history.
-   Exercise seeded-model restart/overlap/unknown-operation recovery. A warmup or
-   bootstrap alone does not close PAPER-06.
-5. **Unattended continuity — before unattended operation.** Explicit succession
-   after a genuine missing minute, compact versioned checkpoints, bounded replay,
-   proven retention and finite credential renewal. Keep the original gap/history
-   authoritative; never synthesize warmup or prune required evidence. These may
-   be developed offline in parallel, but deploy into an active run only with a
-   reviewed recovery or succession plan.
+1. **Finish owner-facing hosted acceptance — P1.** Preserve the verified idle
+   source/runtime, 27-variable snapshot, protocol 18 body and finite owner/run.
+   Nine public HTTPS checks and early idle resource samples pass. Accept signed-in
+   owner status and original control behavior.
+   Run the bounded original-ID Start → sample → Stop canary and deliberate
+   same-image recovery, comparing actual native originals and counts. Preserve
+   the accepted same-source closed rollback. Deployment/health alone cannot close
+   this gate.
+2. **Start and supervise a fresh qualifying pilot — P1, after step 1.** Use a new
+   original Start; monitor original source ages, qualifying minutes, real gaps,
+   pending intent, bytes, physical growth, latency, provider quota and CPU/RAM.
+   The implemented policy is 900 seconds / 128 MiB fetched wires /
+   1,024 economic journal entries / 4,096 pages; collection also reserves
+   28,839,936 bytes for a whole iteration.
+   The 1,024 limit counts economic journal entries, not warmup source samples.
+   At the intended 30-second cadence, 915 minutes can produce about 1,830 source
+   observations plus seals/recipes while the economic head stays 0 until bootstrap.
+   Do not apply post-bootstrap economic growth over warmup. Actual full-window
+   production fit at this cadence remains unproved.
+   These are finite operating bounds, not an uninterrupted-recovery guarantee.
+   Respect the $20/month Railway pilot ceiling and stop before the admitted limit.
+3. **Accept actual evolution — P1, after the genuine window.** Complete the full
+   915+60-minute sequence, first replacement and following generation. Verify
+   equal capital, eligible/aborted assessments, cash/holdings, fills and scenario
+   labels, parents and dashboard history. Exercise seeded-model restart/overlap
+   and unknown-operation recovery. Warmup/bootstrap alone does not close PAPER-06.
+4. **Research bounded fast continuation — parallel, unshipped.** The isolated
+   native 19/HMAC/source-cache proposal proves limited cash-only joined mechanics
+   using an explicitly synthetic clock; it is not installed or production
+   acceptance. Actual production two-samples/minute checkpoint fit under 8 MiB,
+   decoded/RSS limits, held-state joins, cumulative source-tail budgets, key
+   lifecycle and hosted recovery remain open. Keep all original evidence and
+   exact clocks; never use an after-state mirror or fabricated warmup.
+5. **Review unattended succession and renewal — before unattended operation.**
+   Genuine gaps require explicit terminal succession; old history remains
+   authoritative. Rehearse finite same-OID renewal before the selected role expires;
+   do not revive an expired role, alter initial credential bytes, infer success
+   from timeout or widen privileges. No automatic renewal is enabled.
 
-**Parallel lanes:** native protocol/installer tests and capacity/replay measurement
-can proceed with disjoint ownership, then compose before resumption. Renewal
-rehearsal and gap/checkpoint design can also proceed offline. PAPER-07 research,
+**Parallel lanes:** step 4 research, hosted measurements, PAPER-07 comparisons,
 Nestegg mathematics/exports, dashboard pagination/slow-data/warning cleanup and
-documentation can proceed separately; they do not justify delaying the capacity
-gate. The dependency-aware CI proposal remains private only; all eight current
-checks still run. No additional cloud environments or shared tool changes are
-needed.
+documentation can proceed separately while genuine qualifying time elapses.
+Keep source changes to an active pilot behind a reviewed recovery/succession
+plan. The dependency-aware CI proposal is private only; all eight current checks
+still run. The service module moved cohesively to ordinary shard 1 with every
+case, alias and original deadline retained; 14 partition guards and exhaustive
+actual-discovery Counter checks pass.
 
-**SEC-NOV24 — prepared obsolete-exception removal:** fresh November 30 scans
-return full audit **0**, production audit **0** and `acceptedExceptions: []`.
-[GitHub withdrew GHSA-fc5q-39xc-vjpf](https://github.com/advisories/GHSA-fc5q-39xc-vjpf)
-on November 18. The obsolete active exception is removed locally without package
-or lockfile changes. Its exact historical policy is retained in a test-only
-fixture; all ten graph/path/exposure/expiry/active-policy cases pass. The
-14-finding/15-path November 17 baseline remains historical evidence. Review,
-composed checks and release of this cleanup accompany the implementation batch.
-[Historical review](security/PICOMATCH-REVIEW-2026-11-17.md).
+**SEC-NOV24 cleanup released in PR122:** the obsolete withdrawn-advisory exception
+is removed, with its exact historical policy retained only in a test fixture.
+The new cross-spawn advisory was addressed by updating the development lock from
+7.0.6 to 7.1.2. Fresh full and production advisory scans return zero findings and
+`acceptedExceptions: []`. The November 17 counts remain historical evidence;
+this does not close future dependency review.
 
 **Live trading follows paper acceptance:** empirical promotion criteria, dedicated
 custody and independent risk limits, token-atomic transaction validation, durable
@@ -135,13 +124,13 @@ unsigned shadow/fault trial. Start with an explicitly promoted fixed champion;
 evolution remains paper-only. Funding, signing, broadcast and live activation
 require separate authorization.
 
-**Broader audit:** preserve completed PR113–117 Nestegg, privacy, precision and
+**Broader audit:** preserve completed PR113–117 Nestegg/privacy/precision and
 pagination scopes. Remaining work includes probe/generation pagination, preset
 default merging, stale selected trade fills, React warnings/slow data, household
-horizon and inflation, RMD ledger consistency, saved comparison eligibility and
-complete exports. Keep the P2 `source epoch` → `search epoch` label correction
-open. Earlier dated checkpoints below do not override this active order or reopen
-completed repairs. [Current readiness](MVP-READINESS.md).
+horizon/inflation, RMD ledger consistency, saved comparison eligibility and
+complete exports. The current paper display now calls its epoch a search epoch;
+retain any remaining legacy labels as a separate scoped audit. Earlier dated
+checkpoints do not reopen completed repairs. [Readiness](MVP-READINESS.md).
 
 ## Historical execution plan — November 10, 2026
 
