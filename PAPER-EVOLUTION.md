@@ -1,12 +1,16 @@
 # How the selected paper probes and evolution work
 
-## Current production v6 scope — November 20, 2026
+## Current production v6 scope — December 1, 2026
 
-The maintained prospective `paper-v6` runtime is deployed through PR121. Its new
-owner-bound run has passed a bounded provider/Start/Stop canary and stopped-source
-restart; **continuous collection is stopped before the native closing/capacity
-gate**. It has no production assessment or replacement yet. The older v5 owner
-hour below is historical acceptance of a different hosted profile.
+The maintained prospective `paper-v6` runtime is released through PR122. Its
+reviewed source, exact-head eight-job CI, Vercel production and installed
+Supabase protocol 18 are accepted. The new Railway deployment passed idle and
+public checks; **owner canary/restart remains pending and collection has not
+begun**. The installed 3-MiB terminal partition, per-head conditional Stop and
+bounded full-original recovery replace the former closing/capacity proposal.
+The fresh finite login expires December 8 at 07:22:01 UTC, without automatic renewal.
+No genuine 975-minute production qualification or replacement is accepted. The
+older v5 owner hour below is historical evidence of a different profile.
 
 V6 retains two integer genes: fast EMA 3–12 and slow EMA 15–60, a 460-pair domain.
 Eight equally funded candidates use the same qualifying observations and common
@@ -23,8 +27,8 @@ scheduling, before replacement. Synthetic history and the earlier run do not
 satisfy this new run's gate. Fitness/mechanical replay does not establish market
 profitability; fee, spread and slippage inputs remain uncalibrated scenarios.
 Do not infer the old v5 one-replacement limit or zero-cost configuration from the
-historical table below. [Current implementation](PAPER-V6-IMPLEMENTATION-2026-11-17.md),
-[PR121 acceptance](RELEASE-PR121-ACCEPTANCE-2026-11-20.md), and
+historical table below. [Model implementation](PAPER-V6-IMPLEMENTATION-2026-11-17.md),
+[PR122 acceptance](RELEASE-PR122-ACCEPTANCE-2026-12-01.md), and
 [remaining empirical work](TODO.md#active-production-paper-plan--november-17-2026).
 
 ## Historical paper-v5 rules and owner-hour profile — October 8, 2026
