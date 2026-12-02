@@ -6,7 +6,7 @@ PR122 is merged as `cb7a56e4a1a17ca7b80e2853e283e77a6b7c0750`, with the same
 tree as reviewed `080b113c03a00b398af3316a8323f7c7f7ab6e71`. All eight jobs in
 [CI run 46591208132](https://github.com/TOOTRJ/TheDashboard/actions/runs/46591208132)
 passed. Vercel production passed for that implementation merge; the later
-documentation-only PR123 deployment is READY on the canonical alias. Protocol 18 is
+documentation-only PR124 deployment is verified READY on the canonical alias. Protocol 18 is
 installed in the verified Dashboard Supabase project with base 16/forward 17 and
 RPC OID/ACL preserved. The service's 0.5-vCPU/500,000,000-byte profile and a new
 same-source closed-v6 rollback (`39dfbb1e…`) are accepted.
@@ -24,9 +24,18 @@ zero economic entries/rejections, and unchanged native originals/27 variables
 after a verified process replacement. Public-parser replay corroborates the
 user-reported 2 warmup minutes. The refreshed stopped/no-error view is
 user-reported; start Worker phase and HTTP responses were not captured.
-The qualifying baseline is saved. At this checkpoint the worker is stopped
-awaiting a new supervised Start. Seeded/held-state recovery, sustained operating
-measurements and genuine 915+60-minute qualification remain pending. [Current release receipt](RELEASE-PR122-ACCEPTANCE-2026-12-01.md).
+The qualifying baseline was saved at 20:55:11 UTC while stopped.
+
+**Active warmup checkpoint — December 2 at 22:11:25 UTC.** New native Start
+`1bdd36ad-a5c7-41de-927d-10d98ef68abf` (control sequence 9) was accepted at
+21:59:35.141955 UTC / 14:59:35 MST. The user reported warming up, 6 of 915;
+HTTP status/browser request ID were not captured. Independent replay found
+27 sources/27 mark recipes including three canary originals, 24 rolling marks,
+13 observed minutes, no gap, three controls and head 0/open at 419,074 accounted
+bytes. No new Stop, entries, rejections or first-generation qualification is
+present. Hourly read-only monitoring is limited to 20 checks and issues no worker
+controls. Seeded/held-state recovery, sustained operating measurements and
+genuine 915+60-minute qualification remain pending. [Current release receipt](RELEASE-PR122-ACCEPTANCE-2026-12-01.md).
 
 The historical PR121 November 20 pilot login
 expired on November 27 and was closed on November 30 after exact project,

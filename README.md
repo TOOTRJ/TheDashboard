@@ -18,8 +18,8 @@ projections.
 Vercel hosts the authenticated dashboard, Supabase stores application data and
 the paper ledger, and Railway hosts the Python worker. PR122 is merged and its
 eight exact-head CI jobs pass. The reviewed and merged implementation trees match;
-the later documentation-only PR123 production deployment is READY on the canonical
-alias. Protocol 18 is installed with base 16/forward 17
+the later documentation-only PR124 production deployment is verified READY from
+merge `3c40f44e…` on the canonical alias. Protocol 18 is installed with base 16/forward 17
 preserved. Native accounting now includes an installed 3-MiB terminal partition
 and a fitting conditional Stop at each admitted economic head; the former
 private reservation proposal is superseded.
@@ -31,16 +31,27 @@ same-deployment stopped pre-seed recovery are accepted: 3 sources/3 marks,
 2 controls, head 0, 47,874 accounted bytes and unchanged originals/configuration.
 Public-parser replay corroborates 2 observed warmup minutes. UI progress and the
 refreshed stopped/no-error view are user-reported; start Worker phase and HTTP
-responses were not captured. The qualifying baseline is saved; the worker is
-**stopped awaiting a new supervised Start** at this checkpoint. Seeded/held-state
-recovery remains open. The retired expired login is closed and prior history is
-retained. The fresh finite pilot login expires **December 8, 2026 at 07:22:01 UTC** (00:22:01 MST), with no
-automatic renewal. [Current release evidence](RELEASE-PR122-ACCEPTANCE-2026-12-01.md).
+responses were not captured for that canary. The qualifying baseline was saved
+while stopped; seeded/held-state recovery remains open.
 
-After a new supervised Start, the prospective two-EMA model needs 915 complete
-qualifying warmup minutes plus a full 60-minute evaluation (at least 975 minutes/16h15m, plus
-alignment/gaps), then actual replacement and the following generation. The 1,024
-recovery-entry limit counts economic journal entries, not warmup source samples;
+**Supervised warmup is active at the December 2, 22:11:25 UTC checkpoint.** New
+native Start sequence 9 was accepted at 21:59:35 UTC (14:59:35 MST). The user
+reported warming up, 6 of 915; independent replay later found 13 observed minutes,
+24 rolling marks, 27 retained sources/mark recipes including three canary
+originals, head 0/open and 419,074 accounted bytes, with no gap, new Stop,
+economic entries or rejections. HTTP status/browser request ID were not captured.
+User-requested hourly read-only monitoring is limited to 20 checks, stays quiet
+during normal warmup and stops on qualification/problem without worker controls.
+
+The retired expired login is closed and prior history is retained. The fresh
+finite pilot login expires **December 8, 2026 at 07:22:01 UTC** (00:22:01 MST),
+with no automatic renewal. [Current release evidence](RELEASE-PR122-ACCEPTANCE-2026-12-01.md).
+
+The prospective two-EMA model still needs 915 complete qualifying warmup minutes
+plus a full 60-minute evaluation (at least 975 minutes/16h15m, plus alignment/gaps),
+then actual replacement and the following generation. The elapsed lower bound
+from this Start is December 3 at 07:14:35 MST; it is not a completion forecast.
+The 1,024 recovery-entry limit counts economic journal entries, not warmup source samples;
 actual full-window production fit at the intended 30-second cadence is unproved.
 No production qualification, profitability or unattended continuity is claimed.
 Fast checkpoint/source-cache work remains unshipped research; this release uses

@@ -48,6 +48,24 @@ File storage must remain inside the exact Dashboard global-config directory;
 never fall back to the default profile, copy shared credentials, or print tokens.
 If Dashboard authentication is missing, request a login to that exact profile.
 
+For the reviewed CLI 62.0.0 / `@vercel/cli-auth` 0.3.9, also set
+`VERCEL_TEST_KEYRING_UNAVAILABLE=1` in every Dashboard Vercel child. The SDK's
+`file` setting alone can fall back to its path-scoped Keychain entry, migrate
+credentials into `auth.json`, and delete the Keychain entry during a read.
+The reviewed guard throws before native Keychain access; it leaves file storage
+available. It is a version-specific SDK hook, not a general sandbox: re-review
+it before changing CLI/SDK versions. Suppress inherited CLI/telemetry debug
+output, and set `VERCEL_TELEMETRY_DISABLED=1` only in these children. Never set
+these flags globally or modify another agent's configuration.
+
+The December 2 dedicated login saved an owned, regular, non-symlink, single-link
+`auth.json` with mode 0600 in the exact Dashboard directory. Check that metadata
+after future logins without printing credentials. Login/refresh persistence
+needs that dedicated directory writable; do not mistake browser approval for
+a saved local login. Preserve the normal exact project/team/source verification
+after authentication. The isolated procedure and its SDK behavior are recorded
+in `CONFIGURATION-PREFLIGHT.md`.
+
 The ignored `.vercel/project.json` pins the verified IDs locally. Reinspect resolved context before using it. Do not run a shared/default-profile login, logout, or team switch. A separate profile isolates local state; it does not reduce the account's cloud permissions.
 
 Installed Vercel CLI 60.0.0 `link` can refresh `.env.local` OIDC data and perform a configuration migration. Do not use it as an assumed metadata-only operation. Avoid environment pulls that overwrite local files. Capture environment API responses in memory and output only approved metadata/comparison results. `env ls --json` can return encrypted envelopes, so a returned value string is not proof of plaintext or a credential mismatch.

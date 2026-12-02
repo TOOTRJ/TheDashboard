@@ -172,13 +172,55 @@ replacement or checkpoint continuity. The earlier two-minute canary is not
 uninterrupted qualifying progress across the intervening gap. Protocol 18,
 finite role expiry and the NEVER automatic restart policy are unchanged.
 
+## Supervised active warmup checkpoint — December 2, 2026
+
+After the saved stopped baseline, native Start
+`1bdd36ad-a5c7-41de-927d-10d98ef68abf` was accepted at control sequence 9 on
+**December 2 at 21:59:35.141955 UTC (14:59:35 MST)**. The owner/run, deployment
+and maintained protocol 18 are unchanged. The user explicitly reported
+**Worker: warming up, 6 of 915**. That phase and counter are user-reported UI
+evidence; HTTP status and browser request ID were not captured. The reported
+six-minute counter is retained separately from the known-phase evidence record.
+
+The first full original-prefix replay at **22:04:58 UTC** found 14 total sources
+and 14 artifacts, including the three canary originals, 11 rolling marks and
+6 observed minutes; head 0/open accounted for 218,284 bytes with zero entries or
+rejections. Later UI-correlated full replay at **22:11:25 UTC** found **27 sources,
+27 mark recipes, 24 rolling marks and 13 observed minutes**, with no history gap.
+Totals include the three retained canary sources/recipes. There are **3 controls,
+head 0/open, 419,074 accounted bytes, no new Stop, zero entries/rejections and no
+first-generation qualification**. No provider recollection or worker control was
+needed for these observer replays. These are dated early warmup snapshots, not
+a completed qualifying window or production-density resource acceptance.
+
+The user explicitly requested an hourly read-only heartbeat; it is created with
+a maximum of 20 checks, stays quiet during normal warmup, and stops on
+qualification or a problem. It does not issue worker controls. The 975-minute
+elapsed lower bound from the new Start is **December 3 at 14:14:35 UTC / 07:14:35
+MST**, before alignment, gaps or scheduling; it is not a completion forecast.
+The earlier stopped canary does not fill the intervening gap.
+
+## PR124 documentation deployment verification — December 2, 2026
+
+The documentation-only PR124 merge is
+`3c40f44e1c13c7f0129880bc9076f8d18c4d7ad2`. At **22:10:32 UTC**, exact Vercel
+team/project/repository metadata identified production
+`dpl_2dJtYQ8nqffxFqTnZQqLG2fjqAzz` as READY from that main source, and the
+canonical Dashboard alias resolved to the same immutable deployment ID.
+At **22:10:57 UTC**, anonymous login200 HTML, probes307 to same-origin login,
+and API401 JSON all passed without cookies or authorization. The dedicated
+Dashboard auth file was verified owned/regular/0600 with one hard link; each CLI
+child used file storage, the reviewed Keychain-blocking guard and disabled
+telemetry/debug. The configuration hash was unchanged during the successful
+reads. This documentation release does not change worker source/protocol or
+replace PR122's accepted implementation CI with a new all-eight test claim.
+
 ## Remaining acceptance gates
 
-1. Use the saved stopped qualifying baseline and verify one new original owner
-   Start before calling supervised collection active. Preserve the exact run,
-   source, native originals and finite authority; do not relabel user-reported UI
-   evidence as captured HTTP responses.
-2. Supervise the qualifying run. Require 915 genuine
+1. Supervise the active warmup and its original source/clock progress, native
+   control prefix, finite authority and operating limits. Preserve the exact
+   run/source and original evidence; user-reported UI is not captured HTTP proof.
+2. Complete the qualifying run. Require 915 genuine
    qualifying warmup minutes, the full 60-minute common evaluation, first
    replacement and following generation. Verify assessments, holdings, costs,
    lineage and dashboard history. Gaps/alignment can lengthen the minimum 975
