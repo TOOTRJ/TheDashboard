@@ -1,13 +1,14 @@
 # Evolutionary trading bot MVP readiness
 
-## December 1 release position and remaining paper gates
+## December 2 release position and remaining paper gates
 
 PR122 source, exact-head eight-job CI, Vercel production and Supabase protocol 18
 installation are accepted. Reviewed `080b113c03a00b398af3316a8323f7c7f7ab6e71` and
 main merge `cb7a56e4a1a17ca7b80e2853e283e77a6b7c0750` have the same tree. CI ran
 2,284 ordinary and 754 native cases; ten allowlisted optional measurements were
-unexecuted, with zero required-opt-in or unexpected skips. The canonical Vercel
-production deployment is READY from the merge. [Release receipt](RELEASE-PR122-ACCEPTANCE-2026-12-01.md).
+unexecuted, with zero required-opt-in or unexpected skips. Vercel production
+passed for that release; the later documentation-only PR123 deployment is READY
+on the canonical alias. [Release receipt](RELEASE-PR122-ACCEPTANCE-2026-12-01.md).
 
 Native closing, a fitting conditional Stop at each admitted head, terminal
 original readback, complete logical accounting and bounded full-original recovery
@@ -25,14 +26,21 @@ run `730bbbdb-9af1-4e94-a9cd-d3d5c6b6ebc5` expires December 8 at 07:22:01 UTC
 (00:22:01 MST), without automatic renewal. Paper deployment
 `60748965-98e6-45c2-80b0-d87f3718b8ba` passed idle acceptance at 07:29:43 UTC
 on December 1 as the sole active deployment. Reviewed source, UID 10001/CPython 3.12.14
-and exact 27-variable snapshot match; fresh native head 0 retains zero economic,
-source, artifact, control and rejection rows at that checkpoint. It is not
-collecting. Nine public HTTPS checks and early idle resource samples pass. Finish
-owner Start→sample→Stop/native-original and restart checks before supervised
-collection; no new owner canary is claimed here.
+and exact 27-variable snapshot matched at that initial empty head-zero checkpoint.
+Nine public HTTPS checks and early idle resource samples pass. The subsequent
+owner canary retained **3 sources, 3 marks, 2 controls, head 0 and 47,874 accounted
+bytes**, with zero economic entries/rejections. Public-parser replay corroborates
+2 observed warmup minutes. UI evidence is user-reported; start Worker phase and
+HTTP responses were not captured.
 
-The immediate sequence is: accept that fresh hosted canary, begin supervised
-collection, then verify 915 qualifying warmup minutes plus a full 60-minute common
+Stopped pre-seed recovery on the same deployment is accepted on December 2 MST:
+a new process and unchanged native prefix/27 variables are verified, and the user
+confirmed the refreshed same-run view was stopped, 2 of 915, with no error
+reported. The qualifying baseline is saved. **The worker is stopped awaiting a
+new supervised Start at this checkpoint**; seeded/held-state recovery remains open.
+
+The immediate sequence is: verify one new original Start, supervise collection,
+then verify 915 qualifying warmup minutes plus a full 60-minute common
 evaluation (at least 975 minutes/16h15m, plus alignment and gaps). Accept the first
 replacement and following generation with assessments, holdings, lineage and
 history. A working deployment, warmup or bootstrap alone does not close PAPER-06

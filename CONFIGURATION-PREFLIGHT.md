@@ -1,14 +1,16 @@
 # Dashboard configuration and access preflight
 
-## December 1 accepted source/native/idle release; owner acceptance pending
+## December 2 accepted release, owner canary and stopped pre-seed recovery
 
 PR122 is merged as `cb7a56e4a1a17ca7b80e2853e283e77a6b7c0750`; its tree matches
 reviewed head `080b113c03a00b398af3316a8323f7c7f7ab6e71`. All eight jobs in
 [CI run 46591208132](https://github.com/TOOTRJ/TheDashboard/actions/runs/46591208132)
 passed: 2,284 ordinary and 754 native cases executed, ten allowlisted optional
 measurements unexecuted, zero required-opt-in/unexpected skips. Exact Vercel
-production `dpl_AXYfH4vTUS4fpnsffJy5o6Ut81g8` is READY from that merge and the
-canonical alias resolves to it; public login200, probes307→login and API401 pass.
+production passed from that merge. The later documentation-only PR123 deployment
+`dpl_EUg84fEoXdnxUy4MKi1QvTWZ2RY9` is READY from merge `5c8a0a46…`;
+the canonical alias and public login200, probes307→login and API401 passed at
+that follow-up checkpoint. This does not claim all-eight CI acceptance for PR123.
 
 Exact GitHub/Vercel/Supabase/Railway project and owner identities were verified.
 Protocol 18 is installed with base 16/forward 17 and RPC OID/ACL preserved. The
@@ -22,10 +24,19 @@ is ineligible. No account-wide billing or other-project setting changed.
 Paper deployment `60748965-98e6-45c2-80b0-d87f3718b8ba` passed idle acceptance
 at 07:29:43 UTC on December 1 as the sole active deployment. Its reviewed source,
 UID 10001/CPython 3.12.14 and exact 27-variable snapshot match. Fresh native head 0
-has zero economic/source/artifact/control/rejection rows at that checkpoint;
-collection has not begun. Nine public HTTPS checks and early idle resource samples pass. Authenticated
-owner canary, original readbacks and same-image recovery still precede collection.
-Do not reuse November 20 canary evidence as acceptance of this new deployment.
+had zero economic/source/artifact/control/rejection rows at that initial checkpoint.
+Nine public HTTPS checks and early idle resource samples pass. The new owner
+canary retained 3 sources, 3 marks, 2 controls, head 0 and 47,874 accounted bytes,
+with zero economic entries/rejections. Exact native control IDs and public-parser
+replay corroborate the user-reported 2 of 915 and stopped view; start Worker phase
+and HTTP responses were not captured.
+
+The same-deployment stopped pre-seed recovery is accepted on December 2 MST.
+Fresh process `b7633c3a-56d2-4f05-b81d-7c8b7db0cfa2`, unchanged native originals
+and all 27 variables are verified; the user explicitly confirmed the refreshed
+same-run view was stopped, 2 of 915, with no error reported. The fresh qualifying
+baseline is saved. At this checkpoint the worker is stopped awaiting one new
+supervised Start. Seeded/held-state recovery and genuine qualification remain open.
 [Current receipt](RELEASE-PR122-ACCEPTANCE-2026-12-01.md) ·
 [Implemented bounds and remaining gates](PAPER-V18-CLOSING-AND-RECOVERY-2026-11-30.md).
 

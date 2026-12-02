@@ -2,11 +2,11 @@
 
 ## Active production paper plan — November 17, 2026
 
-Updated December 1, 2026 MST. This is the authoritative current order; the
+Updated December 2, 2026 MST. This is the authoritative current order; the
 November 17 heading retains its existing link anchor. Dated checkpoints below
 are historical and do not override this status.
 
-**PR122 source/native release and Railway idle accepted; owner canary pending.**
+**PR122 released; owner canary and stopped pre-seed recovery accepted.**
 Reviewed head `080b113c03a00b398af3316a8323f7c7f7ab6e71` is merged as
 `cb7a56e4a1a17ca7b80e2853e283e77a6b7c0750`, with identical tree
 `a324f8902653c653e971ba303ce18917b0d6285a`. All eight jobs in
@@ -14,8 +14,9 @@ Reviewed head `080b113c03a00b398af3316a8323f7c7f7ab6e71` is merged as
 passed: 2,284 ordinary cases and 754 native cases executed; ten explicitly
 allowlisted optional measurements were not executed, with zero required-opt-in
 or unexpected skips. The 19 closing and eight renewal cases passed. Vercel
-production `dpl_AXYfH4vTUS4fpnsffJy5o6Ut81g8` is READY from the merge and serves
-[the canonical Dashboard](https://the-dashboard-chi.vercel.app).
+production passed at the PR122 release checkpoint. The later documentation-only
+PR123 merge serves [the canonical Dashboard](https://the-dashboard-chi.vercel.app);
+its separate release evidence does not supersede PR122's implementation CI.
 
 Protocol 18 is installed in the exact **The Dashboard** Supabase project, with
 base 16/forward 17 preserved. It provides one-way closing, a genuine fitting Stop
@@ -31,11 +32,21 @@ automatic renewal. The retired expired login is closed and prior history remains
 retained. Railway paper deployment `60748965-98e6-45c2-80b0-d87f3718b8ba` passed
 **idle acceptance at 07:29:43 UTC on December 1** as the sole active deployment.
 The reviewed source, UID 10001/CPython 3.12.14 and exact 27-variable snapshot
-match; fresh native head 0 has zero economic/source/artifact/control/rejection
-rows at that checkpoint. Collection has not begun. Nine public HTTPS checks and
-two 60-second idle resource samples passed; owner
-canary/restart remains pending; no new continuous qualification or
-production replacement is claimed. [Current release receipt](RELEASE-PR122-ACCEPTANCE-2026-12-01.md) ·
+match; native head 0 had zero economic/source/artifact/control/rejection rows
+at that initial checkpoint. Nine public HTTPS checks and two 60-second idle
+resource samples passed.
+
+The owner canary on December 1 MST (December 2 UTC) retained **3 sources,
+3 marks, 2 controls, head 0, 47,874 accounted bytes, zero economic entries and
+rejections**. Public-parser replay corroborates the user's reported **2 of 915**
+warmup minutes. The user reported stopped; the start Worker phase and HTTP
+responses were not captured. A deliberate same-deployment restart is accepted
+as **stopped pre-seed recovery** on December 2 MST: the native prefix and all
+27 variables are unchanged, a new process is verified, and the user confirmed
+the refreshed same-run view was stopped, 2 of 915, with no error reported.
+The qualifying-pilot baseline is saved. **At this checkpoint the worker is
+stopped, awaiting a new supervised Start**; no continuous qualification,
+seeded/held-state recovery or production replacement is claimed. [Current release receipt](RELEASE-PR122-ACCEPTANCE-2026-12-01.md) ·
 [Implemented contract and bounds](PAPER-V18-CLOSING-AND-RECOVERY-2026-11-30.md).
 
 The user authorized one production path: existing **the-dashboard** on Vercel,
@@ -48,9 +59,9 @@ cloud environment, shared credential/profile or other project is required.
 | --- | --- | --- |
 | PAPER-01 | Maintained mechanism released; offline multi-generation proof accepted | Keep two integer EMA genes, the 460-pair domain, equal budgets and deterministic lineage. Offline evolution is not actual production replacement or profit. |
 | PAPER-02 | Original durability released; bounded recovery implemented | Preserve original-ID reconciliation, exact bytes/clocks and complete replay. Actual seeded/held production recovery and latency remain qualification gates. |
-| PAPER-03 | Owner controls and dashboard mechanism released | Accept the fresh owner/run canary on the new deployment, then actual completed-cohort/holdings/lineage/history through the long pilot. A second user is not a personal-use launch prerequisite. |
-| PAPER-04 | PR122/CI/Vercel/migration18/closed rollback and paper idle accepted; owner canary pending | Finish authenticated owner canary/restart acceptance before collection; public checks and early idle resource samples pass. Historical PR121 evidence does not close this new gate. |
-| PAPER-05 | Conditional Stop, native capacity and bounded full-original recovery released | Accept the new canary/restart, then measure dense-prefix recovery, overlap/faults, physical storage, CPU/RAM, provider quota and actual cost. Keep NEVER restart policy pending deliberate operating acceptance. |
+| PAPER-03 | Bounded owner canary accepted; long-pilot dashboard evidence pending | User-reported UI is correlated with exact native controls and replayed source originals; no owner HTTP response is claimed. Verify completed cohorts, holdings, lineage and history through the qualifying pilot. A second user is not a personal-use launch prerequisite. |
+| PAPER-04 | PR122 release and current stopped pre-seed canary/recovery accepted | The fresh pilot baseline is saved; begin one new original Start and supervise collection. Public checks and early idle resource samples pass. |
+| PAPER-05 | Conditional Stop/capacity released; stopped head-zero recovery accepted | Measure seeded/held-state and dense-prefix recovery, overlap/faults, physical storage, CPU/RAM, provider quota and actual cost. Keep NEVER restart policy pending deliberate operating acceptance. |
 | PAPER-06 | Genuine long-window production qualification pending | After hosted acceptance, collect 915 qualifying warmup minutes plus a full 60-minute common evaluation: at least 975 minutes (16h15m), plus alignment/gaps. Verify first replacement and following generation, holdings, lineage and complete history. |
 | PAPER-07 | Empirical strategy research open | Equal-budget same-domain random/fixed EMA/cash/passive controls; representative point-in-time data, all-outcome costs, multiple seeds, untouched holdouts and reported ties/opportunities. Add no genes before evidence justifies them. |
 
@@ -62,17 +73,16 @@ storage remain closed; no original clock or freshness limit was relaxed.
 
 **Immediate dependency order:**
 
-1. **Finish owner-facing hosted acceptance — P1.** Preserve the verified idle
-   source/runtime, 27-variable snapshot, protocol 18 body and finite owner/run.
-   Nine public HTTPS checks and early idle resource samples pass. Accept signed-in
-   owner status and original control behavior.
-   Run the bounded original-ID Start → sample → Stop canary and deliberate
-   same-image recovery, comparing actual native originals and counts. Preserve
-   the accepted same-source closed rollback. Deployment/health alone cannot close
-   this gate.
-2. **Start and supervise a fresh qualifying pilot — P1, after step 1.** Use a new
-   original Start; monitor original source ages, qualifying minutes, real gaps,
-   pending intent, bytes, physical growth, latency, provider quota and CPU/RAM.
+1. **Begin supervised qualifying collection — P1.** Owner canary and stopped
+   head-zero recovery are accepted; the fresh pilot baseline retains the exact
+   two controls and three sources. Await one new original Start for the same
+   owner/run and verify its native original before calling collection active.
+   Preserve the source/runtime, 27-variable snapshot, protocol 18 body, finite
+   authority and accepted closed rollback. The stopped two-minute canary does
+   not establish uninterrupted qualifying progress across the intervening gap.
+2. **Measure bounded active operation — P1, after the new Start.** Monitor
+   original source ages, qualifying minutes, real gaps, pending intent, bytes,
+   physical growth, latency, provider quota and CPU/RAM.
    The implemented policy is 900 seconds / 128 MiB fetched wires /
    1,024 economic journal entries / 4,096 pages; collection also reserves
    28,839,936 bytes for a whole iteration.

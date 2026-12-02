@@ -3,7 +3,7 @@
 The user approved a **$20/month ceiling for the initial paper pilot** on 2026-10-07.
 It does not authorize account-wide billing changes or edits to other projects.
 
-## December 1 current release and remaining hosted gates
+## December 2 current release and remaining hosted gates
 
 PR122's reviewed source is merged as `cb7a56e4a1a17ca7b80e2853e283e77a6b7c0750`,
 identical to tested `080b113c03a00b398af3316a8323f7c7f7ab6e71`. All eight exact-head
@@ -28,14 +28,24 @@ Paper deployment `60748965-98e6-45c2-80b0-d87f3718b8ba` passed **idle acceptance
 at 07:29:43 UTC on December 1** as the sole active deployment. Its reviewed source,
 UID 10001/CPython 3.12.14 and exact 27-variable snapshot match. Process instance
 `f27aec5a-10ee-4baa-ad6a-c5922b6d8617` is distinct from the closed rollback. Fresh
-native head 0 retains zero economic/source/artifact/control/rejection rows at that
-checkpoint; it is not collecting. All nine public HTTPS checks passed at 07:30:11 UTC.
+native head 0 retained zero economic/source/artifact/control/rejection rows at that
+initial checkpoint. All nine public HTTPS checks passed at 07:30:11 UTC.
 Two 60-second idle samples reported at most 0.0335615167 vCPU and
 67,596,288 bytes of averaged memory usage
 (6.7123% of 0.5 vCPU and 13.5193% of the 499,998,720-byte measured memory limit).
 These startup samples do not prove collection, seeded replay or monthly cost.
-Complete signed-in owner checks, then the bounded original-ID Start→sample→Stop canary
-and same-image recovery against native originals before supervised collection.
+The December 1 MST owner Start→sample→Stop canary is now accepted with exact
+native controls, 3 sources/3 marks, 2 controls, head 0, 47,874 accounted bytes and
+zero economic entries/rejections. Restored warmup status corroborates 2 observed
+minutes. UI progress and stopped status are user-reported; start Worker phase and
+HTTP responses were not captured.
+
+A deliberate restart of the same deployment is accepted as stopped pre-seed
+recovery on December 2 MST. New process `b7633c3a-56d2-4f05-b81d-7c8b7db0cfa2`,
+the unchanged native prefix and all 27 variables are verified. The user confirmed
+the refreshed same-run view was stopped, 2 of 915, with no error reported.
+The qualifying baseline is saved; the worker is stopped awaiting one new
+supervised Start at this checkpoint. This does not accept seeded/held-state recovery.
 
 The 900-second/128-MiB/1,024-economic-entry/4,096-page full-original recovery policy is
 implemented. Hosted seeded recovery, physical/WAL growth, CPU/RAM, quota and
