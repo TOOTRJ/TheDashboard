@@ -44,12 +44,24 @@ remain disabled.
 
 ## Frontend accepted
 
-Vercel production deployment `dpl_AXYfH4vTUS4fpnsffJy5o6Ut81g8` is READY on
-the exact merge commit above. The canonical
-[Dashboard](https://the-dashboard-chi.vercel.app) alias resolves to that deployment.
-Anonymous `/login` returns 200 HTML, `/probes` redirects to the same-origin
-login, and `/api/v1/test?limit=1` refuses with 401 JSON. These are anonymous
-checks; they do not establish signed-in owner controls or economic correctness.
+At the PR122 release checkpoint, Vercel production deployment
+`dpl_AXYfH4vTUS4fpnsffJy5o6Ut81g8` was READY on the exact merge commit above.
+The canonical [Dashboard](https://the-dashboard-chi.vercel.app) alias resolved
+to that deployment.
+At that release checkpoint, anonymous `/login` returned 200 HTML, `/probes`
+redirected to the same-origin login, and `/api/v1/test?limit=1` refused with
+401 JSON. These anonymous checks do not establish signed-in owner controls or
+economic correctness.
+
+The subsequent documentation-only [PR123](https://github.com/TOOTRJ/TheDashboard/pull/123)
+merged as `5c8a0a46a7752131ab721aa047bea034b5926609`. Its Vercel deployment
+`dpl_EUg84fEoXdnxUy4MKi1QvTWZ2RY9` is READY and resolved through the canonical
+alias; the same three anonymous checks passed at 07:56:25 UTC on December 1.
+This follow-up changes nine Markdown files and does not change the PR122 worker,
+protocol or application code. PR123's new-head SQL3 job failed while preparing
+the pinned PostgREST fixture image, before running SQL tests; its merge record
+retains that failure and Markdown-only validation. No all-eight new-head CI pass
+is claimed for PR123. PR122's implementation CI above remains its accepted evidence.
 
 ## Forward database migration accepted
 
@@ -127,13 +139,46 @@ SUCCESS and obtained both CPU/RAM usage and their matching limit series. Two
 reported 0.49999872-GB limit (13.5193%). These are startup/idle samples, not
 active collection, evolution, replay, peak RSS or full-month cost acceptance.
 
+## Owner canary and stopped pre-seed recovery — December 2, 2026
+
+The actual native owner controls are Start
+`90b91c33-b3b3-487e-b32e-f045e5606621` at sequence 7, accepted December 2 at
+04:11:51.741806 UTC, and Stop `6b832049-c3a2-48a5-a6ba-bd7dcc2b87c5` at sequence 8,
+accepted at 04:12:55.675638 UTC. These were December 1 at 21:11/21:12 MST.
+The settled same-run prefix contains **3 complete sources, 3 marks, 2 controls,
+head 0 and 47,874 accounted bytes**, with zero economic entries/rejections.
+Independent public-parser/source restoration corroborates **2 observed warmup
+minutes out of 915**. The user reported that progress and a stopped view; the
+start Worker phase and browser HTTP statuses/request IDs were not captured.
+Native original IDs are independently correlated evidence, not observed HTTP 202
+responses. No full warmup or economic evaluation was completed.
+
+A deliberate restart retained deployment
+`60748965-98e6-45c2-80b0-d87f3718b8ba` and produced process instance
+`b7633c3a-56d2-4f05-b81d-7c8b7db0cfa2`. Fresh readback at **20:52:59 UTC on
+December 2** verified the same source/runtime identity, unchanged native prefix
+and all 27 service variables. The user explicitly confirmed the refreshed
+same-run Dashboard showed stopped, 2 of 915, with no error or verification banner
+reported. This owner-status evidence is **user-reported UI**, with HTTP status
+and request ID retained as null. A separate stopped pre-seed recovery receipt
+was accepted at **20:55:03 UTC** (13:55 MST).
+
+The actual qualifying-pilot baseline was saved at **20:55:11 UTC**, retaining
+2 controls, 3 sources, 3 marks and economic head 0. **At this checkpoint the
+worker is stopped awaiting a new original supervised Start.** The acceptance
+scope is head-zero source/control preservation; it does not establish seeded or
+held-state recovery, sustained collection, uninterrupted qualifying minutes,
+replacement or checkpoint continuity. The earlier two-minute canary is not
+uninterrupted qualifying progress across the intervening gap. Protocol 18,
+finite role expiry and the NEVER automatic restart policy are unchanged.
+
 ## Remaining acceptance gates
 
-1. Complete an actual owner Start → usable warmup observation → Stop canary.
-   Correlate both native original control IDs and independently replay the
-   retained source/mark. User-reported UI evidence must not be relabeled as an
-   observed HTTP 202 response.
-2. Start the supervised qualifying run after the canary. Require 915 genuine
+1. Use the saved stopped qualifying baseline and verify one new original owner
+   Start before calling supervised collection active. Preserve the exact run,
+   source, native originals and finite authority; do not relabel user-reported UI
+   evidence as captured HTTP responses.
+2. Supervise the qualifying run. Require 915 genuine
    qualifying warmup minutes, the full 60-minute common evaluation, first
    replacement and following generation. Verify assessments, holdings, costs,
    lineage and dashboard history. Gaps/alignment can lengthen the minimum 975

@@ -13,26 +13,32 @@ in [TODO.md](TODO.md). Completed account/session privacy repairs retain their
 accepted scope; existing financial outputs are not independently accepted
 projections.
 
-## Current implementation status — December 1, 2026
+## Current implementation status — December 2, 2026
 
 Vercel hosts the authenticated dashboard, Supabase stores application data and
 the paper ledger, and Railway hosts the Python worker. PR122 is merged and its
-eight exact-head CI jobs pass. The reviewed and merged trees match, canonical
-Vercel production is READY, and protocol 18 is installed with base 16/forward 17
+eight exact-head CI jobs pass. The reviewed and merged implementation trees match;
+the later documentation-only PR123 production deployment is READY on the canonical
+alias. Protocol 18 is installed with base 16/forward 17
 preserved. Native accounting now includes an installed 3-MiB terminal partition
 and a fitting conditional Stop at each admitted economic head; the former
 private reservation proposal is superseded.
 
 The new Railway paper deployment passed idle/source/configuration acceptance,
 nine public HTTPS checks and two 60-second startup resource samples. It uses one
-0.5-vCPU/500,000,000-byte replica. It is **idle, not collecting**: the new owner
-Start→sample→Stop/native-original canary and same-image recovery remain pending.
-The retired expired login is closed and prior history is retained. The fresh
-finite pilot login expires **December 8, 2026 at 07:22:01 UTC** (00:22:01 MST), with no
+0.5-vCPU/500,000,000-byte replica. The owner Start→sample→Stop canary and deliberate
+same-deployment stopped pre-seed recovery are accepted: 3 sources/3 marks,
+2 controls, head 0, 47,874 accounted bytes and unchanged originals/configuration.
+Public-parser replay corroborates 2 observed warmup minutes. UI progress and the
+refreshed stopped/no-error view are user-reported; start Worker phase and HTTP
+responses were not captured. The qualifying baseline is saved; the worker is
+**stopped awaiting a new supervised Start** at this checkpoint. Seeded/held-state
+recovery remains open. The retired expired login is closed and prior history is
+retained. The fresh finite pilot login expires **December 8, 2026 at 07:22:01 UTC** (00:22:01 MST), with no
 automatic renewal. [Current release evidence](RELEASE-PR122-ACCEPTANCE-2026-12-01.md).
 
-After owner acceptance, the prospective two-EMA model needs 915 complete qualifying
-warmup minutes plus a full 60-minute evaluation (at least 975 minutes/16h15m, plus
+After a new supervised Start, the prospective two-EMA model needs 915 complete
+qualifying warmup minutes plus a full 60-minute evaluation (at least 975 minutes/16h15m, plus
 alignment/gaps), then actual replacement and the following generation. The 1,024
 recovery-entry limit counts economic journal entries, not warmup source samples;
 actual full-window production fit at the intended 30-second cadence is unproved.

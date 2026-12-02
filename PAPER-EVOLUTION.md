@@ -1,13 +1,18 @@
 # How the selected paper probes and evolution work
 
-## Current production v6 scope — December 1, 2026
+## Current production v6 scope — December 2, 2026
 
 The maintained prospective `paper-v6` runtime is released through PR122. Its
 reviewed source, exact-head eight-job CI, Vercel production and installed
 Supabase protocol 18 are accepted. The new Railway deployment passed idle and
-public checks; **owner canary/restart remains pending and collection has not
-begun**. The installed 3-MiB terminal partition, per-head conditional Stop and
-bounded full-original recovery replace the former closing/capacity proposal.
+public checks. The owner canary and stopped pre-seed same-deployment recovery are
+accepted, with 3 sources/3 marks, 2 controls, head 0 and 47,874 accounted bytes.
+Public-parser replay corroborates 2 observed warmup minutes. UI progress and the
+refreshed stopped/no-error view are user-reported; start Worker phase and HTTP
+responses were not captured. The qualifying baseline is saved; **the worker is
+stopped awaiting a new supervised Start** at this checkpoint. Seeded/held-state
+recovery remains open. The installed 3-MiB terminal partition, per-head conditional
+Stop and bounded full-original recovery replace the former closing/capacity proposal.
 The fresh finite login expires December 8 at 07:22:01 UTC, without automatic renewal.
 No genuine 975-minute production qualification or replacement is accepted. The
 older v5 owner hour below is historical evidence of a different profile.
