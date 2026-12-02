@@ -6,7 +6,7 @@ Updated December 2, 2026 MST. This is the authoritative current order; the
 November 17 heading retains its existing link anchor. Dated checkpoints below
 are historical and do not override this status.
 
-**PR122 released; owner canary and stopped pre-seed recovery accepted.**
+**PR122 released; owner canary/recovery accepted; supervised warmup active.**
 Reviewed head `080b113c03a00b398af3316a8323f7c7f7ab6e71` is merged as
 `cb7a56e4a1a17ca7b80e2853e283e77a6b7c0750`, with identical tree
 `a324f8902653c653e971ba303ce18917b0d6285a`. All eight jobs in
@@ -15,8 +15,9 @@ passed: 2,284 ordinary cases and 754 native cases executed; ten explicitly
 allowlisted optional measurements were not executed, with zero required-opt-in
 or unexpected skips. The 19 closing and eight renewal cases passed. Vercel
 production passed at the PR122 release checkpoint. The later documentation-only
-PR123 merge serves [the canonical Dashboard](https://the-dashboard-chi.vercel.app);
-its separate release evidence does not supersede PR122's implementation CI.
+PR124 merge `3c40f44e…` is verified READY on
+[the canonical Dashboard](https://the-dashboard-chi.vercel.app); its separate
+documentation-release evidence does not supersede PR122's implementation CI.
 
 Protocol 18 is installed in the exact **The Dashboard** Supabase project, with
 base 16/forward 17 preserved. It provides one-way closing, a genuine fitting Stop
@@ -44,9 +45,21 @@ responses were not captured. A deliberate same-deployment restart is accepted
 as **stopped pre-seed recovery** on December 2 MST: the native prefix and all
 27 variables are unchanged, a new process is verified, and the user confirmed
 the refreshed same-run view was stopped, 2 of 915, with no error reported.
-The qualifying-pilot baseline is saved. **At this checkpoint the worker is
-stopped, awaiting a new supervised Start**; no continuous qualification,
-seeded/held-state recovery or production replacement is claimed. [Current release receipt](RELEASE-PR122-ACCEPTANCE-2026-12-01.md) ·
+The qualifying-pilot baseline was saved at 20:55:11 UTC while the worker was
+stopped. That recovery acceptance does not establish seeded/held-state recovery.
+
+**Active pilot checkpoint — December 2 at 22:11:25 UTC (15:11 MST).** New native
+Start `1bdd36ad-a5c7-41de-927d-10d98ef68abf`, control sequence 9, was accepted
+at **21:59:35.141955 UTC (14:59:35 MST)** for the same owner/run. The user reported
+**Worker: warming up, 6 of 915**; HTTP status/browser request ID were not captured.
+Independent replay at 22:11:25 UTC found **27 sources and 27 mark recipes**
+(including the three canary originals), **24 rolling marks, 13 observed minutes,
+no history gap, 3 controls, head 0/open and 419,074 accounted bytes**. No new Stop,
+economic entry, rejection or first-generation qualification is present. The
+pilot is collecting warmup; the full 915+60-minute evaluation and actual
+replacement/following generation remain pending. The 975-minute elapsed lower
+bound is **December 3 at 07:14:35 MST**, before alignment/gaps; it is not a
+completion forecast. [Current release receipt](RELEASE-PR122-ACCEPTANCE-2026-12-01.md) ·
 [Implemented contract and bounds](PAPER-V18-CLOSING-AND-RECOVERY-2026-11-30.md).
 
 The user authorized one production path: existing **the-dashboard** on Vercel,
@@ -60,9 +73,9 @@ cloud environment, shared credential/profile or other project is required.
 | PAPER-01 | Maintained mechanism released; offline multi-generation proof accepted | Keep two integer EMA genes, the 460-pair domain, equal budgets and deterministic lineage. Offline evolution is not actual production replacement or profit. |
 | PAPER-02 | Original durability released; bounded recovery implemented | Preserve original-ID reconciliation, exact bytes/clocks and complete replay. Actual seeded/held production recovery and latency remain qualification gates. |
 | PAPER-03 | Bounded owner canary accepted; long-pilot dashboard evidence pending | User-reported UI is correlated with exact native controls and replayed source originals; no owner HTTP response is claimed. Verify completed cohorts, holdings, lineage and history through the qualifying pilot. A second user is not a personal-use launch prerequisite. |
-| PAPER-04 | PR122 release and current stopped pre-seed canary/recovery accepted | The fresh pilot baseline is saved; begin one new original Start and supervise collection. Public checks and early idle resource samples pass. |
+| PAPER-04 | PR122 release/canary/pre-seed recovery accepted; supervised warmup active | New Start sequence 9 and native source replay are verified; continue collection and operating checks. Public/idle checks do not establish sustained capacity. |
 | PAPER-05 | Conditional Stop/capacity released; stopped head-zero recovery accepted | Measure seeded/held-state and dense-prefix recovery, overlap/faults, physical storage, CPU/RAM, provider quota and actual cost. Keep NEVER restart policy pending deliberate operating acceptance. |
-| PAPER-06 | Genuine long-window production qualification pending | After hosted acceptance, collect 915 qualifying warmup minutes plus a full 60-minute common evaluation: at least 975 minutes (16h15m), plus alignment/gaps. Verify first replacement and following generation, holdings, lineage and complete history. |
+| PAPER-06 | Qualifying collection underway; completion pending | Continue 915 qualifying warmup minutes plus the full 60-minute common evaluation: at least 975 minutes (16h15m), plus alignment/gaps. Verify first replacement and following generation, holdings, lineage and complete history. |
 | PAPER-07 | Empirical strategy research open | Equal-budget same-domain random/fixed EMA/cash/passive controls; representative point-in-time data, all-outcome costs, multiple seeds, untouched holdouts and reported ties/opportunities. Add no genes before evidence justifies them. |
 
 **PAPER-08 reliability:** PR121's typed known-unavailable recovery and exact
@@ -73,14 +86,14 @@ storage remain closed; no original clock or freshness limit was relaxed.
 
 **Immediate dependency order:**
 
-1. **Begin supervised qualifying collection — P1.** Owner canary and stopped
-   head-zero recovery are accepted; the fresh pilot baseline retains the exact
-   two controls and three sources. Await one new original Start for the same
-   owner/run and verify its native original before calling collection active.
-   Preserve the source/runtime, 27-variable snapshot, protocol 18 body, finite
-   authority and accepted closed rollback. The stopped two-minute canary does
-   not establish uninterrupted qualifying progress across the intervening gap.
-2. **Measure bounded active operation — P1, after the new Start.** Monitor
+1. **Supervise active qualifying warmup — P1.** New original Start sequence 9
+   and replayed collection are verified. Preserve the source/runtime, 27-variable
+   snapshot, protocol 18 body, finite authority and accepted closed rollback.
+   The user-requested hourly read-only heartbeat is limited to 20 checks, stays
+   quiet during normal warmup, and stops on qualification or a problem. It does
+   not issue worker controls or guarantee continuous operation. Earlier canary
+   minutes do not establish uninterrupted progress across the stopped gap.
+2. **Measure bounded active operation — P1, in parallel with warmup.** Monitor
    original source ages, qualifying minutes, real gaps, pending intent, bytes,
    physical growth, latency, provider quota and CPU/RAM.
    The implemented policy is 900 seconds / 128 MiB fetched wires /

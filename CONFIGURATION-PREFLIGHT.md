@@ -1,16 +1,20 @@
 # Dashboard configuration and access preflight
 
-## December 2 accepted release, owner canary and stopped pre-seed recovery
+## December 2 accepted release/recovery and active supervised warmup
 
 PR122 is merged as `cb7a56e4a1a17ca7b80e2853e283e77a6b7c0750`; its tree matches
 reviewed head `080b113c03a00b398af3316a8323f7c7f7ab6e71`. All eight jobs in
 [CI run 46591208132](https://github.com/TOOTRJ/TheDashboard/actions/runs/46591208132)
 passed: 2,284 ordinary and 754 native cases executed, ten allowlisted optional
 measurements unexecuted, zero required-opt-in/unexpected skips. Exact Vercel
-production passed from that merge. The later documentation-only PR123 deployment
-`dpl_EUg84fEoXdnxUy4MKi1QvTWZ2RY9` is READY from merge `5c8a0a46…`;
-the canonical alias and public login200, probes307→login and API401 passed at
-that follow-up checkpoint. This does not claim all-eight CI acceptance for PR123.
+production passed from that merge. The documentation-only PR124 deployment
+`dpl_2dJtYQ8nqffxFqTnZQqLG2fjqAzz` is verified READY/production from merge
+`3c40f44e1c13c7f0129880bc9076f8d18c4d7ad2`. At 22:10:32 UTC on December 2,
+exact project/team/repository IDs and the canonical alias matched; login200,
+probes307→login and API401 passed at 22:10:57 UTC. The dedicated auth file was
+verified owned/regular/0600 with one hard link. Every child used file storage and
+the reviewed Keychain-blocking guard; no shared profile or configuration changed.
+This does not claim all-eight new-head CI acceptance for a documentation release.
 
 Exact GitHub/Vercel/Supabase/Railway project and owner identities were verified.
 Protocol 18 is installed with base 16/forward 17 and RPC OID/ACL preserved. The
@@ -35,8 +39,18 @@ The same-deployment stopped pre-seed recovery is accepted on December 2 MST.
 Fresh process `b7633c3a-56d2-4f05-b81d-7c8b7db0cfa2`, unchanged native originals
 and all 27 variables are verified; the user explicitly confirmed the refreshed
 same-run view was stopped, 2 of 915, with no error reported. The fresh qualifying
-baseline is saved. At this checkpoint the worker is stopped awaiting one new
-supervised Start. Seeded/held-state recovery and genuine qualification remain open.
+baseline was saved at 20:55:11 UTC while stopped. Seeded/held-state recovery and
+genuine qualification remain open.
+
+The new same-run Start `1bdd36ad-a5c7-41de-927d-10d98ef68abf` is control sequence 9,
+accepted December 2 at 21:59:35.141955 UTC (14:59:35 MST). The user reported
+warming up, 6 of 915; no HTTP status/browser request ID was captured. Independent
+replay at 22:11:25 UTC found 27 sources/27 mark recipes (including three canary
+originals), 24 rolling marks, 13 observed minutes, no gap, three controls,
+head 0/open and 419,074 accounted bytes, with no new Stop, entries or rejections.
+**Supervised warmup is active at that checkpoint; first-generation qualification
+is false.** The user-requested hourly read-only heartbeat has a 20-check maximum,
+notifies on qualification/problem and issues no worker controls.
 [Current receipt](RELEASE-PR122-ACCEPTANCE-2026-12-01.md) ·
 [Implemented bounds and remaining gates](PAPER-V18-CLOSING-AND-RECOVERY-2026-11-30.md).
 
@@ -51,6 +65,25 @@ observations plus seals/recipes, with economic head 0 until bootstrap. Source
 records still consume byte/page/storage budgets. Do not project post-bootstrap
 economic growth over warmup; actual production qualification fit at this cadence
 remains unproved.
+
+### Dashboard-only Vercel file authentication — December 2
+
+The fresh dedicated login saved an owned, regular, mode-0600 `auth.json` with one
+hard link under `/Users/redjester/.config/vercel-dashboard-codex`. CLI 62.0.0 and
+`@vercel/cli-auth` 0.3.9 normally allow file mode to fall back to the path-scoped
+Keychain, migrate a found credential into that file and delete its Keychain entry.
+For every Dashboard Vercel child, retain `NO_UPDATE_NOTIFIER=1`,
+`VERCEL_TOKEN_STORAGE=file`, `VERCEL_CLI_USE_NATIVE_BINARY=0`, and add
+`VERCEL_TEST_KEYRING_UNAVAILABLE=1` plus `VERCEL_TELEMETRY_DISABLED=1`. Remove
+inherited `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`, CLI/telemetry debug
+and `DEBUG` only from that child; pass the exact Dashboard global-config and
+scope explicitly. The guard throws before native Keychain module/entry access
+while dedicated file persistence still works. Four audited in-memory SDK checks
+passed before login with zero actual credential/configuration I/O or cloud calls.
+The hook is version-specific: re-review on CLI/SDK upgrade. Shared configuration
+was not changed, and the earlier credential absence has no established cause.
+The resulting private PR124 source/alias verification passed at 22:10:32 UTC;
+the three anonymous boundaries passed at 22:10:57 UTC, as recorded above.
 
 All November 20 and earlier sections below are historical.
 

@@ -44,8 +44,20 @@ A deliberate restart of the same deployment is accepted as stopped pre-seed
 recovery on December 2 MST. New process `b7633c3a-56d2-4f05-b81d-7c8b7db0cfa2`,
 the unchanged native prefix and all 27 variables are verified. The user confirmed
 the refreshed same-run view was stopped, 2 of 915, with no error reported.
-The qualifying baseline is saved; the worker is stopped awaiting one new
-supervised Start at this checkpoint. This does not accept seeded/held-state recovery.
+The qualifying baseline was saved at 20:55:11 UTC while stopped. This accepts
+pre-seed preservation only; seeded/held-state recovery remains open.
+
+**Active warmup checkpoint — December 2 at 22:11:25 UTC.** New native Start
+`1bdd36ad-a5c7-41de-927d-10d98ef68abf` (control sequence 9) was accepted at
+21:59:35.141955 UTC / 14:59:35 MST. The user reported warming up, 6 of 915;
+HTTP status/browser request ID were not captured. Independent replay found
+27 sources/27 mark recipes including three canary originals, 24 rolling marks,
+13 observed minutes, no gap, three controls and head 0/open at 419,074 accounted
+bytes. There is no new Stop, economic entry, rejection or first-generation
+qualification. Hourly read-only monitoring was requested and created, with a
+20-check maximum, quiet normal-warmup behavior and exit on qualification/problem;
+it does not control the worker. The 975-minute lower bound is December 3 at
+07:14:35 MST, excluding alignment/gaps and not promising completion then.
 
 The 900-second/128-MiB/1,024-economic-entry/4,096-page full-original recovery policy is
 implemented. Hosted seeded recovery, physical/WAL growth, CPU/RAM, quota and

@@ -9,10 +9,19 @@ public checks. The owner canary and stopped pre-seed same-deployment recovery ar
 accepted, with 3 sources/3 marks, 2 controls, head 0 and 47,874 accounted bytes.
 Public-parser replay corroborates 2 observed warmup minutes. UI progress and the
 refreshed stopped/no-error view are user-reported; start Worker phase and HTTP
-responses were not captured. The qualifying baseline is saved; **the worker is
-stopped awaiting a new supervised Start** at this checkpoint. Seeded/held-state
-recovery remains open. The installed 3-MiB terminal partition, per-head conditional
-Stop and bounded full-original recovery replace the former closing/capacity proposal.
+responses were not captured for that canary. The qualifying baseline was saved
+while stopped; seeded/held-state recovery remains open.
+
+**Supervised warmup is active at the December 2, 22:11:25 UTC checkpoint.** New
+native Start sequence 9 was accepted at 21:59:35 UTC / 14:59:35 MST. The user
+reported warming up, 6 of 915; independent replay later found 13 observed minutes,
+24 rolling marks, 27 sources/27 mark recipes including three canary originals,
+head 0/open and 419,074 accounted bytes, with no gap, new Stop, entries or
+rejections. First-generation qualification is false. The known warming-up UI
+phase is user-reported; no HTTP status/browser request ID was captured.
+
+The installed 3-MiB terminal partition, per-head conditional Stop and bounded
+full-original recovery replace the former closing/capacity proposal.
 The fresh finite login expires December 8 at 07:22:01 UTC, without automatic renewal.
 No genuine 975-minute production qualification or replacement is accepted. The
 older v5 owner hour below is historical evidence of a different profile.

@@ -7,8 +7,8 @@ installation are accepted. Reviewed `080b113c03a00b398af3316a8323f7c7f7ab6e71` a
 main merge `cb7a56e4a1a17ca7b80e2853e283e77a6b7c0750` have the same tree. CI ran
 2,284 ordinary and 754 native cases; ten allowlisted optional measurements were
 unexecuted, with zero required-opt-in or unexpected skips. Vercel production
-passed for that release; the later documentation-only PR123 deployment is READY
-on the canonical alias. [Release receipt](RELEASE-PR122-ACCEPTANCE-2026-12-01.md).
+passed for that release; the later documentation-only PR124 deployment is verified
+READY from merge `3c40f44e…` on the canonical alias. [Release receipt](RELEASE-PR122-ACCEPTANCE-2026-12-01.md).
 
 Native closing, a fitting conditional Stop at each admitted head, terminal
 original readback, complete logical accounting and bounded full-original recovery
@@ -36,15 +36,27 @@ HTTP responses were not captured.
 Stopped pre-seed recovery on the same deployment is accepted on December 2 MST:
 a new process and unchanged native prefix/27 variables are verified, and the user
 confirmed the refreshed same-run view was stopped, 2 of 915, with no error
-reported. The qualifying baseline is saved. **The worker is stopped awaiting a
-new supervised Start at this checkpoint**; seeded/held-state recovery remains open.
+reported. The qualifying baseline was saved at 20:55:11 UTC while stopped;
+seeded/held-state recovery remains open.
 
-The immediate sequence is: verify one new original Start, supervise collection,
-then verify 915 qualifying warmup minutes plus a full 60-minute common
+**Supervised warmup is active at the December 2, 22:11:25 UTC checkpoint.** New
+native Start `1bdd36ad-a5c7-41de-927d-10d98ef68abf` (sequence 9) was accepted at
+21:59:35.141955 UTC / 14:59:35 MST. The user reported warming up, 6 of 915;
+HTTP status/browser request ID were not captured. Later independent replay found
+27 sources/27 mark recipes including three canary originals, 24 rolling marks,
+13 observed minutes, no gap, three controls and head 0/open at 419,074 accounted
+bytes; no new Stop, economic entries, rejections or first-generation qualification.
+A user-requested hourly read-only heartbeat, maximum 20 checks, stays quiet during
+normal warmup and stops on qualification or a problem; it issues no worker controls.
+
+The immediate sequence is: supervise collection and operating bounds, then
+verify 915 qualifying warmup minutes plus a full 60-minute common
 evaluation (at least 975 minutes/16h15m, plus alignment and gaps). Accept the first
 replacement and following generation with assessments, holdings, lineage and
 history. A working deployment, warmup or bootstrap alone does not close PAPER-06
-or establish profitability.
+or establish profitability. The 975-minute elapsed lower bound from the new
+Start is December 3 at 07:14:35 MST, excluding alignment/gaps; it is not a
+completion forecast.
 
 Fast native 19/HMAC/source-cache work is unshipped research. Its cash-only joined
 proof uses a separately pinned synthetic clock; actual production two-samples/minute
