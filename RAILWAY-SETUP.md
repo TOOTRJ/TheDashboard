@@ -3,80 +3,49 @@
 The user approved a **$20/month ceiling for the initial paper pilot** on 2026-10-07.
 It does not authorize account-wide billing changes or edits to other projects.
 
-## December 2 current release and remaining hosted gates
+## December 9 current service and next hosted gates
 
-PR122's reviewed source is merged as `cb7a56e4a1a17ca7b80e2853e283e77a6b7c0750`,
-identical to tested `080b113c03a00b398af3316a8323f7c7f7ab6e71`. All eight exact-head
-CI jobs passed, Vercel production is READY, and protocol 18 is installed in the
-verified Dashboard Supabase project with base 16/forward 17 preserved. Scope stays
-within the exact existing Dashboard project/workspace/environment/service.
+The exact Dashboard project/workspace/production/service identities are verified.
+Deployment 60748965-98e6-45c2-80b0-d87f3718b8ba remains SUCCESS and health200 with
+public runtime 50f01a12… on process b7633c3a…. The service has no linked Git/image
+source; worker delivery remains a separate reviewed export. Vercel main merges
+therefore do not implicitly release this worker.
 
-The service now uses **one 0.5-vCPU/500,000,000-byte replica**; the project-only
-resource change is accepted. No account-wide subscription or billing setting
-changed. Use the helper's reviewed 0.5 profile for current verification; 0.25
-is the historical pre-cutover setting.
+Keep **one 0.5-vCPU/500,000,000-byte replica**, NEVER restart, no sleep, zero overlap,
+30-second drain and the existing health settings. No resource, workspace billing,
+subscription, deployment or environment variable changed in the December 9 audit.
+The accepted credential-free closed-v6 rollback39dfbb1e… remains historical rollback
+evidence; verify availability/configuration afresh before a future cutover.
 
-The new same-reviewed-source `paper-v6-closed` rollback (`39dfbb1e…`) is accepted
-with the exact eight public service variables and no provider/native/admin
-credentials. Its explicit snapshot allowlist establishes that scope. The removed
-historical `04c` image is not rollback-eligible and must not be selected.
+The finite paper run 730bbbdb-9af1-4e94-a9cd-d3d5c6b6ebc5 is **terminal/applied**,
+closed December 3 at 09:18:48 MST with reason `recovery`. Authority expired December 8
+at 00:22 MST; never revive it. Preserve all 423 journal entries,2,207 sources and 2,178
+recipes. A running process/health200 does not mean this run is collecting.
 
-Fresh run `730bbbdb-9af1-4e94-a9cd-d3d5c6b6ebc5` has a finite owner-bound login
-expiring **December 8, 2026 at 07:22:01 UTC** (00:22:01 MST). The retired expired
-login is closed and original history retained; no renewal is automatic.
-Paper deployment `60748965-98e6-45c2-80b0-d87f3718b8ba` passed **idle acceptance
-at 07:29:43 UTC on December 1** as the sole active deployment. Its reviewed source,
-UID 10001/CPython 3.12.14 and exact 27-variable snapshot match. Process instance
-`f27aec5a-10ee-4baa-ad6a-c5922b6d8617` is distinct from the closed rollback. Fresh
-native head 0 retained zero economic/source/artifact/control/rejection rows at that
-initial checkpoint. All nine public HTTPS checks passed at 07:30:11 UTC.
-Two 60-second idle samples reported at most 0.0335615167 vCPU and
-67,596,288 bytes of averaged memory usage
-(6.7123% of 0.5 vCPU and 13.5193% of the 499,998,720-byte measured memory limit).
-These startup samples do not prove collection, seeded replay or monthly cost.
-The December 1 MST owner Start→sample→Stop canary is now accepted with exact
-native controls, 3 sources/3 marks, 2 controls, head 0, 47,874 accounted bytes and
-zero economic entries/rejections. Restored warmup status corroborates 2 observed
-minutes. UI progress and stopped status are user-reported; start Worker phase and
-HTTP responses were not captured.
+The full retained-original forensic replay verifies one complete 60-minute
+common evaluation, eight eligible assessments and offspring at240, followed by a
+generation 1 evaluating decision at242. Stop 423 retains eight accounts and two
+open paper positions; the second generation is aborted/ineligible. Host replay
+passed 900s/128MiB/1024-entry/4096-page bounds, but hosted seeded/held recovery,
+transport/CPU/RSS tails, physical/WAL growth, provider quota and actual monthly
+cost remain acceptance gates. [Postmortem](PAPER-PILOT-POSTMORTEM-2026-12-09.md).
 
-A deliberate restart of the same deployment is accepted as stopped pre-seed
-recovery on December 2 MST. New process `b7633c3a-56d2-4f05-b81d-7c8b7db0cfa2`,
-the unchanged native prefix and all 27 variables are verified. The user confirmed
-the refreshed same-run view was stopped, 2 of 915, with no error reported.
-The qualifying baseline was saved at 20:55:11 UTC while stopped. This accepts
-pre-seed preservation only; seeded/held-state recovery remains open.
+The planned full-prefix collection cutoff was met at 102,474,290 pre-closing bytes
+versus 102,232,064 allowed. Another pilot needs a reviewed operating/continuation
+budget, fresh finite credentials and validated dedicated provider replacements.
+Do not treat repeated warmup, an increased RAM limit or a faster checkpoint as an
+implicit repair for that independent128-MiB prefix policy.
 
-**Active warmup checkpoint — December 2 at 22:11:25 UTC.** New native Start
-`1bdd36ad-a5c7-41de-927d-10d98ef68abf` (control sequence 9) was accepted at
-21:59:35.141955 UTC / 14:59:35 MST. The user reported warming up, 6 of 915;
-HTTP status/browser request ID were not captured. Independent replay found
-27 sources/27 mark recipes including three canary originals, 24 rolling marks,
-13 observed minutes, no gap, three controls and head 0/open at 419,074 accounted
-bytes. There is no new Stop, economic entry, rejection or first-generation
-qualification. Hourly read-only monitoring was requested and created, with a
-20-check maximum, quiet normal-warmup behavior and exit on qualification/problem;
-it does not control the worker. The 975-minute lower bound is December 3 at
-07:14:35 MST, excluding alignment/gaps and not promising completion then.
+The source-only checkpoint client remains unshipped: its 563,986,432-byte peak
+exceeds 500MB. Next, prove exact low-memory codec correctness and fresh native
+measurements, then joined held-state/terminal/key-lifecycle behavior under the
+actual target quota. Review durable owner history separately from writer authority.
+Only after those gates should a controlled successor be configured and started.
+[Current dependency order](TODO.md#active-production-paper-plan--november-17-2026).
 
-The 900-second/128-MiB/1,024-economic-entry/4,096-page full-original recovery policy is
-implemented. Hosted seeded recovery, physical/WAL growth, CPU/RAM, quota and
-actual monthly cost remain measured gates; NEVER restart policy stays in place.
-No 915+60-minute qualification, real replacement/next generation or unattended
-continuity is accepted. Native 19/HMAC/source-cache continuation remains unshipped
-research, including unproved production 2/minute checkpoint size/RSS and bounded
-tail recovery. [Current receipt](RELEASE-PR122-ACCEPTANCE-2026-12-01.md) ·
-[Detailed contract/order](PAPER-V18-CLOSING-AND-RECOVERY-2026-11-30.md).
-
-The 1,024-entry recovery cap counts economic journal entries, not source samples.
-At the intended 30-second cadence, 915 warmup minutes can produce about 1,830 source
-observations plus seals/recipes, with economic head 0 until bootstrap. Source
-records still consume byte/page/storage budgets. Do not project post-bootstrap
-economic growth over warmup; actual production qualification fit at this cadence
-remains unproved.
-
-All November 20 and earlier sections below preserve historical evidence, not the
-current role, resource limit, rollback eligibility or release status.
+All earlier dated sections below are historical, including former resource limits,
+expired roles and active-pilot descriptions. Use exact target verification and a
+current reviewed source/configuration/rollback plan for every consequential action.
 
 ## Historical production acceptance — November 20, 2026 MST
 

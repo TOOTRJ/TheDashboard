@@ -1,5 +1,11 @@
 # PR122 paper closing and capacity release — December 1, 2026
 
+**Later acceptance, December 9:** full replay of the subsequent production run
+verifies a complete first evaluation/replacement and a following-generation
+decision. The run is now terminal with expired authority. See the
+[postmortem](PAPER-PILOT-POSTMORTEM-2026-12-09.md) for current evidence and remaining
+operating gates; this document retains the original release chronology.
+
 This records the production release of the maintained protocol-18 paper path.
 It distinguishes deployment acceptance from the owner-control canary, actual
 qualifying collection, and the separately unshipped checkpoint experiments.

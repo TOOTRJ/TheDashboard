@@ -114,7 +114,7 @@ export function PaperV6DashboardSession({ owner, token, apiOverride }: Props) {
         : status?.operational?.closeReason === 'risk_halt'
           ? 'The paper risk boundary halted this run. Recorded cash and holdings are retained.'
         : status?.operational?.closeReason === 'recovery'
-          ? 'This paper run closed because recovery could not finish within its verified limits.'
+          ? 'This paper run closed under its recovery safety checks. Saved balances and history are retained.'
           : 'New activity is permanently closed for this paper run. Saved balances and history are preserved.';
 
   async function command(action: 'start' | 'stop') {
@@ -165,7 +165,15 @@ export function PaperV6DashboardSession({ owner, token, apiOverride }: Props) {
       {status?.phase === 'recovering' && <p>Replaying saved transitions before evolution resumes. Verified replay progress: {status.recoverySequence} transitions. Stop remains available during recovery.</p>}
       {status?.phase === 'warming_up' && <p>Collecting an uninterrupted history of reference prices before seeding candidates. A restart uses verified retained source data.</p>}
       {status?.phase === 'waiting_data' && <p>Waiting for the next valid provider observation. Failed or stale observations do not advance evolution.</p>}
-      {status?.warmup && <p>Accepted warmup observations: {status.warmup.observed} of {status.warmup.required} required one-minute observations.</p>}
+      {status?.warmup && <div className="space-y-1 text-sm">
+        <p>Consecutive minutes with accepted source data: {status.warmup.observed} of {status.warmup.required}.</p>
+        {status.phase === 'recovering'
+          ? <p>Retained source data is being verified. This streak updates as verification completes.</p>
+          : projection
+            ? <p>Candidates have already been seeded from a complete retained history. This streak shows recent source coverage; completed common evaluation windows determine selection.</p>
+            : <p>Seeding requires a complete history of {status.warmup.required} consecutive minutes{status.warmup.required === 915 ? ' (15 hours 15 minutes)' : ''}. Candidates are seeded after that history window is complete and verified.</p>}
+        <p>A missing or late minute restarts this streak. Previously saved source records remain retained.</p>
+      </div>}
       {status?.warmup?.historyGap && <p role="status">A minute is missing from the retained source history. This run cannot reconstruct it; evolution remains blocked. Stop this run and configure a new paper pilot.</p>}
       {status?.phase === 'risk_halted' && <p role="alert">The paper risk boundary halted this run. Inspect the committed balances and assessments; Stop retains the recorded holdings.</p>}
       {terminal && <p role="status">{closingExplanation}{status?.phase !== 'stopped' ? ' The final Stop is still being verified.' : ''} A new pilot requires a separately configured run.</p>}

@@ -116,7 +116,47 @@ test('verified native recovery refusal cannot be mistaken for a resumable head-z
  const h=harness({phase:'stopped',operational:{protocol:18,can_start:false,terminal:true,close_reason:'recovery',
   capacity:null,recovery:{operator_required:true}}});await h.flush();
  assert.equal(h.disabled('Start paper trading'),true);
- assert.match(h.text(),/recovery could not finish/);assert.match(h.text(),/operator must verify the retained original/);h.dispose();
+ assert.match(h.text(),/closed under its recovery safety checks/);
+ assert.match(h.text(),/Saved balances and history are retained/);
+ assert.doesNotMatch(h.text(),/recovery could not finish/);
+ assert.match(h.text(),/operator must verify the retained original/);h.dispose();
+});
+test('preseed minute coverage explains a lower streak without implying retained observations were deleted',async()=>{
+ const h=harness({phase:'warming_up',warmup:{observed_minutes:13,required_minutes:915,history_gap:false}});
+ await h.flush();assert.match(h.text(),/Consecutive minutes with accepted source data: 13 of 915/);
+ assert.match(h.text(),/complete history of 915 consecutive minutes \(15 hours 15 minutes\)/);
+ assert.match(h.text(),/history window is complete and verified/);
+ h.state.warmup.observed_minutes=2;h.tick();await h.flush();
+ assert.match(h.text(),/Consecutive minutes with accepted source data: 2 of 915/);
+ assert.match(h.text(),/A missing or late minute restarts this streak/);
+ assert.match(h.text(),/Previously saved source records remain retained/);
+ assert.doesNotMatch(h.text(),/Accepted warmup observations|Candidates have already been seeded/);
+ assert.equal(h.calls.filter(call=>['start','stop'].includes(call.kind)).length,0);h.dispose();
+});
+test('seeded balances remain distinct from the recent minute streak and selection evidence',async()=>{
+ const projection=JSON.parse(fs.readFileSync('tests/probes/fixtures/paper-v6-held-status.json','utf8')).projection;
+ const h=harness({phase:'running',sequence:17,projection,warmup:{observed_minutes:2,required_minutes:915}});
+ await h.flush();assert.match(h.text(),/Consecutive minutes with accepted source data: 2 of 915/);
+ assert.match(h.text(),/Candidates have already been seeded from a complete retained history/);
+ assert.match(h.text(),/completed common evaluation windows determine selection/);
+ assert.match(h.text(),/8 retained open positions/);
+ assert.doesNotMatch(h.text(),/Seeding requires a complete history|Accepted warmup observations/);
+ h.state.warmup.observed_minutes=1;h.tick();await h.flush();
+ assert.match(h.text(),/Consecutive minutes with accepted source data: 1 of 915/);
+ assert.match(h.text(),/Candidates have already been seeded/);
+ assert.match(h.text(),/8 retained open positions/);
+ assert.equal(h.calls.filter(call=>['start','stop'].includes(call.kind)).length,0);h.dispose();
+});
+test('recovering coverage is described as provisional until the retained seeded projection is verified',async()=>{
+ const h=harness({phase:'recovering',warmup:{observed_minutes:0,required_minutes:915}});
+ await h.flush();assert.match(h.text(),/Retained source data is being verified/);
+ assert.match(h.text(),/This streak updates as verification completes/);
+ assert.doesNotMatch(h.text(),/Candidates have already been seeded|Seeding requires a complete history/);
+ h.state.phase='running';h.state.sequence=17;
+ h.state.projection=JSON.parse(fs.readFileSync('tests/probes/fixtures/paper-v6-held-status.json','utf8')).projection;
+ h.state.warmup.observed_minutes=915;h.tick();await h.flush();
+ assert.match(h.text(),/Candidates have already been seeded from a complete retained history/);
+ assert.doesNotMatch(h.text(),/Retained source data is being verified/);h.dispose();
 });
 test('stopped warmup cannot restart while reconciliation, pending work or a retained Stop is unresolved',async()=>{
  for(const options of [{phase:'stopped',requiresReconciliation:true},{phase:'stopped',busy:true},{phase:'pending'}]){
