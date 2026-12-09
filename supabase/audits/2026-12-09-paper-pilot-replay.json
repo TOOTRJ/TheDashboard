@@ -1,0 +1,348 @@
+{
+  "closing": {
+    "collection_recovery_threshold_bytes": 102232064,
+    "entry_cutoff_condition_met": false,
+    "final_generation": 1,
+    "final_model_status": "stopped",
+    "head_sequence": 423,
+    "head_sha256": "0fc9afb3b78331e750f276efe2d90489cba421e0563ae6f94c8cb7b31e02c113",
+    "native_logical_bytes": 103028955,
+    "native_terminal_bundle_and_conditional_stop_verified": true,
+    "planned_recovery_byte_cutoff_condition_met": true,
+    "preclosing_accounted_bytes": 102474290,
+    "retained_account_count": 8,
+    "retained_open_positions": 2,
+    "terminal_retains_accounts_positions_reserve": true
+  },
+  "database_mutations": false,
+  "evolution": {
+    "aborted_assessments": [
+      {
+        "generation": 1,
+        "reason": "stopped",
+        "selection_eligible": false
+      },
+      {
+        "generation": 1,
+        "reason": "stopped",
+        "selection_eligible": false
+      },
+      {
+        "generation": 1,
+        "reason": "stopped",
+        "selection_eligible": false
+      },
+      {
+        "generation": 1,
+        "reason": "stopped",
+        "selection_eligible": false
+      },
+      {
+        "generation": 1,
+        "reason": "stopped",
+        "selection_eligible": false
+      },
+      {
+        "generation": 1,
+        "reason": "stopped",
+        "selection_eligible": false
+      },
+      {
+        "generation": 1,
+        "reason": "stopped",
+        "selection_eligible": false
+      },
+      {
+        "generation": 1,
+        "reason": "stopped",
+        "selection_eligible": false
+      }
+    ],
+    "birth_parent_counts": {
+      "0": 8,
+      "2": 8
+    },
+    "bootstrap": {
+      "event_us": 1796308239204838,
+      "generation": 0,
+      "history_end": 1796308200,
+      "sequence": 1
+    },
+    "complete_eligible_generations": [
+      {
+        "assessment_statuses": [
+          "completed"
+        ],
+        "assessments": 8,
+        "generation": 0,
+        "iteration_id": "730bbbdb-9af1-4e94-a9cd-d3d5c6b6ebc5:0",
+        "model_revision": 241,
+        "new_members": 8,
+        "selection_keys": [
+          "evaluation_accounts",
+          "iteration_id",
+          "mutation_operator",
+          "offspring",
+          "selection_policy"
+        ],
+        "sequence": 240,
+        "window_ends_us": 1796311903689034,
+        "window_started_us": 1796308303689034
+      }
+    ],
+    "first_generation_qualified": true,
+    "following_generation_decision": {
+      "event_us": 1796311958988708,
+      "generation": 1,
+      "phase": "evaluating",
+      "sequence": 242,
+      "started_at": {
+        "float64": "0x1.ac462de400000p+30"
+      }
+    },
+    "following_generation_started": true,
+    "two_complete_generations": false
+  },
+  "executed_export_source_sha256": "2b527305af628da82fe11881b413bb6a87052f8c72e03f088ac47c495c4324c3",
+  "export_phase_separate_from_replay": true,
+  "format": "dashboard-paper-production-forensic-acceptance-v1",
+  "host_peak_rss_bytes": 139788288,
+  "host_seconds": 348.4622077913955,
+  "hosted_restart_and_memory_acceptance": false,
+  "local_validation": {
+    "focused_python_cases": 25,
+    "frontend_cases": 501,
+    "new_head_ci": "recorded separately by the reviewed pull request",
+    "sharding_guards": 14,
+    "targeted_lint": "passed",
+    "typecheck": "passed"
+  },
+  "milestones": {
+    "aborted_count": 8,
+    "aborted_generations": [
+      1
+    ],
+    "aborted_unscored": true,
+    "evaluation_checks": {
+      "all_eight_same_seed_capital": true,
+      "all_eight_two_parents": true,
+      "all_full_window_eligible": true,
+      "same_fill_scenario": true,
+      "seed_capital": "100"
+    },
+    "evaluation_end": {
+      "MST": "2026-12-03T08:31:43.689034-07:00",
+      "UTC": "2026-12-03T15:31:43.689034+00:00"
+    },
+    "evaluation_start": {
+      "MST": "2026-12-03T07:31:43.689034-07:00",
+      "UTC": "2026-12-03T14:31:43.689034+00:00"
+    },
+    "full_replay_receipt_sha256": "c1145642cc6b86df7b1210a6bcf4a441d182ad42d49aaec7241192369078667c",
+    "milestone_times": {
+      "1": {
+        "model_event": {
+          "MST": "2026-12-03T07:30:39.204838-07:00",
+          "UTC": "2026-12-03T14:30:39.204838+00:00"
+        },
+        "native_accepted": {
+          "MST": "2026-12-03T07:31:31.998097-07:00",
+          "UTC": "2026-12-03T14:31:31.998097+00:00"
+        }
+      },
+      "240": {
+        "model_event": {
+          "MST": "2026-12-03T08:32:09.001273-07:00",
+          "UTC": "2026-12-03T15:32:09.001273+00:00"
+        },
+        "native_accepted": {
+          "MST": "2026-12-03T08:32:23.204804-07:00",
+          "UTC": "2026-12-03T15:32:23.204804+00:00"
+        }
+      },
+      "242": {
+        "model_event": {
+          "MST": "2026-12-03T08:32:38.988708-07:00",
+          "UTC": "2026-12-03T15:32:38.988708+00:00"
+        },
+        "native_accepted": {
+          "MST": "2026-12-03T08:32:51.459781-07:00",
+          "UTC": "2026-12-03T15:32:51.459781+00:00"
+        }
+      },
+      "423": {
+        "model_event": {
+          "MST": "2026-12-03T09:18:34.185350-07:00",
+          "UTC": "2026-12-03T16:18:34.185350+00:00"
+        },
+        "native_accepted": {
+          "MST": "2026-12-03T09:18:48.857009-07:00",
+          "UTC": "2026-12-03T16:18:48.857009+00:00"
+        }
+      }
+    },
+    "paper_fill": {
+      "calibrated": false,
+      "calibration_authority": false,
+      "executable_quote": false,
+      "execution": {
+        "account_currency": "USD",
+        "bps_scale": 6,
+        "cash_scale": 36,
+        "config": {
+          "fee_bps": "25",
+          "half_spread_bps": "10",
+          "slippage_bps": "20"
+        },
+        "cost_assumptions": "uncalibrated_scenario",
+        "price_scale": 18,
+        "quantity_scale": 18,
+        "rounding": {
+          "buy_price": "up",
+          "fee": "up",
+          "quantity": "down",
+          "residual": "retain_cash",
+          "sell_price": "down"
+        },
+        "valuation": "reference_mark",
+        "version": "usd-reference-decimal-v2"
+      },
+      "format": "ga-jupiter-prospective-paper-fill-policy-research-v3",
+      "hosted_authority": false,
+      "lease_authority": false,
+      "live_trading_authority": false,
+      "native_admission": false,
+      "profitability_authority": false,
+      "provenance": {
+        "authenticated": false,
+        "basis": "explicit-operator-uncalibrated-scenario",
+        "evidence_id": "99ed8352-d27b-4a86-bcf2-8b95f6ce80dd",
+        "evidence_label": "2026-11-17 explicit uncalibrated paper scenario",
+        "evidence_sha256": "4d9868ce91c9b6cda606eeabebfca2965788f62298ec6f98f523f96074b0cd6d"
+      },
+      "provider_authenticated": false,
+      "restoration_authority": false,
+      "running_authority": false,
+      "valuation": "reference_mark"
+    }
+  },
+  "native_rpc_body_sha256": "68b4e05da3ca906562687318578978d167af8c7ba24df6dff1f9c80156e9d60a",
+  "new_provider_requests": 0,
+  "originals": {
+    "artifacts": 2178,
+    "economic_entries": 423,
+    "metadata_and_raw_wire_roots": {
+      "artifacts": {
+        "original_root": "468d21f97b5e603d42a3b0cc14d7b864fc0d3382cb9f8a31015f163ef24012e6",
+        "raw_bytes": 15583492,
+        "rows": 2178,
+        "through_sequence": 4161
+      },
+      "entries": {
+        "original_root": "d34de730bc0bae27fe71c4b2f9419faa05ef036f63e5cb3e3f568f71a0ab7de9",
+        "raw_bytes": 68408229,
+        "rows": 423,
+        "through_sequence": 423
+      },
+      "sources": {
+        "original_root": "6a90fba69b1a9c8ac6d6d41b7a379b58c05e58559f7edd9a32bdd41b6e0ffc22",
+        "raw_bytes": 16018825,
+        "rows": 2207,
+        "through_sequence": 4226
+      }
+    },
+    "native_rejections": 0,
+    "raw_wire_bytes": 100010546,
+    "sources": 2207
+  },
+  "private_receipt_sha256": {
+    "full-replay-original.json": "c1145642cc6b86df7b1210a6bcf4a441d182ad42d49aaec7241192369078667c",
+    "native-terminal-export-original.json": "ff381981c90ee3abb9c8d0fffcfdc6a6d63452c8fc8bd1767105f02ac9917dc9",
+    "paced-export-receipt.json": "576d6b6f41869088369ed4037d2e9dd212195f47d3d2ba6b693e8e928cc37c2f",
+    "replay-accounting-addendum-original.json": "2d4b1d2b5294be14f1c0fbf97ca0d34175500c13b9875e918b5a73f592864a19",
+    "source-timeline-original.json": "5b72f7a46972187243c0ae18662a5dc88510a9dffde616430394159c82740566",
+    "staleness-details-original.json": "0569f40e48086bab3fa15592d41b22cc2275bd01f3bb417a8aa69cd7ed66e2b6",
+    "verified-milestones-original.json": "4c1017b536c06bce7ccd9a7c0aaeecc45e4cf4a01d3b4e300b9281339b704ee5"
+  },
+  "profitability_accepted": false,
+  "railway": {
+    "deployment": "60748965-98e6-45c2-80b0-d87f3718b8ba",
+    "environment": "9bbe52c6-2305-467a-bf39-8d5e1a98e4e4",
+    "project": "38facb49-4de9-4d66-85aa-2861e0306dcf",
+    "service": "8e78ad4b-1d8f-43e7-898a-3882ac5053d7"
+  },
+  "replay_budget": {
+    "checkpoint_import": false,
+    "elapsed_seconds": 348.46218670811504,
+    "fetched_wire_bytes": 100564091,
+    "limit_reason": null,
+    "max_bytes": 134217728,
+    "max_entries": 1024,
+    "max_pages": 4096,
+    "max_seconds": 900,
+    "method": "full_original_verification_and_replay",
+    "pages": 210,
+    "replayed_entries": 423
+  },
+  "replay_byte_accounting_addendum": {
+    "conservative_total_original_wire_reads": 100571378,
+    "executed_receipt_unchanged_sha256": "c1145642cc6b86df7b1210a6bcf4a441d182ad42d49aaec7241192369078667c",
+    "format": "dashboard-forensic-replay-byte-accounting-addendum-v1",
+    "no_replay_rerun_or_original_rewrite": true,
+    "preflight_binding_packet_read_bytes": 7287,
+    "qualification_or_kernel_results_changed": false,
+    "reason": "binding-selection reads one source packet before budgeted store/feed restoration; add that repeated read conservatively",
+    "reported_budget_charged_bytes": 100564091,
+    "within_unchanged_128MiB_limit": true
+  },
+  "runtime_pin": {
+    "bytes": 2113754,
+    "files": 142,
+    "format": "dashboard-runtime-public-source-v1",
+    "sha256": "50f01a120c822c1d84cad9b21588232a254794ca2c37492dae20498f16161ddb"
+  },
+  "scope": {
+    "owner": "51406818-2224-4300-91ff-83fe73af40bd",
+    "run": "730bbbdb-9af1-4e94-a9cd-d3d5c6b6ebc5"
+  },
+  "source": {
+    "eligible_pilot_minutes": 1083,
+    "longest_consecutive_minutes": 1037,
+    "longest_streak_end_utc": "2026-12-03T16:18:00+00:00",
+    "marks_independently_rebuilt": 2162,
+    "missing_minutes_utc": [
+      "2026-12-02T22:45:00+00:00",
+      "2026-12-02T22:46:00+00:00",
+      "2026-12-02T22:47:00+00:00",
+      "2026-12-02T22:48:00+00:00",
+      "2026-12-02T22:49:00+00:00",
+      "2026-12-02T22:50:00+00:00",
+      "2026-12-02T22:51:00+00:00",
+      "2026-12-02T22:52:00+00:00",
+      "2026-12-02T22:53:00+00:00",
+      "2026-12-02T22:54:00+00:00",
+      "2026-12-02T22:55:00+00:00",
+      "2026-12-02T22:56:00+00:00",
+      "2026-12-02T22:57:00+00:00",
+      "2026-12-02T22:58:00+00:00",
+      "2026-12-02T22:59:00+00:00",
+      "2026-12-02T23:00:00+00:00",
+      "2026-12-02T23:01:00+00:00"
+    ],
+    "missing_pilot_minutes": 17,
+    "original_packets_validated": 2199,
+    "readback_crossed_minute_count": 0,
+    "seals": 8,
+    "unmatched_packet_classification": {
+      "original_derivation_sample_unavailable:provider_source_expired": 36,
+      "retained_provider_failure:invalid_or_unavailable_record": 1
+    }
+  },
+  "supabase": {
+    "id": "fxpxsciltakyypunglzr",
+    "name": "The Dashboard",
+    "organization": "cqfnnaunmupdyobkyqfo"
+  },
+  "unattended_continuity_accepted": false,
+  "verified_at_utc": "2026-12-09T22:45:06.037267+00:00"
+}

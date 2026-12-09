@@ -13,64 +13,51 @@ in [TODO.md](TODO.md). Completed account/session privacy repairs retain their
 accepted scope; existing financial outputs are not independently accepted
 projections.
 
-## Current implementation status — December 2, 2026
+## Current implementation status — December 9, 2026
 
-Vercel hosts the authenticated dashboard, Supabase stores application data and
-the paper ledger, and Railway hosts the Python worker. PR122 is merged and its
-eight exact-head CI jobs pass. The reviewed and merged implementation trees match;
-the later documentation-only PR124 production deployment is verified READY from
-merge `3c40f44e…` on the canonical alias. Protocol 18 is installed with base 16/forward 17
-preserved. Native accounting now includes an installed 3-MiB terminal partition
-and a fitting conditional Stop at each admitted economic head; the former
-private reservation proposal is superseded.
+Vercel hosts the authenticated dashboard, Supabase stores application data and the
+paper ledger, and Railway hosts the Python worker. PR122's maintained protocol 18
+implementation passed its eight-job acceptance. The later PR125 documentation
+release was independently verified on the exact Vercel production project.
 
-The new Railway paper deployment passed idle/source/configuration acceptance,
-nine public HTTPS checks and two 60-second startup resource samples. It uses one
-0.5-vCPU/500,000,000-byte replica. The owner Start→sample→Stop canary and deliberate
-same-deployment stopped pre-seed recovery are accepted: 3 sources/3 marks,
-2 controls, head 0, 47,874 accounted bytes and unchanged originals/configuration.
-Public-parser replay corroborates 2 observed warmup minutes. UI progress and the
-refreshed stopped/no-error view are user-reported; start Worker phase and HTTP
-responses were not captured for that canary. The qualifying baseline was saved
-while stopped; seeded/held-state recovery remains open.
+**The first production evolution milestone is verified.** Full original-byte
+forensic replay reproduced all 423 economic entries: eight candidates completed
+one common 60-minute evaluation, selection produced eight offspring, and the
+following generation committed an evaluating decision. The source and model still
+use only the two integer EMA genes. [Postmortem](PAPER-PILOT-POSTMORTEM-2026-12-09.md) ·
+[Safe acceptance receipt](supabase/audits/2026-12-09-paper-pilot-replay.json).
 
-**Supervised warmup is active at the December 2, 22:11:25 UTC checkpoint.** New
-native Start sequence 9 was accepted at 21:59:35 UTC (14:59:35 MST). The user
-reported warming up, 6 of 915; independent replay later found 13 observed minutes,
-24 rolling marks, 27 retained sources/mark recipes including three canary
-originals, head 0/open and 419,074 accounted bytes, with no gap, new Stop,
-economic entries or rejections. HTTP status/browser request ID were not captured.
-User-requested hourly read-only monitoring is limited to 20 checks, stays quiet
-during normal warmup and stops on qualification/problem without worker controls.
+**The finite paper run is now closed.** It stopped on December 3 at 09:18 MST under
+its recovery safety checks; its authorization expired December 8. All original
+history, eight accounts and two open paper positions remain retained. A healthy
+Railway process is not a collecting run. The previous hourly monitor ended on a
+December 2 source-gap problem. No successor run or automatic restart is active.
 
-The retired expired login is closed and prior history is retained. The fresh
-finite pilot login expires **December 8, 2026 at 07:22:01 UTC** (00:22:01 MST),
-with no automatic renewal. [Current release evidence](RELEASE-PR122-ACCEPTANCE-2026-12-01.md).
+The gap came from 36 complete samples with old source-reference times plus one
+separate failed attempt; later coverage reached 1,037 consecutive eligible minutes.
+The native ledger reached its planned full-replay headroom cutoff. The recent
+source-minute counter is not cumulative saved observations or evidence of a
+reseed. The dashboard update clarifies those units and the recovery-close message.
 
-The prospective two-EMA model still needs 915 complete qualifying warmup minutes
-plus a full 60-minute evaluation (at least 975 minutes/16h15m, plus alignment/gaps),
-then actual replacement and the following generation. The elapsed lower bound
-from this Start is December 3 at 07:14:35 MST; it is not a completion forecast.
-The 1,024 recovery-entry limit counts economic journal entries, not warmup source samples;
-actual full-window production fit at the intended 30-second cadence is unproved.
-No production qualification, profitability or unattended continuity is claimed.
-Fast checkpoint/source-cache work remains unshipped research; this release uses
-bounded verified replay of original evidence.
+Continuous operation, target-quota seeded/held recovery, durable owner history,
+provider/cost/resource tails and empirical strategy edge remain open. The separate
+source-only checkpoint candidate exceeds 500MB and remains unshipped. Dedicated
+provider credentials must complete their private replacement/preflight before a
+new pilot. Scenario fills are uncalibrated; no profitability or live execution
+acceptance is claimed.
 
 This personal app uses one production Supabase database and one Vercel project.
 Reviewed pull requests and offline checks precede merges; only `main` deploys to
-Vercel production. Branch previews remain disabled. Railway releases separately
-target the pinned Dashboard worker. Private worker credentials remain in that
-service; browser variables never carry them. Other projects, shared profiles and
-account-wide billing remain outside this release.
+Vercel production. Branch previews remain disabled. Railway has no linked Git
+source and releases separately to the pinned Dashboard service. Its 0.5-vCPU/
+500,000,000-byte replica and NEVER restart policy remain unchanged. Other projects,
+shared profiles and account-wide billing remain outside this release.
 
-See [TODO.md](TODO.md) for the current ordered checklist,
-[MVP-READINESS.md](MVP-READINESS.md) for acceptance details,
+See [TODO.md](TODO.md) for the current dependency order,
+[MVP-READINESS.md](MVP-READINESS.md) for acceptance limits,
 [CONFIGURATION-PREFLIGHT.md](CONFIGURATION-PREFLIGHT.md) for exact target evidence,
-and [RAILWAY-SETUP.md](RAILWAY-SETUP.md) for worker configuration. Data/cost
-research and the broader dashboard audit can proceed while genuine qualifying
-time elapses. Live funding, signing, swaps and activation require separate
-authorization.
+and [RAILWAY-SETUP.md](RAILWAY-SETUP.md) for worker configuration. Live funding,
+signing, swaps and activation require separate authorization.
 
 ## Getting Started
 

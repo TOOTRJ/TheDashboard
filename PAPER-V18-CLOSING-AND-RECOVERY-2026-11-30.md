@@ -1,5 +1,12 @@
 # Paper closing, operating bounds and recovery — November 30, 2026
 
+**December 9 update:** the first real production evaluation/replacement and a
+following-generation decision are verified through full original replay. Native
+Stop 423 preserved eight accounts and two held positions. The run is terminal,
+with expired authority; its planned byte-headroom condition was met. Hosted
+recovery and continuous operation remain open. [Current postmortem](PAPER-PILOT-POSTMORTEM-2026-12-09.md).
+Earlier active-pilot descriptions below are dated checkpoints.
+
 ## Released protocol 18 and remaining operating acceptance
 
 PR122 is merged as `cb7a56e4a1a17ca7b80e2853e283e77a6b7c0750`, with the same

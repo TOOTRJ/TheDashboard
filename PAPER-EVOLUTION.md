@@ -1,6 +1,12 @@
 # How the selected paper probes and evolution work
 
-## Current production v6 scope — December 2, 2026
+**December 9 update:** actual production originals now verify one complete common
+evaluation, eight eligible assessments, replacement at native entry 240 and a
+following-generation evaluating decision at 242. The finite run later closed
+under its recovery safety checks and its authority expired. This supersedes the
+older warmup status below. [Postmortem and current gates](PAPER-PILOT-POSTMORTEM-2026-12-09.md).
+
+## Historical production v6 checkpoint — December 2, 2026
 
 The maintained prospective `paper-v6` runtime is released through PR122. Its
 reviewed source, exact-head eight-job CI, Vercel production and installed

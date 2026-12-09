@@ -1,70 +1,48 @@
 # Dashboard configuration and access preflight
 
-## December 2 accepted release/recovery and active supervised warmup
+## December 9 verified production targets and terminal-pilot review
 
-PR122 is merged as `cb7a56e4a1a17ca7b80e2853e283e77a6b7c0750`; its tree matches
-reviewed head `080b113c03a00b398af3316a8323f7c7f7ab6e71`. All eight jobs in
-[CI run 46591208132](https://github.com/TOOTRJ/TheDashboard/actions/runs/46591208132)
-passed: 2,284 ordinary and 754 native cases executed, ten allowlisted optional
-measurements unexecuted, zero required-opt-in/unexpected skips. Exact Vercel
-production passed from that merge. The documentation-only PR124 deployment
-`dpl_2dJtYQ8nqffxFqTnZQqLG2fjqAzz` is verified READY/production from merge
-`3c40f44e1c13c7f0129880bc9076f8d18c4d7ad2`. At 22:10:32 UTC on December 2,
-exact project/team/repository IDs and the canonical alias matched; login200,
-probes307→login and API401 passed at 22:10:57 UTC. The dedicated auth file was
-verified owned/regular/0600 with one hard link. Every child used file storage and
-the reviewed Keychain-blocking guard; no shared profile or configuration changed.
-This does not claim all-eight new-head CI acceptance for a documentation release.
+Fresh read-only checks verify exactly GitHub `TOOTRJ/TheDashboard`/1141090963,
+Vercel `the-dashboard`/prj_wFUe9k9USVreOQcmQKNWRAVsx5fH under the pinned team,
+Supabase `The Dashboard`/fxpxsciltakyypunglzr under cqfnnaunmupdyobkyqfo, and the
+pinned Railway project/workspace/production/service. No other project was read or
+modified. The current Railway source is not connected to Git; frontend PR merges
+do not automatically redeploy the worker.
 
-Exact GitHub/Vercel/Supabase/Railway project and owner identities were verified.
-Protocol 18 is installed with base 16/forward 17 and RPC OID/ACL preserved. The
-expired old login is closed with its history retained. A fresh owner-bound run
-`730bbbdb-9af1-4e94-a9cd-d3d5c6b6ebc5` has a finite login expiring December 8 at
-07:22:01 UTC (00:22:01 MST), with no automatic renewal. The existing service now
-uses one 0.5-vCPU/500,000,000-byte replica. A same-source closed-v6 rollback
-(`39dfbb1e…`) with the exact eight public variables is accepted; removed `04c`
-is ineligible. No account-wide billing or other-project setting changed.
+The Dashboard-only Vercel 62.0.0/cli-auth0.3.9 file profile refreshed successfully
+with the reviewed Keychain guard and writable persistence restricted to its own
+configuration directory. Auth remains owned/regular/non-symlink/0600/single-link,
+with dedicated config unchanged. Team/project/repository metadata and the current
+PR125 production source 3f6b3ed… match; shared profiles and credentials were untouched.
+Keep the per-child isolation instructions below after every future refresh.
 
-Paper deployment `60748965-98e6-45c2-80b0-d87f3718b8ba` passed idle acceptance
-at 07:29:43 UTC on December 1 as the sole active deployment. Its reviewed source,
-UID 10001/CPython 3.12.14 and exact 27-variable snapshot match. Fresh native head 0
-had zero economic/source/artifact/control/rejection rows at that initial checkpoint.
-Nine public HTTPS checks and early idle resource samples pass. The new owner
-canary retained 3 sources, 3 marks, 2 controls, head 0 and 47,874 accounted bytes,
-with zero economic entries/rejections. Exact native control IDs and public-parser
-replay corroborate the user-reported 2 of 915 and stopped view; start Worker phase
-and HTTP responses were not captured.
+The native protocol 18 body remains 68b4e05d… and the public 142-file worker runtime
+remains50f01a12…. Deployment 60748965… returns health200 from the same b7633c3a…
+process. Run 730bbbdb… is terminal/applied with reason `recovery`, final native head
+423 and103,028,955 accounted bytes; its binding expired December 8. Healthy process
+availability must not be reported as active collection or live evolution.
 
-The same-deployment stopped pre-seed recovery is accepted on December 2 MST.
-Fresh process `b7633c3a-56d2-4f05-b81d-7c8b7db0cfa2`, unchanged native originals
-and all 27 variables are verified; the user explicitly confirmed the refreshed
-same-run view was stopped, 2 of 915, with no error reported. The fresh qualifying
-baseline was saved at 20:55:11 UTC while stopped. Seeded/held-state recovery and
-genuine qualification remain open.
+Read-only archive export and full offline replay verify the genuine first
+60-minute evaluation, eight eligible assessments, replacement at240 and following
+generation decision242. The exact terminal original preserves accounts/holdings.
+No migration, worker/configuration change, Start, restart or role revival was part
+of that diagnosis. [Postmortem and bounded evidence](PAPER-PILOT-POSTMORTEM-2026-12-09.md).
 
-The new same-run Start `1bdd36ad-a5c7-41de-927d-10d98ef68abf` is control sequence 9,
-accepted December 2 at 21:59:35.141955 UTC (14:59:35 MST). The user reported
-warming up, 6 of 915; no HTTP status/browser request ID was captured. Independent
-replay at 22:11:25 UTC found 27 sources/27 mark recipes (including three canary
-originals), 24 rolling marks, 13 observed minutes, no gap, three controls,
-head 0/open and 419,074 accounted bytes, with no new Stop, entries or rejections.
-**Supervised warmup is active at that checkpoint; first-generation qualification
-is false.** The user-requested hourly read-only heartbeat has a 20-check maximum,
-notifies on qualification/problem and issues no worker controls.
-[Current receipt](RELEASE-PR122-ACCEPTANCE-2026-12-01.md) ·
-[Implemented bounds and remaining gates](PAPER-V18-CLOSING-AND-RECOVERY-2026-11-30.md).
+Two dedicated provider credentials require private replacement/preflight before
+any successor pilot. An accidental private-snapshot search printed secret fields
+to tool output; only boolean in-memory comparisons were used for the subsequent
+inventory. The historical exposed DB login is independently expired, NOLOGIN and
+session-free, with a password different from the current worker's. Public Supabase
+keys/URLs and the CA certificate do not require secret rotation. Do not alter a
+shared database password or another project's credentials. AGENTS.md now explicitly
+forbids textual dumping/searching of private configuration/evidence snapshots.
 
-Bounded original replay is implemented; fast checkpoint/source-cache research
-remains unshipped. Actual production 2/minute size/RSS, held-state recovery,
-source-tail budgets and key lifecycle are unproved. Genuine975-minute production
-qualification, replacement/next generation and sustained continuity remain open.
+Full hosted seeded/held cold recovery, durable history after writer expiry,
+operating cost/resource tails and sustainable continuation remain open. Preserve
+all private originals and the expired terminal run. The two-EMA model and unchanged
+900s/128MiB/1024-entry/4096-page policy still apply.
 
-The 1,024-entry recovery cap counts economic journal entries, not source samples.
-At the intended 30-second cadence, 915 warmup minutes can produce about 1,830 source
-observations plus seals/recipes, with economic head 0 until bootstrap. Source
-records still consume byte/page/storage budgets. Do not project post-bootstrap
-economic growth over warmup; actual production qualification fit at this cadence
-remains unproved.
+The following December 2 setup instructions retain their current isolation guards.
 
 ### Dashboard-only Vercel file authentication — December 2
 

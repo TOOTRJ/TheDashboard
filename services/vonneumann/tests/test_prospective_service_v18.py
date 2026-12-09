@@ -14,7 +14,7 @@ with deny_network():
     from tests.test_prospective_service import WaitingFeed, EmptyArtifacts
     from tests.test_prospective_ga_v3_model import fill_policy, inputs_for_mark, subsecond_mark
     from tests.test_prospective_source_v3 import OWNER, RUN, MARKET, START, mark
-    from vonneumann.core.prospective_capacity import NORMAL_LIMIT_BYTES, MAX_ITERATION_BYTES
+    from vonneumann.core.prospective_capacity import NORMAL_LIMIT_BYTES, MAX_ITERATION_BYTES, TERMINAL_RESERVE_BYTES
     from vonneumann.core.prospective_recovery import RecoveryPolicy
     from vonneumann.core.prospective_runtime import ProspectiveRuntime, RuntimeRefused, RuntimePending, JournalClosing
     from vonneumann.core.prospective_terminal import prepare_rescue, TerminalBundle
@@ -80,6 +80,105 @@ class V18WarmupTests(unittest.IsolatedAsyncioTestCase):
         self.assertFalse(status['operational']['can_start'])
         self.assertEqual(self.feed.calls, 0)
         self.assertEqual(self.journal.expiry_us, original_expiry)
+
+    async def test_recovery_admission_byte_boundary_allows_equality_and_closes_one_above(self):
+        policy = RecoveryPolicy()
+        threshold = policy.max_bytes - MAX_ITERATION_BYTES - TERMINAL_RESERVE_BYTES
+        self.assertEqual(threshold, 102_232_064)
+        for accounted in (102_232_063, 102_232_064, 102_232_065):
+            with self.subTest(accounted=accounted):
+                self.journal, self.feed = NativeJournal(), WaitingFeed()
+                self.journal.accounted = accounted
+                service = self.service()
+                # Exercise the native-header preflight directly: Start itself
+                # adds a control row and would move the exact byte boundary.
+                self.assertEqual(await service._admit_collection(), accounted <= threshold)
+                self.assertEqual(self.feed.calls, 0)
+                self.assertEqual(self.journal.rows, [])
+                self.assertEqual(self.journal.calls['scan'], 0)
+                if accounted <= threshold:
+                    self.assertIsNone(self.journal.closing)
+                    self.assertEqual(self.journal.controls, [])
+                else:
+                    self.assertEqual(self.journal.closing['reason'], 'recovery')
+                    self.assertEqual(self.journal.calls['begin'], 1)
+                    self.assertEqual([row['action'] for row in self.journal.controls], ['stop'])
+
+    async def test_recovery_admission_entry_boundary_allows_equality_and_closes_one_above(self):
+        self.assertEqual(RecoveryPolicy().max_entries - 4, 1020)
+        for sequence in (1019, 1020, 1021):
+            with self.subTest(sequence=sequence):
+                self.journal, self.feed = NativeJournal(), WaitingFeed()
+                original_head = await self.journal.head()
+                # This is a header-only admission test, not a model-prefix
+                # replay. No fake economic originals or large wires are made.
+                async def entry_count_head(sequence=sequence, original=original_head):
+                    return {**original, 'sequence': sequence, 'sha256': 'a' * 64}
+                self.journal.head = entry_count_head
+                service = self.service()
+                self.assertEqual(await service._admit_collection(), sequence <= 1020)
+                self.assertEqual(self.feed.calls, 0)
+                self.assertEqual(self.journal.rows, [])
+                self.assertEqual(self.journal.calls['scan'], 0)
+                if sequence <= 1020:
+                    self.assertIsNone(self.journal.closing)
+                    self.assertEqual(self.journal.controls, [])
+                else:
+                    self.assertEqual(self.journal.closing['reason'], 'recovery')
+                    self.assertEqual(self.journal.calls['begin'], 1)
+                    self.assertEqual([row['action'] for row in self.journal.controls], ['stop'])
+
+    async def test_recovery_admission_repeat_preserves_original_stop_without_new_writes(self):
+        self.journal.accounted = 102_232_065
+        service = self.service()
+        await service.start(OWNER, str(uuid4()))
+        await service.wait_ready()
+        await service._task
+        status = await service.status(OWNER)
+        self.assertEqual(status['phase'], 'stopped')
+        self.assertEqual(status['operational']['close_reason'], 'recovery')
+        self.assertTrue(status['operational']['terminal'])
+        self.assertFalse(status['operational']['can_start'])
+        original = await self.journal.get_closing()
+        self.assertEqual(original['phase'], 'applied')
+        before = (deepcopy(self.journal.controls), self.journal.accounted,
+            deepcopy(self.journal.calls), original)
+        for _ in range(2):
+            self.assertFalse(await service._admit_collection())
+            self.assertEqual(service._closing_intent_id, original['request_id'])
+        self.assertEqual((self.journal.controls, self.journal.accounted,
+            self.journal.calls, await self.journal.get_closing()), before)
+        self.assertEqual(self.journal.calls['begin'], 1)
+        self.assertEqual(len([row for row in self.journal.controls if row['action'] == 'stop']), 1)
+        self.assertEqual(self.feed.calls, 0)
+        self.assertEqual(self.journal.rows, [])
+
+    async def test_recovery_admission_preserves_native_capacity_and_credential_precedence(self):
+        for capacity, expires, existing, expected in (
+                (True, False, False, 'capacity'),
+                (False, True, False, 'credential_deadline'),
+                (True, True, False, 'credential_deadline'),
+                (True, True, True, 'history_gap')):
+            with self.subTest(capacity=capacity, expires=expires, existing=existing):
+                self.journal, self.feed = NativeJournal(), WaitingFeed()
+                self.journal.accounted = (NORMAL_LIMIT_BYTES - MAX_ITERATION_BYTES + 1
+                    if capacity else 102_232_065)
+                if expires:
+                    self.journal.expiry_us = self.journal.now_us + (RecoveryPolicy().max_seconds + 120) * 1_000_000 - 1
+                prior = None
+                if existing:
+                    prior = await self.journal.begin_close(str(uuid4()), 'history_gap')
+                service = self.service()
+                self.assertFalse(await service._admit_collection())
+                original = await self.journal.get_closing()
+                self.assertEqual(original['reason'], expected)
+                if prior is not None:
+                    self.assertEqual(original, prior)
+                self.assertEqual(self.journal.calls['begin'], 1)
+                self.assertEqual([row['action'] for row in self.journal.controls], ['stop'])
+                self.assertEqual(self.feed.calls, 0)
+                self.assertEqual(self.journal.rows, [])
+                self.assertEqual(self.journal.calls['scan'], 0)
 
     async def test_unknown_or_malformed_native_header_cannot_launch_provider(self):
         original = self.journal.head

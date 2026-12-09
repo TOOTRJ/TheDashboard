@@ -1,81 +1,66 @@
 # Evolutionary trading bot MVP readiness
 
-## December 2 release position and remaining paper gates
+## December 9: first production evolution accepted; finite run closed
 
-PR122 source, exact-head eight-job CI, Vercel production and Supabase protocol 18
-installation are accepted. Reviewed `080b113c03a00b398af3316a8323f7c7f7ab6e71` and
-main merge `cb7a56e4a1a17ca7b80e2853e283e77a6b7c0750` have the same tree. CI ran
-2,284 ordinary and 754 native cases; ten allowlisted optional measurements were
-unexecuted, with zero required-opt-in or unexpected skips. Vercel production
-passed for that release; the later documentation-only PR124 deployment is verified
-READY from merge `3c40f44e…` on the canonical alias. [Release receipt](RELEASE-PR122-ACCEPTANCE-2026-12-01.md).
+The full-original forensic replay verifies the actual production evaluation,
+selection and following generation, not just a deployed service or synthetic run.
+All 423 economic entries matched their independently reproduced candidates and the
+native final head/hash. Generation 0 completed all eight eligible assessments over
+07:31:43.689034–08:31:43.689034 MST on December 3. Eight offspring committed at native
+entry 240; a subsequent generation 1 evaluating decision committed at242. Initial
+capital and the explicit fill scenario were equal across the evaluated population.
 
-Native closing, a fitting conditional Stop at each admitted head, terminal
-original readback, complete logical accounting and bounded full-original recovery
-are implemented. The 1-GiB native budget retains 3 MiB for closing; the service
-reserves 28,839,936 bytes per whole iteration and bounds recovery at 900 seconds,
-128 MiB of fetched wires, 1,024 economic journal entries and 4,096 pages.
-These are operating policy and finite proofs, not a
-promise of uninterrupted Railway recovery. The existing service has one 0.5-vCPU/
-500,000,000-byte replica within the $20/month pilot design ceiling; sustained
-CPU/RAM, physical storage, provider quota, latency and actual cost still need
-pilot measurements.
+The terminal original at423 preserved eight accounts, both remaining open paper
+positions and reserve exactly. Its interrupted generation 1 assessments are aborted
+and unscored; two complete generations are not claimed. The 2,207 source and 2,178
+recipe originals are retained. A17-minute initial source gap was followed by 1,037
+consecutive eligible minutes, sufficient for actual warmup and the verified window.
+[Detailed postmortem](PAPER-PILOT-POSTMORTEM-2026-12-09.md) ·
+[Derived acceptance receipt](supabase/audits/2026-12-09-paper-pilot-replay.json).
 
-The new same-source closed-v6 rollback (`39dfbb1e…`) is accepted. Fresh owner-bound
-run `730bbbdb-9af1-4e94-a9cd-d3d5c6b6ebc5` expires December 8 at 07:22:01 UTC
-(00:22:01 MST), without automatic renewal. Paper deployment
-`60748965-98e6-45c2-80b0-d87f3718b8ba` passed idle acceptance at 07:29:43 UTC
-on December 1 as the sole active deployment. Reviewed source, UID 10001/CPython 3.12.14
-and exact 27-variable snapshot matched at that initial empty head-zero checkpoint.
-Nine public HTTPS checks and early idle resource samples pass. The subsequent
-owner canary retained **3 sources, 3 marks, 2 controls, head 0 and 47,874 accounted
-bytes**, with zero economic entries/rejections. Public-parser replay corroborates
-2 observed warmup minutes. UI evidence is user-reported; start Worker phase and
-HTTP responses were not captured.
+The run closed under `recovery` at 09:18:48 MST on December 3; its finite authority
+expired December 8 at 00:22 MST. Pre-closing102,474,290 accounted bytes exceeded the
+planned102,232,064 collection cutoff. Preserve the terminal run. Railway's process
+is healthy, but no current collection, new pilot or unattended continuity is
+accepted. The hourly monitor ended on its first December 2 problem check.
 
-Stopped pre-seed recovery on the same deployment is accepted on December 2 MST:
-a new process and unchanged native prefix/27 variables are verified, and the user
-confirmed the refreshed same-run view was stopped, 2 of 915, with no error
-reported. The qualifying baseline was saved at 20:55:11 UTC while stopped;
-seeded/held-state recovery remains open.
+The audit host replay passed the unchanged shared 900-second/128-MiB/1,024-entry/
+4,096-page policy:100,564,091 charged original bytes, 210 pages, 348.462 seconds and
+139,788,288 bytes peak RSS. This is actual retained-data/kernel correctness on
+macOSarm64 using a separate archive export. It is not target-quota Linux transport,
+restart latency, automatic recovery or ongoing source coverage acceptance.
 
-**Supervised warmup is active at the December 2, 22:11:25 UTC checkpoint.** New
-native Start `1bdd36ad-a5c7-41de-927d-10d98ef68abf` (sequence 9) was accepted at
-21:59:35.141955 UTC / 14:59:35 MST. The user reported warming up, 6 of 915;
-HTTP status/browser request ID were not captured. Later independent replay found
-27 sources/27 mark recipes including three canary originals, 24 rolling marks,
-13 observed minutes, no gap, three controls and head 0/open at 419,074 accounted
-bytes; no new Stop, economic entries, rejections or first-generation qualification.
-A user-requested hourly read-only heartbeat, maximum 20 checks, stays quiet during
-normal warmup and stops on qualification or a problem; it issues no worker controls.
+The next dependencies are:
 
-The immediate sequence is: supervise collection and operating bounds, then
-verify 915 qualifying warmup minutes plus a full 60-minute common
-evaluation (at least 975 minutes/16h15m, plus alignment and gaps). Accept the first
-replacement and following generation with assessments, holdings, lineage and
-history. A working deployment, warmup or bootstrap alone does not close PAPER-06
-or establish profitability. The 975-minute elapsed lower bound from the new
-Start is December 3 at 07:14:35 MST, excluding alignment/gaps; it is not a
-completion forecast.
+1. Finish private replacement/validation of the dedicated provider credentials.
+2. Prove a low-memory continuation revision and a sustainable retained-original
+   operating policy; faster checkpoint loading alone does not change the prefix cap.
+3. Prove seeded/held recovery under the real worker quota, terminal safety,
+   provider/storage/resource tails and the $20/month pilot ceiling.
+4. Verify durable owner history after finite writer expiry; prepare a controlled
+   successor with separate finite authority and owner Start after its gates pass.
+5. Compare the two-EMA search with equal-budget fixed/random/cash/passive controls,
+   realistic all-outcome costs, multiple seeds and untouched holdouts.
 
-Fast native 19/HMAC/source-cache work is unshipped research. Its cash-only joined
-proof uses a separately pinned synthetic clock; actual production two-samples/minute
-checkpoint fit under 8 MiB, decoded/RSS bounds, held-state joins, cumulative source-tail
-budgets, key lifecycle and hosted continuity remain open. Keep two EMA genes.
-Live custody/signing/submission/risk/reconciliation and explicit activation follow
-paper acceptance; funding, signing and swaps remain separately authorized work.
-[Contract and gate order](PAPER-V18-CLOSING-AND-RECOVERY-2026-11-30.md) ·
-[Active TODO](TODO.md#active-production-paper-plan--november-17-2026).
+Steps1, offline codec design, history-read preparation and data/strategy research
+can proceed in parallel. Heavy measurements and releases remain coordinated. The
+source-only native-client prototype still peaks at 563,986,432 bytes, above 500MB;
+it is unshipped and does not include joined held-state recovery. Preserve all
+source/receipt/HMAC/alias/canonical and clock guards in any new revision.
 
-The 1,024-entry recovery cap counts economic journal entries, not source samples.
-At the intended 30-second cadence, 915 warmup minutes can produce about 1,830 source
-observations plus seals/recipes, with economic head 0 until bootstrap. Source
-records still consume byte/page/storage budgets. Do not project post-bootstrap
-economic growth over warmup; actual production qualification fit at this cadence
-remains unproved.
+PR122's implementation CI and prior canary/pre-seed recovery remain accepted
+within their original scope. This batch adds precise streak/recovery UI wording
+and four service-admission boundary regressions without changing worker behavior,
+limits, migrations or genes. Full501 frontend cases,25 focused Python checks,
+14 partition guards, TypeScript and targeted lint pass locally; exact-head CI and
+Vercel production release are recorded separately by the reviewed PR.
 
-All November 20 and earlier sections below are historical, including their expired
-role, former resource limits and obsolete rollback/security-cleanup status.
+Paper fills remain explicitly uncalibrated reference-mark scenarios. Profitability,
+real custody/signing/submission and live risk/reconciliation acceptance are separate.
+Funding, signing and swaps require separate authorization. [Current ordered TODO](TODO.md#active-production-paper-plan--november-17-2026).
+
+All earlier dated sections below are historical. They do not override the terminal
+run, expired authority, resource profile or current acceptance described above.
 
 ## Historical production acceptance — November 20, 2026 MST
 
