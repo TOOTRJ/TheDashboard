@@ -1,5 +1,38 @@
 # Dashboard configuration and access preflight
 
+## December 14 recovery and owner archive implementation preflight
+
+Fresh identity checks match the authorized GitHub repository/user, Vercel
+project/team/repository, Supabase project/organization, and exact Railway
+production service. The dedicated Vercel CLI/auth versions remain 62.0.0/0.3.9;
+the reviewed file-storage and Keychain guard procedure remains applicable.
+Railway still reports deployment `60748965-98e6-45c2-80b0-d87f3718b8ba`, one
+0.5-vCPU/500,000,000-byte replica and the unchanged NEVER restart policy. No
+worker deployment, restart or Start accompanies these checks.
+
+PR126 is merged as `a07f9314e104b250086acfa03c966e33741f5367`. Its reviewed
+head passed all eight jobs in run `48426199225`, and the merged tree is identical.
+Exact Vercel production `dpl_7E6qRokhDMp8US9Lss43qcyjRGgm` and its canonical
+alias passed source verification, login200, home/Probes307 to same-origin login,
+and private API401 JSON. Those are the December 9 release checks, separate from
+the current implementation's future acceptance.
+
+The provider credential task is complete: the user confirmed revoking the old
+Jupiter/application Helius keys, and a subsequent replacement-only three-request
+canary passed. Exact Railway saved configuration matched both replacements with
+all other variables/deployment unchanged. No Vercel/local dotenv consumer used
+those old keys; the separate MCP key was unaffected. Private originals remain
+ignored, and no old-key denial test is claimed.
+
+The current browser connection is available again. The signed-in production
+Probes view shows the stopped run at transition423/generation1 with two retained
+positions; its history refresh fails. Cached runtime status is therefore not a
+substitute for durable owner archive reads after finite writer expiry. Current
+work adds a separate owner-authenticated curated reader without weakening the
+writer RPC or reviving that run, alongside an isolated low-memory checkpoint
+revision. New code, native tests, migration/rollback and release acceptance must
+be recorded separately before those additions are called released.
+
 ## December 9 verified production targets and terminal-pilot review
 
 Fresh read-only checks verify exactly GitHub `TOOTRJ/TheDashboard`/1141090963,

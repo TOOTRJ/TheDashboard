@@ -5,7 +5,7 @@ import { displayUSD } from '@/lib/probes/durable-read-model';
 import { paperV6API, parsePaperV6History, parsePaperV6Status, PaperV6ClosedError,
   type PaperV6API, type PaperV6History, type PaperV6Status } from '@/lib/probes/paper-v6-api';
 
-type Props = { owner: string; token: string; apiOverride?: PaperV6API };
+type Props = { owner: string; token: string; apiOverride?: PaperV6API; includeHistory?: boolean };
 type Intent = { run: string; action: 'start' | 'stop'; request: string };
 type Credentials = { owner: string; token: string; api: PaperV6API | null };
 type Observation = { credentials: Credentials; status: PaperV6Status; history: PaperV6History | null; after: number };
@@ -14,7 +14,7 @@ export function PaperV6Dashboard(props: Props) {
   return <PaperV6DashboardSession key={props.owner} {...props} />;
 }
 
-export function PaperV6DashboardSession({ owner, token, apiOverride }: Props) {
+export function PaperV6DashboardSession({ owner, token, apiOverride, includeHistory = true }: Props) {
   const api = React.useMemo(() => {
     try { return apiOverride ?? paperV6API(token, process.env.NEXT_PUBLIC_VN_API_URL || ''); }
     catch { return null; }
@@ -66,7 +66,7 @@ export function PaperV6DashboardSession({ owner, token, apiOverride }: Props) {
         }
         // A complete replay may take longer than an HTTP request. Its verified
         // status enables Stop while historical projections remain unavailable.
-        if (status.phase === 'recovering') return;
+        if (status.phase === 'recovering' || !includeHistory) return;
         let history: PaperV6History | null = null;
         let historyFailed = false;
         try { history = parsePaperV6History(await api!.history(after, 25, controller.signal), owner, status.run, after, 25); }
@@ -91,7 +91,7 @@ export function PaperV6DashboardSession({ owner, token, apiOverride }: Props) {
     }
     void poll();
     return () => { controller.abort(); clearTimeout(timer); };
-  }, [api, owner, credentials, pageAfter, refresh]);
+  }, [api, owner, credentials, pageAfter, refresh, includeHistory]);
 
   const observed = observation?.credentials === credentials ? observation : null;
   const status = observed?.status ?? null;
@@ -156,7 +156,7 @@ export function PaperV6DashboardSession({ owner, token, apiOverride }: Props) {
         <button className="rounded border px-3 py-2 disabled:opacity-50" disabled={!canStart} onClick={() => void command('start')}>Start paper trading</button>
         <button className="rounded border px-3 py-2 disabled:opacity-50" disabled={!verified || busy || !sameTarget || retainedIntent?.action === 'stop' || (!['recovering', 'warming_up', 'waiting_data', 'running', 'risk_halted', 'failed', 'pending'].includes(status?.phase ?? '') && retainedIntent?.action !== 'start')} onClick={() => void command('stop')}>Stop and retain holdings</button>
         {retainedIntent && <button className="rounded border px-3 py-2 disabled:opacity-50" disabled={!verified || busy || !sameTarget || (terminal && retainedIntent.action === 'start')} onClick={() => void command(retainedIntent.action)}>Retry original {retainedIntent.action}</button>}
-        <button className="rounded border px-3 py-2" onClick={() => setRefresh(n => n + 1)}>Refresh status and history</button>
+        <button className="rounded border px-3 py-2" onClick={() => setRefresh(n => n + 1)}>{includeHistory ? 'Refresh status and history' : 'Refresh worker status'}</button>
       </div>
       {retainedIntent && <p role="status">Original {retainedIntent.action} request retained. Refreshing does not create another request.</p>}
       {earlierStart && <p role="status" className="break-all">Earlier uncertain Start retained as {earlierStart.request}. The independent Stop addresses the same run and does not issue another Start.</p>}
@@ -201,7 +201,7 @@ export function PaperV6DashboardSession({ owner, token, apiOverride }: Props) {
         </div>)}
       </details>
     </section>}
-    <section aria-label="Committed paper history" className="space-y-3 rounded-lg border p-4">
+    {includeHistory && <section aria-label="Committed paper history" className="space-y-3 rounded-lg border p-4">
       <h2 className="text-lg font-semibold">Committed history and assessments</h2>
       <p className="text-sm">Fitness uses portfolio ROI minus twice observed historical maximum drawdown. Complete common windows supply selection. Aborted windows retain their economics and are excluded from selection.</p>
       {history && <p>Showing {history.records.length} committed transitions through {history.next}, of {history.through} available at this read.</p>}
@@ -215,6 +215,6 @@ export function PaperV6DashboardSession({ owner, token, apiOverride }: Props) {
           <p>Assessment drawdown {assessment.drawdown ?? 'unavailable'} · closed trades {assessment.closedTrades ?? 'unavailable'}.</p></div>)}
       </details>)}
       {history?.records.length === 0 && <p>No durable transitions have been committed for this run.</p>}
-    </section>
+    </section>}
   </div>;
 }

@@ -1,0 +1,108 @@
+{
+  "format": "dashboard-paper-owner-archive-native-receipts-v1",
+  "production_calls": 0,
+  "production_mutations": 0,
+  "fixture": "owned socket-only PostgreSQL17; network disabled; public synthetic genuine source/kernel originals",
+  "runtime": "root-approved locked CPython3.12.14 arm64",
+  "migration_sha256": "fb438bda5a0c4b220e6602171e5ed69f924483d20b8d9c1c9841bd9e7e1dc44b",
+  "attempts": [
+    {
+      "attempt": 1,
+      "result": "runner-error-before-cases",
+      "cause": "test fixture class attribute run shadowed unittest.TestCase.run after successful native setup",
+      "correction": "renamed fixture identity to run_id",
+      "cleanup": "exact task container ID/name/ownership-label verified, then removed only that owned container"
+    },
+    {
+      "attempt": 2,
+      "result": "passed",
+      "tests_run": 11,
+      "failures": 0,
+      "errors": 0,
+      "seconds": 84.565,
+      "cleanup": "normal owned fixture class cleanup"
+    },
+    {
+      "attempt": 3,
+      "result": "failed-test-assumption",
+      "tests_run": 13,
+      "passed": 12,
+      "failures": 1,
+      "errors": 0,
+      "seconds": 85.315,
+      "failing_test": "test_complete_envelope_byte_limit_includes_empty_and_last_pages",
+      "observed_error": "AssertionError: 483 not greater than 512",
+      "cause": "empty native JSON envelope is smaller than the API minimum 512-byte budget",
+      "correction": "assert actual bytes <= max(512,actual size); test subminimum 511 refusal; retain exact nonempty last-page budget check",
+      "migration_change_required": false,
+      "cleanup": "normal owned fixture cleanup; empty labelled container inventory confirmed"
+    },
+    {
+      "attempt": 4,
+      "result": "passed",
+      "tests_run": 13,
+      "failures": 0,
+      "errors": 0,
+      "seconds": 84.78,
+      "cleanup": "normal owned fixture cleanup; empty labelled container inventory independently confirmed"
+    },
+    {
+      "attempt": 5,
+      "result": "hardened-setup-error-before-cases",
+      "tests_run": 0,
+      "errors": 1,
+      "seconds": 78.578,
+      "cause": "postcheck record alias strict was not resolved as a record field",
+      "correction": "use explicit is_strict record alias",
+      "cleanup": "normal owned fixture cleanup"
+    },
+    {
+      "attempt": 6,
+      "result": "passed-hardened-revision",
+      "tests_run": 16,
+      "failures": 0,
+      "errors": 0,
+      "seconds": 95.342,
+      "hostile_default_cases": 3,
+      "hostile_schema_cases": 5,
+      "overload_cases": 2,
+      "cleanup": "normal owned fixture cleanup; empty labelled container inventory independently confirmed"
+    }
+  ],
+  "final_result": "passed 16/16 hardened native cases",
+  "final_test_source_sha256": "64b02edfd7373e9da7313c1253addedae488ef5741fff469f7e2106490dc3f1f",
+  "fixture_source_sha256": "ef139d27e8553faa95ca0a3afe4e6e55db53a8c1aa1217145f4a16746d96b0f5",
+  "rollback_sha256": "9d8575eeda9d46e8b41ddc4926478a576bed52d438ca33cadb4a94dbde4c7b31",
+  "accepted_scope": [
+    "genuine complete evaluation/replacement, 16 births and ancestry, 8 completed eligible and 8 aborted ineligible assessments",
+    "genuine native v18 terminal Stop retains eight held positions",
+    "canonical writer head/scan unchanged after forward installation and revoke-only rollback",
+    "all native original row/accounting and schema/table/column/function ACL/OID/body metadata unchanged",
+    "JWT-owner archive after finite writer expiry and NOLOGIN, including READ ONLY transaction",
+    "foreign owner, missing JWT identity, anon, service_role, raw table and private helper denials",
+    "pinned old/current sequence+SHA, whole-page and single-record byte limits, positive cursor progress, missing sequence/corrupt original rejection",
+    "tagged numbers and exact decimals preserved; duplicate/invalid numeric JSON and unknown protocol refused",
+    "exact seven-function expanded ACL/owner/search_path/volatility/strict/definer gates, including default grant options",
+    "hostile global/schema function defaults, untrusted/inherited schema CREATE, wrong schema owner and defaulted helper/entrypoint overloads cause whole-transaction rollback",
+    "all unrelated default ACLs and existing vn_read namespace/function catalogue remain byte-equal after hostile refusal"
+  ],
+  "prior_13_case_result": "passed 13/13 native cases",
+  "hardened_migration_sha256": "fb438bda5a0c4b220e6602171e5ed69f924483d20b8d9c1c9841bd9e7e1dc44b",
+  "security_review_correction": {
+    "finding": "postgres function default ACLs can grant unexpected roles; schema CREATE or pre-existing defaulted overloads can compromise helper resolution",
+    "migration_behavior": "fail closed and roll back; never modify shared defaults or unknown role grants",
+    "function_bodies_unchanged": true
+  },
+  "lightweight_security_smoke": {
+    "result": "passed",
+    "hostile_default_cases": 3,
+    "hostile_schema_cases": 5,
+    "overload_cases": 2,
+    "normal_forward_and_guarded_rollback": "passed",
+    "native_fixture": "separate owned socket-only zero-head fixture, not the genuine-prefix acceptance",
+    "prior_smoke_error": "rollback CASE comparison required parentheses; corrected before passing smoke",
+    "cleanup": "normal owned fixture cleanup"
+  },
+  "prior_13_case_migration_sha256": "6c27025996fc373a08ec8866d667b844cbc931ce003aef4f65eda2f96c8d01b0",
+  "prior_13_case_test_source_sha256": "c1f6802279e87805f0c507e45d4c8f4df139c3b6d4146414b63fc3e23d064a96"
+}

@@ -424,6 +424,8 @@ async function main() {
         ['scripts/browser-fixtures/paper-page.tsx', 'src/app/(dashboard)/paper-fixture/page.tsx'],
         ['scripts/browser-fixtures/trade-history-page.tsx', 'src/app/(dashboard)/trade-history-fixture/page.tsx'],
         ['scripts/browser-fixtures/paper-data.ts', 'src/app/(dashboard)/paper-fixture/paper-data.ts'],
+        ['scripts/browser-fixtures/paper-v6-archive-page.tsx', 'src/app/(dashboard)/paper-archive-fixture/page.tsx'],
+        ['scripts/browser-fixtures/paper-v6-archive-data.ts', 'src/app/(dashboard)/paper-archive-fixture/paper-v6-archive-data.ts'],
         ['scripts/browser-fixtures/portable-checkpoint-page.tsx', 'src/app/(dashboard)/portable-fixture/page.tsx'],
         ['tests/probes/fixtures/portable-checkpoint-inspector.json', 'tests/probes/fixtures/portable-checkpoint-inspector.json'],
       ];
@@ -469,7 +471,7 @@ async function main() {
       directory: prepared.directory, owner: prepared.owner, originalConfigReplacedOnlyInOwnedCopy: true,
       snapshotFiles: prepared.counts.files, snapshotBytes: prepared.counts.bytes,
       copiedPublicFixtureRoute: '/paper-fixture',
-      copiedPublicFixtureRoutes: ['/paper-fixture', '/portable-fixture', '/trade-history-fixture'],
+      copiedPublicFixtureRoutes: ['/paper-fixture', '/portable-fixture', '/trade-history-fixture', '/paper-archive-fixture'],
       isolatedCookieHostname: true,
       parentPid: process.pid, nextProcessGroup: next.pid,
       credentials: 'fake only; no cloud authority' };

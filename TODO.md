@@ -2,7 +2,7 @@
 
 ## Active production paper plan — November 17, 2026
 
-Updated **December 9, 2026 MST**. This is the authoritative current order; the
+Updated **December 14, 2026 MST**. This is the authoritative current order; the
 November 17 heading retains its existing link anchor. Earlier dated checkpoints
 are historical and do not override this status.
 
@@ -41,7 +41,10 @@ correctness on the audit host, not a hosted restart or uninterrupted operation.
 precede authorized merges; only `main` deploys to the exact Vercel project.
 Use the existing Supabase project and separate pinned Railway service. PR122's
 implementation and its eight-job acceptance remain historical release evidence;
-PR125 is the most recent previously accepted documentation release. No additional
+PR126 is merged as `a07f9314e104b250086acfa03c966e33741f5367`, with all eight
+required jobs passing on its reviewed head and an identical merged tree. Exact
+Vercel production `dpl_7E6qRokhDMp8US9Lss43qcyjRGgm` and the canonical alias
+passed source verification and four anonymous read-only checks. No additional
 cloud environment, shared credential/profile or account-wide billing change is
 needed. The0.5-vCPU/500,000,000-byte worker and NEVER restart policy remain unchanged.
 
@@ -49,29 +52,39 @@ needed. The0.5-vCPU/500,000,000-byte worker and NEVER restart policy remain unch
 | --- | --- | --- |
 | PAPER-01 | Two-EMA mechanism released; actual first replacement verified | Preserve equal capital,460-pair domain, deterministic mutation and lineage. Empirical strategy edge remains PAPER-07. |
 | PAPER-02 | Full real-original and held-state forensic replay accepted | Prove actual target-quota cold recovery, transport tails and interruption handling; the host audit is not that acceptance. |
-| PAPER-03 | Owner canary and dashboard status repairs accepted within their scope | Verify long-run history/lineage and durable owner access after finite writer expiry; actual browser acceptance remains separate. |
+| PAPER-03 | Owner canary/status repairs accepted; independent owner archive implemented with local native/browser acceptance | Verify exact-source release and real-owner archive access after expiry, then larger history/lineage stress. See the archive contract. |
 | PAPER-04 | Production release/canary accepted; finite run terminal | Fresh credentials and an explicit operating/continuation plan precede any successor deployment or Start. |
 | PAPER-05 | Exact native Stop and byte-headroom policy verified | Measure sustained CPU/RAM/storage/quota/cost and seeded hosted recovery; keep $20/month pilot ceiling. |
 | PAPER-06 | **First full evaluation/replacement and following generation verified** | Second complete generation, indefinite operation and profitability are separate claims. |
 | PAPER-07 | Strategy and execution research open | Equal-budget random/fixed EMA/cash/passive controls, representative data, realistic all-outcome costs, multiple seeds and untouched holdouts. |
-| PAPER-08 | Native closing released; fast continuation unshipped | Reduce/check checkpoint memory, compose source+kernel/tail/held state and prove native key/receipt/operator lifecycle. |
+| PAPER-08 | Native closing released; local source decoder memory repair measured below 500 MB; fast continuation unshipped | Make the reviewed codec portable, compose source+kernel/tail/held state and prove native key/receipt/operator lifecycle. |
+
+**Completed prerequisite — OPS-KEYS-DEC09.** The two dedicated replacement
+provider credentials passed the initial and post-retirement three-request read
+checks. The user confirmed revoking both old application keys. Only the two
+provider variables in the exact Railway service changed, with `replace=false`
+and `skipDeploys=true`; other variables and deployment were unchanged. No matching
+Vercel/local dotenv consumer needed an update, and the separate Helius MCP key
+was unaffected. Revocation is user-confirmed; old-key denial was not separately
+tested. The private handoff and completion receipts remain ignored. This does
+not reopen the expired terminal run or qualify a successor pilot.
 
 **Immediate dependency order:**
 
-1. **OPS-KEYS-DEC09 — Replace affected dedicated provider credentials (P0).**
-   Complete the private user handoff, validate replacements, map only this app's
-   Railway/Vercel/local/MCP consumers, and retire old keys after verified cutover.
-   No key goes in chat, Git, logs or command arguments. The historical exposed DB
-   role is already expired, NOLOGIN and session-free; do not change a shared DB
-   password or public Supabase key. Keep this terminal run closed.
-2. **PAPER-08B — Implement a reviewed low-memory continuation revision (P1).**
-   The source-only native-client candidate peaks at 563,986,432 bytes, exceeding
-   the500,000,000-byte limit. Preserve all frozen research. In a NEW revision,
-   remove redundant full canonical/recapture trees using exact bounded stream
-   comparisons and immutable-byte sharing that preserves distinct object nodes.
-   Retain HMAC/native/alias/semantic/clock/size guards; run differential correctness
-   and fresh actual-native memory measurements before joined/hosted adoption.
-3. **PAPER-08C — Define a sustainable retained-original operating envelope (P1).**
+1. **PAPER-08B — Port and compose the measured low-memory continuation revision (P1).**
+   A new local source-only receiver passes 24 focused checks and a fresh dense
+   native-certificate experiment: 1,831 marks/1,833 original recipes, three actual
+   getter reads, 328,843,264-byte peak and 11.165242-second host decode. The
+   recorded earlier peak was 563,986,432 bytes; these are separate synthetic-clock
+   experiments, not a controlled same-byte performance benchmark. No baseline was
+   subtracted. All frozen research and HMAC/native/alias/semantic/clock/size guards
+   remain intact. The candidate still depends on 85 untracked frozen files;
+   prepare a reviewed source-only portability bundle before CI/export adoption.
+   Then prove joined source/kernel/tail/held state, isolated encoder, steady
+   coexistence and target Linux resource limits. This result does not alter the
+   current recovery admission or original-retention bounds.
+   [Safe derived measurement](supabase/audits/2026-12-14-source-checkpoint-memory.json).
+2. **PAPER-08C — Define a sustainable retained-original operating envelope (P1).**
    A faster checkpoint alone does not change the current full-prefix accounting
    cutoff. Review per-transition growth, complete replay/tail bounds and explicit
    continuation/succession policy. Re-measure the complete worker under target CPU/
@@ -79,18 +92,22 @@ needed. The0.5-vCPU/500,000,000-byte worker and NEVER restart policy remain unch
    A 1-GB diagnostic envelope is an unmeasured option, not a guaranteed $20 total
    or an implicit fix for the 128-MiB prefix bound; no billing/resource change is
    authorized by this research note.
-4. **PAPER-03B — Verify durable owner history beyond writer expiry (P1, parallel).**
-   Preserve bounded authenticated owner reads after a finite writer expires or
-   the current process is replaced. Review an explicit read-only archive path;
-   never revive an expired writer or add a broad service-role fallback. Browser
-   and native owner/history acceptance must accompany any implementation.
-5. **PAPER-04B — Prepare a controlled successor pilot (after1–3).**
+3. **PAPER-03B — Verify durable owner history beyond writer expiry (P1, parallel).**
+   The independent JWT-owner directory/summary/history reader and browser view
+   are implemented. Sixteen native cases and the compiled synthetic browser
+   prove the new scope, expiry independence, exact tags/amounts, lineage,
+   retirement and cancellation behavior. Finish exact-source release, guarded
+   forward migration and real-owner archive acceptance without reviving the
+   expired writer or adding a broad service-role fallback. Broader pagination
+   and lineage stress remain separately scoped.
+   [Archive contract and acceptance](PAPER-OWNER-ARCHIVE-2026-12-14.md).
+4. **PAPER-04B — Prepare a controlled successor pilot (after1–3).**
    Preserve the old terminal run and issue separately reviewed finite authority.
    Pin the same exact Dashboard targets, source/config/CA/rollback and intended
    operating duration. Validate provider credentials and costs before owner Start.
    Hosted seeded/held recovery and measured operating tails precede unattended
    restart or renewal. Recreating unexamined warmup is not the continuity repair.
-6. **DATA-02 — Improve bounded provider diagnostics and contracts (parallel).**
+5. **DATA-02 — Improve bounded provider diagnostics and contracts (parallel).**
    Retain reviewed gateway request IDs, safe HTTP/failure stage and repeated-block
    episodes; distinguish reference age from receipt/retention latency. Review
    missing/nullable Price V3 block references and unknown RPC block times. Preserve
@@ -104,8 +121,8 @@ provider without retroactively relabeling this run. Execution costs, failed outc
 overfitting controls, multiple seeds/holdouts and same-domain random/fixed controls
 remain PAPER-07. Do not add genes before those comparisons justify them.
 
-**Parallel lanes:** key handoff/validation, isolated codec design, archive-read
-preparation, provider-contract research and strategy comparisons can proceed in
+**Parallel lanes:** codec portability/composition, archive-read release and stress,
+provider-contract research and strategy comparisons can proceed in
 separate files. Serialize heavy measurements and consequential releases. All eight
 current CI jobs, native opt-ins, skip rules and shard deadlines remain enforced;
 the four added admission cases preserve all old discovery multiplicities.

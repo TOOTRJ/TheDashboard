@@ -281,6 +281,7 @@ function pageHarness(initial = {}) {
     "@/components/probes/ProbesDashboard": { ProbesDashboard: "Dashboard" },
     "@/components/probes/PaperDashboard": { PaperDashboard: "PaperDashboard" },
     "@/components/probes/PaperV6Dashboard": { PaperV6Dashboard: "PaperV6Dashboard" },
+    "@/components/probes/PaperV6Archive": { PaperV6Archive: "PaperV6Archive" },
     "@/components/probes/ExecutionPolicyNotice": { ExecutionPolicyNotice: "ExecutionPolicyNotice" },
     "@/components/ui/skeleton": { Skeleton: "Skeleton" },
     "@/lib/probes/probes-supabase": {

@@ -1,0 +1,56 @@
+{
+  "format": "dashboard-paper-owner-archive-preparation-v1",
+  "production_applied": false,
+  "native_protocol": 18,
+  "writer_rpc_body_sha256": "68b4e05da3ca906562687318578978d167af8c7ba24df6dff1f9c80156e9d60a",
+  "migration_sha256": "fb438bda5a0c4b220e6602171e5ed69f924483d20b8d9c1c9841bd9e7e1dc44b",
+  "functions": [
+    {
+      "signature": "vn_read._paper_v6_archive_tags(jsonb,integer)",
+      "body_sha256": "3be33ceb4ac5cbd7abd1ae3f9fb8da2c0695d3451d05729c61b38cf87cef603e"
+    },
+    {
+      "signature": "vn_read._paper_v6_archive_unique(json,integer)",
+      "body_sha256": "70d833c497b915243b1d0e28dfb934c8ac9e9f120aa8d3479c6f1358cb447bf1"
+    },
+    {
+      "signature": "vn_read._paper_v6_archive_candidate(bytea,uuid,uuid,uuid,bigint,text)",
+      "body_sha256": "9fb5e4ea180b6bf2f96a484ac80dcf1a9cb778e10dd872e98c2c6a951e2ddde6"
+    },
+    {
+      "signature": "vn_read._paper_v6_archive_boundary(uuid,bigint,text)",
+      "body_sha256": "c016b6fea7e763c54a3bef7b152bbe89e8eaf6d4fe9196b606183708dc3eae35"
+    },
+    {
+      "signature": "vn_read.paper_v6_directory(uuid,uuid,integer,integer)",
+      "body_sha256": "3968e4c2b6c6680d0b92840ecaca5cb0a27692a4698eeba4b3eabbd3e4be89d5"
+    },
+    {
+      "signature": "vn_read.paper_v6_summary(uuid,bigint,text,integer)",
+      "body_sha256": "936f6e2d5efde050c9d6ecef47a373144d305195faec7a7d07aef9740766806c"
+    },
+    {
+      "signature": "vn_read.paper_v6_history(uuid,bigint,text,bigint,integer,integer)",
+      "body_sha256": "e7182eda57d352b2c550942b38b2541ca32b27bb1d3ea453101122af030155e0"
+    }
+  ],
+  "rollback": "revoke-only; retain original journals and private helpers",
+  "superseded_migration_sha256": [
+    "6c27025996fc373a08ec8866d667b844cbc931ce003aef4f65eda2f96c8d01b0",
+    "32b7220aebb381d78031873ce10350532fc380db6f4f2ee89a591b8f116e55fe"
+  ],
+  "security_gates": [
+    "exact trusted vn_read owner and CREATE envelope; no pre-existing new function basenames",
+    "exact owner/definer/volatility/strict/search_path for all seven new functions",
+    "exhaustive expanded ACL equality; unknown inherited default grants roll back the entire migration"
+  ],
+  "rollback_sha256": "9d8575eeda9d46e8b41ddc4926478a576bed52d438ca33cadb4a94dbde4c7b31",
+  "native_acceptance": {
+    "tests": 16,
+    "seconds": 95.342,
+    "result": "passed",
+    "test_source_sha256": "64b02edfd7373e9da7313c1253addedae488ef5741fff469f7e2106490dc3f1f",
+    "receipt_sha256": "8ebb531e2f7dc539308e7dcb74e990e6b3d90492a1eccbd70efc167b453a519b",
+    "owned_cleanup_verified": true
+  }
+}

@@ -48,7 +48,7 @@ function harness(options={}) {
   '@/lib/probes/durable-read-model':durable,'@/lib/probes/paper-v6-api':protocol},
   {process:{env:{}},crypto:{randomUUID:()=>`44444444-4444-4444-8444-${String(++random).padStart(12,'0')}`},
    setTimeout:(fn,ms)=>{timers.set(++timerId,{fn,ms});return timerId;},clearTimeout:id=>timers.delete(id)});
- let props={owner,token:'synthetic-A',apiOverride:api},mountedOwner=owner;
+ let props={owner,token:'synthetic-A',apiOverride:api,includeHistory:options.includeHistory},mountedOwner=owner;
  const nodes=node=>!node||typeof node!=='object'?[]:[node,...[node.props?.children].flat(Infinity).flatMap(nodes)];
  const text=node=>nodes(node).flatMap(n=>[n.props?.children].flat(Infinity).filter(v=>typeof v==='string'||typeof v==='number')).join(' ').replace(/\s+/g,' ').trim();
  function render(){
@@ -185,6 +185,16 @@ test('v6 worker outage disables controls and cleanup cancels polling',async()=>{
  const h=harness();await h.flush();h.failWorker();h.tick();await h.flush();
  assert.equal(h.disabled('Start paper trading'),true);assert.match(h.text(),/Unable to verify worker status/);
  assert.doesNotMatch(h.text(),/private-server-error/);h.dispose();assert.equal(h.timerCount(),0);
+});
+test('separate owner archive mode polls worker status and retains controls without requesting writer history',async()=>{
+ const h=harness({includeHistory:false,historyFails:true});await h.flush();
+ assert.equal(h.calls.filter(call=>call.kind==='history').length,0);
+ assert.match(h.text(),/Refresh worker status/);assert.doesNotMatch(h.text(),/Committed history and assessments|history could not refresh/);
+ h.click('Start paper trading');await h.flush();assert.match(h.text(),/Worker: running/);
+ h.tick();await h.flush();h.click('Stop and retain holdings');await h.flush();
+ assert.match(h.text(),/Worker: stopped/);assert.equal(h.calls.filter(call=>call.kind==='history').length,0);
+ assert.deepEqual(h.calls.filter(call=>['start','stop'].includes(call.kind)).map(call=>call.kind),['start','stop']);
+ h.dispose();assert.equal(h.timerCount(),0);
 });
 test('owner replacement unmounts private retained v6 control state',async()=>{
  const gate=deferred(),h=harness({gate});await h.flush();h.click('Start paper trading');h.changeOwner();
