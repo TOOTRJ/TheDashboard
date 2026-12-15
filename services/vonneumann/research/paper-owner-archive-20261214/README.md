@@ -18,6 +18,31 @@ volatility, strictness, search path and expanded ACL. Unexpected default EXECUTE
 grants cause complete rollback; the migration never repairs shared defaults or
 revokes an unknown role's grants. Existing `vn_relay` USAGE is preserved.
 
+The managed-schema correction requires both session and current role to be
+`postgres`, with schema USAGE before installation. An administrator session that
+merely selects the `postgres` role is refused. If `postgres` lacks effective
+CREATE, it must already be a member of
+`vn_contract_owner` with SET allowed and without inherited owner privileges.
+The transaction captures the exact schema OID, owner and raw ACL, both trusted
+role OIDs/flags/configuration and their relevant membership rows. A fixed
+`SET LOCAL ROLE vn_contract_owner` grants only the missing CREATE bit to
+`postgres`; fixed role restoration makes every reader function owned by
+`postgres`. Before final checks, the same owner revokes only that introduced
+CREATE bit with RESTRICT and restores the `postgres` role again. The original
+schema ACL, effective CREATE state, role/membership metadata and session identity
+must match exactly before COMMIT. A creator that already has effective CREATE
+uses neither temporary GRANT nor REVOKE. No missing USAGE, membership or SET
+capability is repaired. Any failure rolls back the entire transaction, including
+the temporary schema grant; no CREATE permission remains committed.
+
+All seven reader bodies and the guarded revoke-only rollback are unchanged.
+Rollback requires only function ownership, not schema CREATE, and never adjusts
+the existing schema USAGE/CREATE ACL. The corrected source passes all nineteen
+native cases in 93.897 seconds: the original sixteen genuine-window/held cases
+plus three managed non-superuser methods with authority subcases.
+`MANAGED-NATIVE-RECEIPTS.json` records this exact source separately from the
+preserved earlier sixteen-case receipt.
+
 The three entrypoints derive ownership exclusively from `auth.uid()`:
 
 | RPC | Arguments | Result |
@@ -52,7 +77,8 @@ Run the native test with the root-approved locked Python, the existing local
 Docker Unix socket and `DASHBOARD_ISOLATED_POSTGRES_TESTS=1` from
 `services/vonneumann`, selecting `tests.postgres.test_prospective_archive_v6`.
 The existing harness requires an installed immutable PostgreSQL17 image and
-creates one uniquely labelled, socket-only, network-disabled disposable instance.
+creates two uniquely labelled, socket-only, network-disabled disposable instances
+for the genuine-window and managed-role scopes.
 Coordinate this run with memory/native measurements; never run a shared database.
 
 `MANIFEST.json` pins this source revision and every new function body.
@@ -80,5 +106,15 @@ then passed all 16 cases in 95.342 seconds, including those ten hostile scenario
 against the retained genuine native originals. Defaults, existing namespace and
 function catalogue, native originals and canonical writer reads remained intact
 after every rejected migration. The owned fixture closed normally and the
-labelled-container inventory was empty. The manifest pins this hardened source,
-rollback, test source and final preserved receipt.
+labelled-container inventory was empty. The manifest retains that prior source
+identity, test source and final preserved receipt separately from the corrected
+forward source and its separate accepted managed-schema receipt.
+
+The managed fixture starts with a real non-superuser postgres login and no
+effective schema CREATE. It preserves two native control originals at economic
+head0; it does not duplicate the genuine full-window fixture. It proves managed
+installation, owner JWT reads, helper execution and rollback, plus atomic refusal
+for missing USAGE/SET, unexpected default grants after temporary CREATE, and an
+administrator session that merely switches roles. Both exact owned containers
+were removed and their absence verified. No hosted or resource-performance
+acceptance follows from these correctness tests.

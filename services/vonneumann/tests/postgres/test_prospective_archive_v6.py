@@ -413,5 +413,183 @@ class ProspectiveArchiveV6Tests(unittest.TestCase):
         self.assertEqual(self.hostile_regressions['names'], ['defaulted-helper-overload', 'entrypoint-overload'])
 
 
+class ManagedProspectiveArchiveV6Tests(unittest.TestCase):
+    """Actual managed login installation; zero economic head, real control originals.
+
+    The separate owned fixture administrator exists before initdb's OID-10
+    bootstrap role is renamed. Successful migrations connect as the new,
+    genuinely NOSUPERUSER postgres login; an admin SET ROLE is refused below.
+    """
+    ADMIN = 'paper_archive_fixture_admin'
+    WRITER = 'vn_paper_'+'d'*32
+    FUNCTIONS = (
+        '_paper_v6_archive_tags(jsonb,integer)', '_paper_v6_archive_unique(json,integer)',
+        '_paper_v6_archive_candidate(bytea,uuid,uuid,uuid,bigint,text)',
+        '_paper_v6_archive_boundary(uuid,bigint,text)', 'paper_v6_directory(uuid,uuid,integer,integer)',
+        'paper_v6_summary(uuid,bigint,text,integer)', 'paper_v6_history(uuid,bigint,text,bigint,integer,integer)',
+    )
+
+    @classmethod
+    def setUpClass(cls):
+        if os.environ.get(harness.OPT_IN) != '1':
+            raise unittest.SkipTest('Explicit isolated PostgreSQL opt-in required')
+        cls.db = harness.IsolatedPostgres(); cls.addClassCleanup(cls.db.close); cls.db.start()
+        cls.db.sql('CREATE ROLE '+cls.ADMIN+' LOGIN SUPERUSER;')
+        cls.db.sql("ALTER ROLE postgres RENAME TO paper_archive_fixture_bootstrap; "
+            "CREATE ROLE postgres LOGIN NOSUPERUSER CREATEDB CREATEROLE INHERIT REPLICATION BYPASSRLS; "
+            "GRANT CREATE ON DATABASE postgres TO postgres; "
+            "GRANT USAGE ON SCHEMA auth TO postgres; GRANT REFERENCES(id) ON auth.users TO postgres; "
+            "GRANT EXECUTE ON FUNCTION auth.uid() TO postgres; "
+            "GRANT vn_contract_owner TO postgres WITH ADMIN FALSE, INHERIT FALSE, SET TRUE;",
+            role=cls.ADMIN)
+        for filename in ('20261117010000_vonneumann_paper_v6.sql',
+                         '20261118010000_vonneumann_paper_v6_search_path.sql',
+                         '20261130010000_vonneumann_paper_v6_closing.sql'):
+            cls.db.sql((MIGRATIONS/filename).read_text(), timeout=30)
+        cls.db.sql('CREATE SCHEMA vn_read AUTHORIZATION vn_contract_owner; '
+            'SET ROLE vn_contract_owner; REVOKE ALL ON SCHEMA vn_read FROM PUBLIC,anon,service_role; '
+            'GRANT USAGE ON SCHEMA vn_read TO authenticated; GRANT USAGE ON SCHEMA vn_read TO postgres; '
+            'RESET ROLE; CREATE ROLE paper_archive_managed_acl_probe NOLOGIN NOINHERIT;', role=cls.ADMIN)
+        cls.owner, cls.run_id = str(uuid4()), str(uuid4())
+        cls.db.sql('INSERT INTO auth.users VALUES('+literal(cls.owner)+');', role=cls.ADMIN)
+        cls.db.sql(f"CREATE ROLE {cls.WRITER} LOGIN NOINHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE "
+            "NOREPLICATION NOBYPASSRLS CONNECTION LIMIT 2 VALID UNTIL '2099-01-01'; "
+            f"GRANT USAGE ON SCHEMA vn_paper_v6 TO {cls.WRITER}; "
+            f"GRANT EXECUTE ON FUNCTION vn_paper_v6.rpc(text,jsonb) TO {cls.WRITER}; "
+            f"INSERT INTO vn_paper_v6.bindings VALUES('{cls.WRITER}',{literal(cls.owner)},{literal(cls.run_id)},'2099-01-01');")
+        for action in ('start', 'stop'):
+            body = {'owner_id': cls.owner, 'run_id': cls.run_id, 'protocol': 18,
+                    'request_id': str(uuid4()), 'action': action}
+            cls.db.sql("SELECT vn_paper_v6.rpc('control',"+literal(json.dumps(body))+'::jsonb);', role=cls.WRITER)
+        cls.db.sql(f"ALTER ROLE {cls.WRITER} NOLOGIN VALID UNTIL '2000-01-01'; "
+            f"UPDATE vn_paper_v6.bindings SET expires_at='2000-01-01' WHERE login='{cls.WRITER}';")
+        cls.baseline_native = cls.native_snapshot()
+        cls.baseline_schema = cls.schema_snapshot()
+        cls.baseline_roles = cls.role_snapshot()
+        cls.baseline_catalogue = cls.read_catalogue()
+
+    @classmethod
+    def native_snapshot(cls):
+        return ProspectiveArchiveV6Tests.snapshot.__func__(cls)
+
+    @classmethod
+    def read_catalogue(cls):
+        return ProspectiveArchiveV6Tests.read_catalogue.__func__(cls)
+
+    @classmethod
+    def schema_snapshot(cls):
+        return cls.db.scalar("SELECT jsonb_build_object('oid',oid,'owner',nspowner,'acl',nspacl::text,"
+            "'usage',has_schema_privilege('postgres',oid,'USAGE'),'create',has_schema_privilege('postgres',oid,'CREATE')) "
+            "FROM pg_namespace WHERE nspname='vn_read';")
+
+    @classmethod
+    def role_snapshot(cls):
+        return cls.db.scalar("SELECT jsonb_build_object('roles',(SELECT jsonb_agg(to_jsonb(r) ORDER BY oid) "
+            "FROM pg_roles r WHERE rolname IN('postgres','vn_contract_owner',"+literal(cls.WRITER)+")),"
+            "'memberships',(SELECT jsonb_agg(to_jsonb(m) ORDER BY oid) FROM pg_auth_members m "
+            "WHERE roleid='vn_contract_owner'::regrole OR member='postgres'::regrole));")
+
+    def assert_baseline(self):
+        self.assertEqual(self.native_snapshot(), self.baseline_native, 'Native originals, accounting, OIDs or ACLs changed')
+        self.assertEqual(self.schema_snapshot(), self.baseline_schema, 'Managed schema ACL was not exactly restored')
+        self.assertEqual(self.role_snapshot(), self.baseline_roles, 'Installer, owner, writer or membership authority changed')
+
+    def setUp(self):
+        self.addCleanup(self.clean_archive_surface)
+        self.assert_baseline()
+        self.assertEqual(self.read_catalogue(), self.baseline_catalogue)
+        schema = json.loads(self.schema_snapshot())
+        self.assertTrue(schema['usage']); self.assertFalse(schema['create'])
+        self.assertEqual(self.db.scalar("SELECT NOT rolsuper AND NOT pg_has_role('postgres','vn_contract_owner','USAGE') "
+            "AND pg_has_role('postgres','vn_contract_owner','MEMBER') AND pg_has_role('postgres','vn_contract_owner','SET') "
+            "FROM pg_roles WHERE rolname=current_user;"), 't')
+
+    def tearDown(self):
+        self.assert_baseline()
+
+    def clean_archive_surface(self):
+        # Exact fixture-only objects/authority, never a shared database or Docker cleanup.
+        self.db.sql(''.join('DROP FUNCTION IF EXISTS vn_read.'+signature+';' for signature in reversed(self.FUNCTIONS))+
+            'ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA vn_read REVOKE ALL ON FUNCTIONS FROM paper_archive_managed_acl_probe; '
+            'GRANT vn_contract_owner TO postgres WITH ADMIN FALSE, INHERIT FALSE, SET TRUE; '
+            'SET ROLE vn_contract_owner; REVOKE CREATE ON SCHEMA vn_read FROM postgres; '
+            'GRANT USAGE ON SCHEMA vn_read TO postgres; RESET ROLE;', role=self.ADMIN, timeout=20)
+        self.assertEqual(self.read_catalogue(), self.baseline_catalogue)
+        self.assert_baseline()
+
+    def test_managed_install_owner_reads_and_revoke_rollback_preserve_exact_authority(self):
+        # Reproduce the missing CREATE capability independently of the corrected migration.
+        denied = self.db.sql('BEGIN; CREATE FUNCTION vn_read.managed_direct_create_probe() '
+            'RETURNS integer LANGUAGE sql AS $$ SELECT 1 $$; ROLLBACK;', check=False)
+        self.assertNotEqual(denied.returncode, 0); self.assertIn('42501', denied.stderr)
+        self.assertIn('permission denied for schema vn_read', denied.stderr)
+        self.assertEqual(self.read_catalogue(), self.baseline_catalogue)
+        self.db.sql(ARCHIVE.read_text(), timeout=30)
+        self.assert_baseline()
+        result = json.loads(self.db.scalar('SET request.jwt.claim.sub='+literal(self.owner)+'; BEGIN READ ONLY; '
+            "SELECT jsonb_build_object('directory',vn_read.paper_v6_directory(),'summary',vn_read.paper_v6_summary("
+            +literal(self.run_id)+"),'history',vn_read.paper_v6_history("+literal(self.run_id)+',0,NULL)); COMMIT;',
+            role='authenticated'))
+        self.assertEqual([row['run_id'] for row in result['directory']['records']], [self.run_id])
+        for name in ('summary', 'history'):
+            self.assertEqual(result[name]['owner_id'], self.owner)
+            self.assertEqual(result[name]['through_sequence'], '0')
+            self.assertIsNone(result[name]['through_sha256'])
+        self.assertIsNone(result['summary']['projection']); self.assertIsNone(result['summary']['record'])
+        self.assertEqual(result['history']['records'], []); self.assertFalse(result['history']['has_more'])
+        self.assertEqual(self.db.scalar("SELECT vn_read._paper_v6_archive_tags('{\"$integer\":\"1\"}'::jsonb);"), '1')
+        self.assertEqual(self.db.scalar('SELECT count(*) FROM vn_paper_v6.controls;'), '2')
+        self.db.sql((RESEARCH/'rollback.sql').read_text(), timeout=20)
+        refused = self.db.sql('SET request.jwt.claim.sub='+literal(self.owner)+'; SELECT vn_read.paper_v6_summary('
+            +literal(self.run_id)+');', role='authenticated', check=False)
+        self.assertNotEqual(refused.returncode, 0)
+        self.assert_baseline()
+
+    def test_managed_post_create_refusal_rolls_back_functions_and_temporary_grant(self):
+        self.db.sql('ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA vn_read '
+            'GRANT EXECUTE ON FUNCTIONS TO paper_archive_managed_acl_probe;')
+        before = self.read_catalogue()
+        refused = self.db.sql(ARCHIVE.read_text(), check=False, timeout=30)
+        self.assertNotEqual(refused.returncode, 0)
+        # Reaching the final function ACL guard proves CREATE was available
+        # during this transaction, while both the new DDL and grant now vanish.
+        self.assertIn('paper_archive_acl_postcondition_refused', refused.stderr)
+        self.assertEqual(self.read_catalogue(), before)
+        self.assert_baseline()
+
+    def test_managed_preflight_refuses_missing_usage_set_or_session_without_catalogue_changes(self):
+        for name, prepare, restore in (
+            ('schema-usage', 'SET ROLE vn_contract_owner; REVOKE USAGE ON SCHEMA vn_read FROM postgres; RESET ROLE;',
+             'SET ROLE vn_contract_owner; GRANT USAGE ON SCHEMA vn_read TO postgres; RESET ROLE;'),
+            ('owner-set', 'GRANT vn_contract_owner TO postgres WITH SET FALSE;',
+             'GRANT vn_contract_owner TO postgres WITH SET TRUE;'),
+        ):
+            with self.subTest(missing=name):
+                self.db.sql(prepare, role=self.ADMIN)
+                try:
+                    catalogue, native, roles = self.read_catalogue(), self.native_snapshot(), self.role_snapshot()
+                    refused = self.db.sql(ARCHIVE.read_text(), check=False, timeout=30)
+                    self.assertNotEqual(refused.returncode, 0)
+                    self.assertIn('paper_archive_schema_authority_refused', refused.stderr)
+                    self.assertEqual(self.read_catalogue(), catalogue)
+                    self.assertEqual(self.native_snapshot(), native)
+                    self.assertEqual(self.role_snapshot(), roles)
+                finally:
+                    self.db.sql(restore, role=self.ADMIN)
+                self.assert_baseline()
+        with self.subTest(missing='postgres-session'):
+            identity = json.loads(self.db.scalar("SET ROLE postgres; SELECT jsonb_build_object("
+                "'current',current_user,'session',session_user);", role=self.ADMIN))
+            self.assertEqual(identity, {'current': 'postgres', 'session': self.ADMIN})
+            catalogue, native, roles = self.read_catalogue(), self.native_snapshot(), self.role_snapshot()
+            refused = self.db.sql('SET ROLE postgres; '+ARCHIVE.read_text(), role=self.ADMIN, check=False, timeout=30)
+            self.assertNotEqual(refused.returncode, 0)
+            self.assertIn('paper_archive_original_mismatch', refused.stderr)
+            self.assertEqual(self.read_catalogue(), catalogue)
+            self.assertEqual(self.native_snapshot(), native)
+            self.assertEqual(self.role_snapshot(), roles)
+            self.assert_baseline()
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

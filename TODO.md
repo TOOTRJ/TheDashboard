@@ -57,7 +57,7 @@ needed. The0.5-vCPU/500,000,000-byte worker and NEVER restart policy remain unch
 | PAPER-05 | Exact native Stop and byte-headroom policy verified | Measure sustained CPU/RAM/storage/quota/cost and seeded hosted recovery; keep $20/month pilot ceiling. |
 | PAPER-06 | **First full evaluation/replacement and following generation verified** | Second complete generation, indefinite operation and profitability are separate claims. |
 | PAPER-07 | Strategy and execution research open | Equal-budget random/fixed EMA/cash/passive controls, representative data, realistic all-outcome costs, multiple seeds and untouched holdouts. |
-| PAPER-08 | Native closing released; local source decoder memory repair measured below 500 MB; fast continuation unshipped | Make the reviewed codec portable, compose source+kernel/tail/held state and prove native key/receipt/operator lifecycle. |
+| PAPER-08 | Native closing released; local source decoder memory repair measured below 500 MB; portable source-only candidate prepared | Review maintained composition of source+kernel/tail/held state and prove native key/receipt/operator lifecycle; hosted continuation remains unshipped. |
 
 **Completed prerequisite — OPS-KEYS-DEC09.** The two dedicated replacement
 provider credentials passed the initial and post-retirement three-request read
@@ -78,12 +78,17 @@ not reopen the expired terminal run or qualify a successor pilot.
    recorded earlier peak was 563,986,432 bytes; these are separate synthetic-clock
    experiments, not a controlled same-byte performance benchmark. No baseline was
    subtracted. All frozen research and HMAC/native/alias/semantic/clock/size guards
-   remain intact. The candidate still depends on 85 untracked frozen files;
-   prepare a reviewed source-only portability bundle before CI/export adoption.
-   Then prove joined source/kernel/tail/held state, isolated encoder, steady
+   remain intact. A separate portable source-only candidate now passes 24 fresh-copy
+   checks with zero repository reads, repository-test imports or network operations.
+   Its 71-file artifact contains an explicit new reduced manifest and exact
+   maintained import closure; it remains local and outside this release. Artifact
+   size is not RSS, and the prior memory measurement does not validate this newer
+   revision. Resolve its fresh-process class identity in the maintained composition
+   before CI/export adoption. Then prove joined source/kernel/tail/held state, isolated encoder, steady
    coexistence and target Linux resource limits. This result does not alter the
    current recovery admission or original-retention bounds.
-   [Safe derived measurement](supabase/audits/2026-12-14-source-checkpoint-memory.json).
+   [Safe derived measurement](supabase/audits/2026-12-14-source-checkpoint-memory.json) ·
+   [Separate portability summary](supabase/audits/2026-12-14-source-portability.json).
 2. **PAPER-08C — Define a sustainable retained-original operating envelope (P1).**
    A faster checkpoint alone does not change the current full-prefix accounting
    cutoff. Review per-transition growth, complete replay/tail bounds and explicit
@@ -94,7 +99,8 @@ not reopen the expired terminal run or qualify a successor pilot.
    authorized by this research note.
 3. **PAPER-03B — Verify durable owner history beyond writer expiry (P1, parallel).**
    The independent JWT-owner directory/summary/history reader and browser view
-   are implemented. Sixteen native cases and the compiled synthetic browser
+   are implemented. Nineteen native cases, including the actual managed
+   non-superuser installer, and the compiled synthetic browser
    prove the new scope, expiry independence, exact tags/amounts, lineage,
    retirement and cancellation behavior. Finish exact-source release, guarded
    forward migration and real-owner archive acceptance without reviving the

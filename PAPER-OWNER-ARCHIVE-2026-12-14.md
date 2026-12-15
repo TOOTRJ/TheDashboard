@@ -38,6 +38,16 @@ the original writer head/scan, retained rows, accounting, and table/column/funct
 permissions before and after the addition. Writer expiry and NOLOGIN remain
 effective while the separately authenticated owner reads saved history.
 
+Production's `postgres` operator is not a superuser. It already has runtime
+USAGE on `vn_read` and permission to SET the trusted schema-owner role, while
+CREATE is intentionally absent. The managed installer must exercise that exact
+shape. When CREATE is absent, the forward transaction uses the existing owner
+authority to grant it temporarily, creates the seven functions as `postgres`,
+then revokes only that introduced privilege before commit. The original schema
+OID, owner and raw ACL, role attributes and membership records must match exactly
+at the end. Missing USAGE or owner SET authority is a refusal, not a request to
+broaden permanent privileges. An initially present CREATE privilege is preserved.
+
 ## Bounded display contract
 
 The response format is `dashboard-paper-owner-archive-v1`, version 1. Sequences,
@@ -110,6 +120,16 @@ schema-authority and overload scenarios. The guarded rollback was exercised;
 every owned database fixture was closed. Earlier failed attempts and their
 corrections remain in the native receipts rather than being counted as passes.
 
+The managed-schema correction passes the complete **19-case suite in 93.897
+seconds**, with no failures, errors or skips. It reruns those sixteen genuine
+cases and adds three managed non-superuser methods. The additional fixture keeps
+two native control originals at economic head0; it proves actual owner JWT reads,
+private helper execution, revoke-only rollback and exact schema/role/native
+invariance. Missing USAGE/SET, an administrator session switched into `postgres`,
+and a post-CREATE default-ACL refusal all leave no temporary permission or reader
+behind. Both exact owned containers were removed and absence was verified.
+[Current managed receipt](services/vonneumann/research/paper-owner-archive-20261214/MANAGED-NATIVE-RECEIPTS.json).
+
 All **528 frontend tests**, full TypeScript and full ESLint pass; lint retains
 39 existing warnings. The actual compiled synthetic browser passes shortened
 page navigation, selected-run replacement, finalized selection/retirement/fill
@@ -137,3 +157,12 @@ sixteen-case native suite.
 These are local/native/synthetic browser checks; exact-head CI, the forward
 production migration and real-owner Auth/PostgREST/browser acceptance have their
 own release receipts. This document alone does not imply those actions occurred.
+
+The first reviewed head, `f444073d611523b3e9b6f8f841bf0aed95c7e51f`, passed
+all eight CI jobs. Its production installation was refused: the original native
+fixture used a superuser and had missed the managed operator's absent schema
+CREATE permission. Independent readback found no new function or migration-history
+row and unchanged native originals, accounting, bindings and catalogue. That
+attempt and its receipt remain retained. The managed-schema correction requires
+new non-superuser acceptance and a fresh exact-head CI run; the earlier pass does
+not accept the correction.

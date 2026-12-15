@@ -3,7 +3,7 @@
   "production_applied": false,
   "native_protocol": 18,
   "writer_rpc_body_sha256": "68b4e05da3ca906562687318578978d167af8c7ba24df6dff1f9c80156e9d60a",
-  "migration_sha256": "fb438bda5a0c4b220e6602171e5ed69f924483d20b8d9c1c9841bd9e7e1dc44b",
+  "migration_sha256": "e48415a6cee4fc8a1d7012876121c1ecef2862d9698ff7d9dd10f0d4641d0f4e",
   "functions": [
     {
       "signature": "vn_read._paper_v6_archive_tags(jsonb,integer)",
@@ -37,12 +37,16 @@
   "rollback": "revoke-only; retain original journals and private helpers",
   "superseded_migration_sha256": [
     "6c27025996fc373a08ec8866d667b844cbc931ce003aef4f65eda2f96c8d01b0",
-    "32b7220aebb381d78031873ce10350532fc380db6f4f2ee89a591b8f116e55fe"
+    "32b7220aebb381d78031873ce10350532fc380db6f4f2ee89a591b8f116e55fe",
+    "fb438bda5a0c4b220e6602171e5ed69f924483d20b8d9c1c9841bd9e7e1dc44b",
+    "e2abaa636ec9c15600658f42b3ce39fef3dbe8bc7acadcfb8a33adcd03906478"
   ],
   "security_gates": [
     "exact trusted vn_read owner and CREATE envelope; no pre-existing new function basenames",
     "exact owner/definer/volatility/strict/search_path for all seven new functions",
-    "exhaustive expanded ACL equality; unknown inherited default grants roll back the entire migration"
+    "exhaustive expanded ACL equality; unknown inherited default grants roll back the entire migration",
+    "managed postgres requires pre-existing USAGE and trusted non-inherited owner SET; temporary CREATE is revoked in the same transaction with exact schema/role/membership restoration",
+    "initial current_user and session_user must both be postgres; administrator SET ROLE is refused"
   ],
   "rollback_sha256": "9d8575eeda9d46e8b41ddc4926478a576bed52d438ca33cadb4a94dbde4c7b31",
   "native_acceptance": {
@@ -51,6 +55,22 @@
     "result": "passed",
     "test_source_sha256": "64b02edfd7373e9da7313c1253addedae488ef5741fff469f7e2106490dc3f1f",
     "receipt_sha256": "8ebb531e2f7dc539308e7dcb74e990e6b3d90492a1eccbd70efc167b453a519b",
-    "owned_cleanup_verified": true
-  }
+    "owned_cleanup_verified": true,
+    "migration_sha256": "fb438bda5a0c4b220e6602171e5ed69f924483d20b8d9c1c9841bd9e7e1dc44b",
+    "scope": "prior hardened revision; does not validate managed-schema correction"
+  },
+  "managed_schema_acceptance": {
+    "result": "passed",
+    "source_sha256": "e48415a6cee4fc8a1d7012876121c1ecef2862d9698ff7d9dd10f0d4641d0f4e",
+    "tests": 19,
+    "seconds": 93.897,
+    "test_source_sha256": "cbc4c7e21763093bd8613e5c0f8141a39c07e327c841ea1e14da50ab6736903e",
+    "receipt": "MANAGED-NATIVE-RECEIPTS.json",
+    "receipt_sha256": "a6cedabeee79926a9403c9c4e1c555104342e945060ee94fbba6ec4b904dc3ab",
+    "owned_cleanup_verified": true,
+    "function_bodies_unchanged": true,
+    "rollback_unchanged": true,
+    "scope": "16 genuine-window/held cases plus 3 managed non-superuser methods including authority subcases; managed extra fixture has head0 and two native controls"
+  },
+  "current_native_acceptance": "managed_schema_acceptance"
 }

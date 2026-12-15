@@ -6,15 +6,24 @@
 -- Apply only after exact Dashboard target verification and offline acceptance.
 BEGIN;
 SET LOCAL search_path=pg_catalog,pg_temp;
-CREATE TEMPORARY TABLE paper_archive_original(oid oid,acl aclitem[]) ON COMMIT DROP;
+CREATE TEMPORARY TABLE paper_archive_original(oid oid,acl aclitem[],schema_oid oid,schema_owner oid,
+ schema_acl aclitem[],temporary_create boolean,session_role name,roles jsonb,memberships jsonb) ON COMMIT DROP;
 DO $guard$
-DECLARE p pg_proc%ROWTYPE; namespace pg_namespace%ROWTYPE; principal record;
+DECLARE p pg_proc%ROWTYPE; namespace pg_namespace%ROWTYPE; principal record; roles jsonb; memberships jsonb;
 BEGIN
  SELECT * INTO STRICT namespace FROM pg_namespace WHERE nspname='vn_read';
  IF namespace.nspowner<>'vn_contract_owner'::regrole
   OR EXISTS(SELECT 1 FROM aclexplode(coalesce(namespace.nspacl,acldefault('n',namespace.nspowner))) AS a
    WHERE a.privilege_type='CREATE' AND (a.grantee NOT IN(namespace.nspowner,'postgres'::regrole::oid)
     OR a.grantor NOT IN(namespace.nspowner,'postgres'::regrole::oid))) THEN
+  RAISE EXCEPTION 'paper_archive_schema_authority_refused'; END IF;
+ -- Managed postgres has schema USAGE but does not inherit the trusted owner's
+ -- CREATE right. Never add USAGE or a role membership to repair that context.
+ IF NOT has_schema_privilege('postgres',namespace.oid,'USAGE')
+  OR (NOT has_schema_privilege('postgres',namespace.oid,'CREATE') AND (
+   NOT pg_has_role('postgres',namespace.nspowner,'MEMBER')
+   OR pg_has_role('postgres',namespace.nspowner,'USAGE')
+   OR NOT pg_has_role('postgres',namespace.nspowner,'SET'))) THEN
   RAISE EXCEPTION 'paper_archive_schema_authority_refused'; END IF;
  FOR principal IN SELECT oid FROM pg_roles WHERE rolname IN('anon','authenticated','service_role') LOOP
   IF has_schema_privilege(principal.oid,namespace.oid,'CREATE')
@@ -29,13 +38,44 @@ BEGIN
   'paper_v6_directory','paper_v6_summary','paper_v6_history')) THEN
   RAISE EXCEPTION 'paper_archive_name_collision_refused'; END IF;
  SELECT * INTO STRICT p FROM pg_proc WHERE oid='vn_paper_v6.rpc(text,jsonb)'::regprocedure;
- IF current_user<>'postgres' OR to_regnamespace('vn_read') IS NULL
+ IF current_user<>'postgres' OR session_user<>'postgres' OR to_regnamespace('vn_read') IS NULL
   OR p.proowner<>'postgres'::regrole OR NOT p.prosecdef
   OR p.proconfig IS DISTINCT FROM ARRAY['search_path=pg_catalog, pg_temp']::text[]
   OR encode(sha256(convert_to(p.prosrc,'UTF8')),'hex')<>'68b4e05da3ca906562687318578978d167af8c7ba24df6dff1f9c80156e9d60a' THEN
   RAISE EXCEPTION 'paper_archive_original_mismatch'; END IF;
- INSERT INTO pg_temp.paper_archive_original VALUES(p.oid,p.proacl);
+ SELECT jsonb_agg(jsonb_build_array(r.oid::text,r.rolname,r.rolsuper,r.rolinherit,r.rolcreaterole,r.rolcreatedb,
+  r.rolcanlogin,r.rolreplication,r.rolbypassrls,r.rolconnlimit,r.rolvaliduntil::text,r.rolconfig) ORDER BY r.oid)
+  INTO roles FROM pg_roles AS r WHERE r.oid IN(namespace.nspowner,'postgres'::regrole::oid);
+ SELECT coalesce(jsonb_agg(jsonb_build_array(m.roleid::text,m.member::text,m.grantor::text,
+  m.admin_option,m.inherit_option,m.set_option) ORDER BY m.roleid,m.member,m.grantor),'[]'::jsonb)
+  INTO memberships FROM pg_auth_members AS m
+  WHERE m.roleid IN(namespace.nspowner,'postgres'::regrole::oid) OR m.member IN(namespace.nspowner,'postgres'::regrole::oid);
+ INSERT INTO pg_temp.paper_archive_original VALUES(p.oid,p.proacl,namespace.oid,namespace.nspowner,
+  namespace.nspacl,NOT has_schema_privilege('postgres',namespace.oid,'CREATE'),session_user::name,roles,memberships);
 END $guard$;
+
+-- Grant only the missing CREATE bit under the existing trusted SET capability.
+-- These fixed role switches do not change session_user, memberships or defaults.
+-- The catalog change remains uncommitted and is removed before final checks.
+DO $schema_create$
+DECLARE original pg_temp.paper_archive_original%ROWTYPE; namespace pg_namespace%ROWTYPE;
+BEGIN
+ SELECT * INTO STRICT original FROM pg_temp.paper_archive_original;
+ SELECT * INTO STRICT namespace FROM pg_namespace WHERE oid=original.schema_oid;
+ IF current_user<>'postgres' OR session_user::name IS DISTINCT FROM original.session_role
+  OR namespace.nspname<>'vn_read' OR namespace.nspowner<>original.schema_owner
+  OR namespace.nspacl IS DISTINCT FROM original.schema_acl THEN
+  RAISE EXCEPTION 'paper_archive_schema_original_refused'; END IF;
+ IF original.temporary_create THEN
+  IF has_schema_privilege('postgres',original.schema_oid,'CREATE') THEN
+   RAISE EXCEPTION 'paper_archive_schema_original_refused'; END IF;
+  EXECUTE 'SET LOCAL ROLE vn_contract_owner';
+  EXECUTE 'GRANT CREATE ON SCHEMA vn_read TO postgres';
+  EXECUTE 'SET LOCAL ROLE postgres';
+ END IF;
+ IF current_user<>'postgres' OR NOT has_schema_privilege('postgres',original.schema_oid,'CREATE') THEN
+  RAISE EXCEPTION 'paper_archive_schema_create_refused'; END IF;
+END $schema_create$;
 
 -- Private structural validator. Values remain tagged exactly as in numeric_wire;
 -- in particular no binary64-to-decimal cast changes an assessment or genome.
@@ -259,17 +299,46 @@ BEGIN
 END $f$;
 
 -- All helpers remain private. Only three curated, SELECT-only entrypoints are
--- callable by a verified Auth user. No raw table/column/schema privilege changes.
+-- callable by a verified Auth user. No raw table/column or permanent schema privilege changes.
 REVOKE ALL ON FUNCTION vn_read._paper_v6_archive_tags(jsonb,integer),vn_read._paper_v6_archive_unique(json,integer),
  vn_read._paper_v6_archive_candidate(bytea,uuid,uuid,uuid,bigint,text),vn_read._paper_v6_archive_boundary(uuid,bigint,text),
  vn_read.paper_v6_directory(uuid,uuid,integer,integer),vn_read.paper_v6_summary(uuid,bigint,text,integer),
  vn_read.paper_v6_history(uuid,bigint,text,bigint,integer,integer) FROM PUBLIC,anon,authenticated,service_role;
 GRANT EXECUTE ON FUNCTION vn_read.paper_v6_directory(uuid,uuid,integer,integer),vn_read.paper_v6_summary(uuid,bigint,text,integer),
  vn_read.paper_v6_history(uuid,bigint,text,bigint,integer,integer) TO authenticated;
-DO $post$
-DECLARE p pg_proc%ROWTYPE; original pg_temp.paper_archive_original%ROWTYPE; item record; actual_acl jsonb; expected_acl jsonb;
+DO $schema_restore$
+DECLARE original pg_temp.paper_archive_original%ROWTYPE;
 BEGIN
  SELECT * INTO STRICT original FROM pg_temp.paper_archive_original;
+ IF current_user<>'postgres' OR session_user::name IS DISTINCT FROM original.session_role THEN
+  RAISE EXCEPTION 'paper_archive_schema_original_refused'; END IF;
+ IF original.temporary_create THEN
+  EXECUTE 'SET LOCAL ROLE vn_contract_owner';
+  EXECUTE 'REVOKE CREATE ON SCHEMA vn_read FROM postgres RESTRICT';
+  EXECUTE 'SET LOCAL ROLE postgres';
+ END IF;
+END $schema_restore$;
+DO $post$
+DECLARE p pg_proc%ROWTYPE; original pg_temp.paper_archive_original%ROWTYPE; namespace pg_namespace%ROWTYPE;
+ item record; actual_acl jsonb; expected_acl jsonb; roles jsonb; memberships jsonb;
+BEGIN
+ SELECT * INTO STRICT original FROM pg_temp.paper_archive_original;
+ SELECT * INTO STRICT namespace FROM pg_namespace WHERE nspname='vn_read';
+ IF current_user<>'postgres' OR session_user::name IS DISTINCT FROM original.session_role
+  OR namespace.oid<>original.schema_oid OR namespace.nspowner<>original.schema_owner
+  OR namespace.nspacl IS DISTINCT FROM original.schema_acl
+  OR NOT has_schema_privilege('postgres',namespace.oid,'USAGE')
+  OR has_schema_privilege('postgres',namespace.oid,'CREATE') IS DISTINCT FROM (NOT original.temporary_create) THEN
+  RAISE EXCEPTION 'paper_archive_schema_postcondition_refused'; END IF;
+ SELECT jsonb_agg(jsonb_build_array(r.oid::text,r.rolname,r.rolsuper,r.rolinherit,r.rolcreaterole,r.rolcreatedb,
+  r.rolcanlogin,r.rolreplication,r.rolbypassrls,r.rolconnlimit,r.rolvaliduntil::text,r.rolconfig) ORDER BY r.oid)
+  INTO roles FROM pg_roles AS r WHERE r.oid IN(original.schema_owner,'postgres'::regrole::oid);
+ SELECT coalesce(jsonb_agg(jsonb_build_array(m.roleid::text,m.member::text,m.grantor::text,
+  m.admin_option,m.inherit_option,m.set_option) ORDER BY m.roleid,m.member,m.grantor),'[]'::jsonb)
+  INTO memberships FROM pg_auth_members AS m
+  WHERE m.roleid IN(original.schema_owner,'postgres'::regrole::oid) OR m.member IN(original.schema_owner,'postgres'::regrole::oid);
+ IF roles IS DISTINCT FROM original.roles OR memberships IS DISTINCT FROM original.memberships THEN
+  RAISE EXCEPTION 'paper_archive_role_postcondition_refused'; END IF;
  SELECT * INTO STRICT p FROM pg_proc WHERE oid='vn_paper_v6.rpc(text,jsonb)'::regprocedure;
  IF p.oid<>original.oid OR p.proacl IS DISTINCT FROM original.acl OR p.proowner<>'postgres'::regrole OR NOT p.prosecdef
   OR p.proconfig IS DISTINCT FROM ARRAY['search_path=pg_catalog, pg_temp']::text[]

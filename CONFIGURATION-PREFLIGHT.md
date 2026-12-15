@@ -33,6 +33,32 @@ writer RPC or reviving that run, alongside an isolated low-memory checkpoint
 revision. New code, native tests, migration/rollback and release acceptance must
 be recorded separately before those additions are called released.
 
+The first archive head `f444073d611523b3e9b6f8f841bf0aed95c7e51f` passed all
+eight jobs in run `49435550962`. Its production migration did not install any
+function or history row; independent readback matched the original native
+records, accounting, bindings and catalogue. The managed `postgres` actor is
+not a superuser and has schema USAGE but no CREATE, with existing non-inherited
+SET access to `vn_contract_owner`. The initial superuser fixture had missed that
+permission boundary. The corrected installer must use a transaction-only CREATE
+grant and restore the exact original namespace and role metadata. The failed
+attempt stays retained; corrected native tests, a new reviewed head and fresh CI
+must precede a separately pinned production submission. No merge or worker
+change follows from the earlier CI pass.
+
+The final corrected source passes all nineteen native cases in 93.897 seconds,
+including the unchanged sixteen genuine-window/held cases and three actual
+non-superuser installer methods. Exact container cleanup passed. The managed
+cases cover success/read/rollback, failure after temporary CREATE, missing
+USAGE/SET and an administrator session that only switches into `postgres`.
+The seven reader bodies and revoke-only rollback remain unchanged. The new
+reviewed head still requires its own eight-job CI and production receipts.
+
+The separate source-only portability candidate passes 24 fresh-copy checks with
+zero repository reads or network operations. It is local and unshipped, with no
+new native/dense/hosted measurement. Its artifact size must not be reported as
+RSS or as joined worker recovery acceptance.
+[Derived portability summary](supabase/audits/2026-12-14-source-portability.json).
+
 ## December 9 verified production targets and terminal-pilot review
 
 Fresh read-only checks verify exactly GitHub `TOOTRJ/TheDashboard`/1141090963,
@@ -5361,7 +5387,7 @@ The `codex/dashboard-five-priorities` implementation contains:
   [Report](FIVE-PRIORITIES-RESEARCH-2026-10-12.md).
 - Original-v2 guarded native laboratory atomic journal, original receipt/replay,
   thirteen pins, history/events/projections and owner-scoped exact readback.
-  Final all-history clock suite passes24 actual SQL cases, zero skips,75.576s;
+  Final all-history clock suite passes 24 actual SQL cases, zero skips,75.576s;
   additional bounded projection-header SQL regression passes1 case,2.754s.
   Native min/max clock admission includes every supplied history receipt.
   The frozen genuine-bar positive probe passes664.320501s across real04:00→04:15
@@ -5514,7 +5540,7 @@ deadlines; ten existing sharding cases pass0.006s. Native restoration choreograp
 is repaired with the original five-second rule unchanged: prior load before
 fresh capture, actual current-head/oracle snapshot before one original decision,
 then delayed immutable full/compact equivalence with no later submission. A
-three-case revision passes24.439s; final affected representation/reporting case
+three-case revision passes 24.439s; final affected representation/reporting case
 passes17.695s. Stored native guard intervals are1.646198s and2.895655s after the
 unchanged original fractional receipt. True receipt→integral action delay is
 0.483848s; host action-stage intervals are separately labeled. Earlier expiry,

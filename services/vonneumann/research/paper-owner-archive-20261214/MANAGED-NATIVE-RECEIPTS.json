@@ -1,0 +1,85 @@
+{
+  "format": "dashboard-managed-owner-archive-native-derived-v1",
+  "scope": "isolated native acceptance; production operator acceptance is separate",
+  "migration_sha256": "e48415a6cee4fc8a1d7012876121c1ecef2862d9698ff7d9dd10f0d4641d0f4e",
+  "test_source_sha256": "cbc4c7e21763093bd8613e5c0f8141a39c07e327c841ea1e14da50ab6736903e",
+  "reader_bodies_unchanged": true,
+  "rollback_sha256": "9d8575eeda9d46e8b41ddc4926478a576bed52d438ca33cadb4a94dbde4c7b31",
+  "tests": 19,
+  "passed": 19,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "seconds": 93.897,
+  "original_16_case_ast_unchanged": true,
+  "managed_additional_methods": 3,
+  "managed_fixture_economic_entries": 0,
+  "managed_fixture_real_control_originals": 2,
+  "prior_16_genuine_window_held_cases_rerun": true,
+  "managed_operator": {
+    "current_user": "postgres",
+    "session_user": "postgres",
+    "superuser": false,
+    "schema_usage": true,
+    "schema_create": false,
+    "owner_inherited": false,
+    "owner_set": true
+  },
+  "acceptance": [
+    "direct CREATE denied42501 before correction",
+    "actual managed install, JWT owner directory/summary/history and private numeric helper",
+    "revoke-only rollback closes API and preserves originals",
+    "unexpected default EXECUTE grant causes whole-transaction rollback after temporary CREATE",
+    "missing USAGE and missing SET refuse without repair",
+    "administrator session SET ROLE postgres refuses before grant or reader DDL",
+    "exact schema OID/owner/raw ACL, trusted role/membership and native writer/original metadata unchanged"
+  ],
+  "container_profile": {
+    "postgres": "17.6",
+    "containers": 2,
+    "network": "none",
+    "published_ports": 0,
+    "cpus_each": 1,
+    "memory_bytes_each": 536870912,
+    "exact_owned_cleanup_verified": true
+  },
+  "production_requests": 0,
+  "prior_trials": [
+    {
+      "migration_sha256": "e2abaa636ec9c15600658f42b3ce39fef3dbe8bc7acadcfb8a33adcd03906478",
+      "tests": 3,
+      "passed": 3,
+      "seconds": 3.834
+    },
+    {
+      "migration_sha256": "e2abaa636ec9c15600658f42b3ce39fef3dbe8bc7acadcfb8a33adcd03906478",
+      "tests": 19,
+      "passed": 19,
+      "seconds": 93.412
+    }
+  ],
+  "private_final_receipt_sha256": "76f5418cf6e58760f39fe9128a526e483d75b32871844a325afdcc92cee9ac2a",
+  "private_final_cleanup_receipt_sha256": "930026c778fb6ccc7b83693e2f81412bc9887196f186a23588c50911eb5dd2a2",
+  "discovery_partition": {
+    "baseline_head": "f444073d611523b3e9b6f8f841bf0aed95c7e51f",
+    "new_methods": 3,
+    "old_multiplicities_and_skip_annotations_preserved": true,
+    "ordinary_occurrences": 3071,
+    "ordinary_shards": [
+      1247,
+      1764,
+      60
+    ],
+    "native_occurrences": 783,
+    "native_shards": [
+      107,
+      132,
+      244,
+      300
+    ],
+    "new_native_sql_shard": 4,
+    "existing_repeated_occurrences_preserved": 54,
+    "runner_and_workflow_unchanged": true,
+    "receipt_sha256": "24b679ad58a8690dca87112b60c0dcebc332a411d9dd52fe2218c27fc2015387"
+  }
+}

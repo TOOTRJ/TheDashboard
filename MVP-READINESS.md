@@ -2,7 +2,7 @@
 
 ## December 14: archive implementation and measured decoder repair
 
-The independent JWT-owner archive implementation passes 16 native cases and the
+The independent JWT-owner archive implementation passes 19 native cases and the
 compiled synthetic browser flow; all 528 frontend tests, TypeScript and lint pass.
 It reads committed history after writer expiry without worker recovery or writer
 authority. The reviewed forward migration and exact production owner/browser
@@ -13,14 +13,17 @@ certificate experiment with a 328,843,264-byte fresh-process peak, below the
 500,000,000-byte comparison target. It restored 1,831 marks/1,833 recipes through
 three real fixture getters without a prefix oracle. The earlier recorded peak
 was 563,986,432 bytes; these are separate synthetic-clock experiments. The
-candidate is unshipped and depends on preserved local research. Portability,
+candidate is unshipped and depends on preserved local research. The separate
+portable source-only candidate passes 24 fresh-copy checks with no repository
+reads or network calls; it has no dense/native measurement of its own.
+Maintained composition,
 joined source/kernel/tail/held recovery, isolated encoder and steady coexistence,
 real Linux quota/TLS and unattended operation remain open.
 [Safe derived measurement](supabase/audits/2026-12-14-source-checkpoint-memory.json).
 
 Dedicated provider replacement and user-confirmed old-key retirement are complete.
 The current expired terminal run stays closed. The next operating dependencies
-are codec portability/composition and an explicit sustainable original-retention
+are maintained checkpoint composition and an explicit sustainable original-retention
 envelope, followed by target-host seeded/held recovery and a controlled successor.
 The memory result does not change the existing 128-MiB full-prefix admission
 cutoff. [Current ordered TODO](TODO.md#active-production-paper-plan--november-17-2026).
