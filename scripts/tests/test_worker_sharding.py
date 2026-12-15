@@ -39,11 +39,12 @@ class WorkerShardingTests(unittest.TestCase):
         self.assertEqual(worker.CHILD_DEADLINES['postgres'], 2400)
 
     def test_sql_rebalance_preserves_actual_discovery_and_changes_only_two_whole_modules(self):
-        moved = {'tests.postgres.test_allocation_control_v3': 3,
-                 'tests.postgres.test_numeric_wire': 4}
+        moved = {'tests.postgres.test_optimizer_transition': 1,
+                 'tests.postgres.test_read_projections': 4}
+        previous_assignments = {'tests.postgres.test_optimizer_transition': 3,
+                                'tests.postgres.test_read_projections': 2}
         original = tuple(worker.flatten_tests(worker.discover_suite('postgres')))
-        previous_hints = {**worker.POSTGRES_HEAVY_MODULE_SHARDS,
-                          **{module: 1 for module in moved}}
+        previous_hints = {**worker.POSTGRES_HEAVY_MODULE_SHARDS, **previous_assignments}
         with patch.object(worker, 'POSTGRES_HEAVY_MODULE_SHARDS', previous_hints):
             before_tests, before_shards, before_coverage = worker.partition_suite(
                 unittest.TestSuite(original), 'postgres')
@@ -69,7 +70,7 @@ class WorkerShardingTests(unittest.TestCase):
             with self.subTest(index=index, identity=test.id()):
                 self.assertEqual(after_by_index[index], moved.get(module, before_by_index[index]))
                 if module in moved:
-                    self.assertEqual(before_by_index[index], 1)
+                    self.assertEqual(before_by_index[index], previous_assignments[module])
         for shard, indices in after_shards.items():
             self.assertEqual(indices, tuple(index for index in range(len(original))
                                            if after_by_index[index] == shard))
@@ -79,7 +80,7 @@ class WorkerShardingTests(unittest.TestCase):
                             ('reviewed/' + test.__class__.__module__ + '.py', '0' * 64))
 
     def test_deterministic_exhaustive_partition_preserves_alias_occurrences_and_order(self):
-        one = cases('tests.test_provider_ga_components')
+        one = cases('tests.test_prospective_service_v18')
         two = cases('tests.test_portable_ga_model')
         new = cases('tests.test_future_added_module')
         third = cases('tests.test_source_admission_v3')
@@ -104,12 +105,12 @@ class WorkerShardingTests(unittest.TestCase):
     def test_only_model_and_source_move_to_third_shard_with_original_alias_fixture_segments(self):
         model_name = 'tests.test_prospective_ga_v3_model'
         source_name = 'tests.test_source_admission_v3'
-        provider_name = 'tests.test_provider_ga_components'
+        service_name = 'tests.test_prospective_service_v18'
         portable_name = 'tests.test_portable_ga_model'
         self.assertEqual(worker.module_shard(model_name), 3)
         self.assertEqual(worker.module_shard(source_name), 3)
         events = []
-        modules = [ModuleType(name) for name in (model_name, source_name, provider_name, portable_name)]
+        modules = [ModuleType(name) for name in (model_name, source_name, service_name, portable_name)]
         by_module = []
         for module in modules:
             label = module.__name__
@@ -123,8 +124,8 @@ class WorkerShardingTests(unittest.TestCase):
                 'test_last': lambda self, label=label: events.append((label, 'last')),
             })
             by_module.append((cls('test_first'), cls('test_last')))
-        model, source, provider, portable = by_module
-        original = (model[0], source[0], provider[0], model[1], model[0], portable[0], source[1], source[0])
+        model, source, service, portable = by_module
+        original = (model[0], source[0], service[0], model[1], model[0], portable[0], source[1], source[0])
         with self.source_fixture():
             tests, shards, coverage = worker.partition_offline(unittest.TestSuite(original))
         self.assertEqual(shards, {1: (2,), 2: (5,), 3: (0, 1, 3, 4, 6, 7)})
@@ -136,7 +137,7 @@ class WorkerShardingTests(unittest.TestCase):
             baseline = unittest.TextTestRunner(stream=io.StringIO()).run(unittest.TestSuite(original))
             self.assertTrue(baseline.wasSuccessful())
             original_events = tuple(events)
-            for shard, selected_modules in ((1, {provider_name}), (2, {portable_name}),
+            for shard, selected_modules in ((1, {service_name}), (2, {portable_name}),
                                             (3, {model_name, source_name})):
                 events.clear()
                 result = unittest.TextTestRunner(stream=io.StringIO()).run(worker.selected_suite(tests, shards[shard]))
@@ -153,7 +154,7 @@ class WorkerShardingTests(unittest.TestCase):
             'tests.test_prospective_ga_v3_model': 3,
             'tests.test_source_admission_v3': 3,
             'tests.test_prospective_service_v18': 1,
-            'tests.test_provider_ga_components': 1,
+            'tests.test_provider_ga_components': 3,
             'tests.test_portable_ga_model': 2,
             'tests.test_ga_active_model': 2,
             'tests.test_partitioned_checkpoint': 2,
@@ -170,12 +171,12 @@ class WorkerShardingTests(unittest.TestCase):
             with self.subTest(module=module):
                 self.assertEqual(worker.module_shard(module), expected)
                 self.assertIn(worker.module_shard(module), (1, 2))
-        # The service module moves cohesively; the real discovered case multiset
+        # The provider module moves cohesively; the real discovered case multiset
         # and every unrelated assignment remain exactly the previous partition.
-        moved = 'tests.test_prospective_service_v18'
+        moved = 'tests.test_provider_ga_components'
         original = tuple(worker.flatten_tests(worker.discover_suite('offline')))
         with patch.object(worker, 'HEAVY_MODULE_SHARDS',
-                          {key: value for key, value in worker.HEAVY_MODULE_SHARDS.items() if key != moved}):
+                          {**worker.HEAVY_MODULE_SHARDS, moved: 1}):
             before_tests, before_shards, _ = worker.partition_offline(unittest.TestSuite(original))
         after_tests, after_shards, _ = worker.partition_offline(unittest.TestSuite(original))
         self.assertEqual(before_tests, after_tests)
@@ -191,14 +192,14 @@ class WorkerShardingTests(unittest.TestCase):
                              original_ids)
         for index, test in enumerate(original):
             if test.__class__.__module__ == moved:
-                self.assertEqual((before_by_index[index], after_by_index[index]), (2, 1))
+                self.assertEqual((before_by_index[index], after_by_index[index]), (1, 3))
             else:
                 self.assertEqual(after_by_index[index], before_by_index[index])
         self.assertEqual(worker.OFFLINE_SHARDS, (1, 2, 3))
         self.assertEqual(worker.CHILD_DEADLINES['offline'], 1500)
 
     def test_partition_rejects_omissions_duplicates_invented_members_split_modules_and_reordering(self):
-        tests = (cases('tests.test_provider_ga_components') + cases('tests.test_portable_ga_model')
+        tests = (cases('tests.test_prospective_service_v18') + cases('tests.test_portable_ga_model')
                  + cases('tests.test_prospective_ga_v3_model'))
         valid = {1: (0, 1), 2: (2, 3), 3: (4, 5)}
         worker.validate_partition(tests, valid)
@@ -212,7 +213,7 @@ class WorkerShardingTests(unittest.TestCase):
                 worker.validate_partition(tests, shards)
 
     def test_source_or_case_change_changes_coverage_fingerprint(self):
-        original = (cases('tests.test_provider_ga_components') + cases('tests.test_portable_ga_model')
+        original = (cases('tests.test_prospective_service_v18') + cases('tests.test_portable_ga_model')
                     + cases('tests.test_source_admission_v3'))
         with self.source_fixture():
             first = worker.partition_offline(unittest.TestSuite(original))[2]
@@ -324,7 +325,7 @@ class WorkerShardingTests(unittest.TestCase):
 
     def test_four_required_shards_cover_every_original_postgres_occurrence(self):
         modules = ('tests.postgres.test_assessment_transition', 'tests.postgres.test_causal_risk',
-                   'tests.postgres.test_optimizer_transition', 'tests.postgres.test_portable_period_mutation')
+                   'tests.postgres.test_allocation_control_v3', 'tests.postgres.test_portable_period_mutation')
         original = [test for module in modules for test in cases(module)]
         original.extend((original[0], original[2]))
         with self.source_fixture():

@@ -130,8 +130,9 @@ remain PAPER-07. Do not add genes before those comparisons justify them.
 **Parallel lanes:** codec portability/composition, archive-read release and stress,
 provider-contract research and strategy comparisons can proceed in
 separate files. Serialize heavy measurements and consequential releases. All eight
-current CI jobs, native opt-ins, skip rules and shard deadlines remain enforced;
-the four added admission cases preserve all old discovery multiplicities.
+current CI jobs, native opt-ins, skip rules and shard deadlines remain enforced.
+The measured whole-module rebalance preserves all discovery multiplicities and
+fixture boundaries; its new source still requires a complete eight-job pass.
 
 **Live trading follows paper operating acceptance:** dedicate custody and risk
 limits, validate token-atomic unsigned orders, reconcile uncertain submissions

@@ -72,5 +72,11 @@
     "rollback_unchanged": true,
     "scope": "16 genuine-window/held cases plus 3 managed non-superuser methods including authority subcases; managed extra fixture has head0 and two native controls"
   },
-  "current_native_acceptance": "managed_schema_acceptance"
+  "current_native_acceptance": "managed_schema_acceptance",
+  "ci_balance_preparation": {
+    "receipt": "CI-BALANCE-RECEIPT.json",
+    "receipt_sha256": "1fa30b8d7ce6681393a687542428d86b3af11d0df8eefcf6cab06aa117d626fe",
+    "scope": "three whole-module anchors only; cases, aliases, limits and all eight jobs retained",
+    "final_exact_head_acceptance_pending": true
+  }
 }

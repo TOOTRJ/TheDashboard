@@ -21,8 +21,8 @@ SUPPORTED_PYTHON = (3, 12, 14)
 CHILD_DEADLINES = {"offline": 1500, "postgres": 2400}
 # The hosted log's large gaps include the NEXT module's class setup. Keep the
 # 32-window provider traces opposite portable three-seed/four-window traces.
-# Preserve the existing two-way SHA-256 fallback for every other module. Only
-# the two explicitly anchored model/source modules move to the new third shard.
+# Preserve the existing two-way SHA-256 fallback for every unanchored module.
+# Explicit heavy-module anchors move complete source/fixture segments together.
 OFFLINE_SHARDS = (1, 2, 3)
 OFFLINE_FALLBACK_SHARD_COUNT = 2
 POSTGRES_SHARDS = (1, 2, 3, 4)
@@ -38,7 +38,11 @@ HEAVY_MODULE_SHARDS = {
     # including setup). Move this whole defining module to ordinary1; retain
     # every case, alias segment and deadline. The next hosted run must pass.
     "tests.test_prospective_service_v18": 1,
-    "tests.test_provider_ga_components": 1,
+    # Run 49443226275 exhausted 1500s during this module's finite 32-window
+    # class setup after service18 completed. Shard 3's 60 cases took 525s.
+    # Move all 15 provider cases there; keep portableGA opposite on shard 2,
+    # every original fixture/window/repetition and both child deadlines intact.
+    "tests.test_provider_ga_components": 3,
     "tests.test_portable_ga_model": 2,
     "tests.test_ga_active_model": 2,
     "tests.test_partitioned_checkpoint": 2,
@@ -72,9 +76,13 @@ POSTGRES_HEAVY_MODULE_SHARDS = {
     "tests.postgres.test_lifecycle_adversarial": 2,
     "tests.postgres.test_lifecycle_delivery": 2,
     "tests.postgres.test_transition_coordinator": 2,
-    "tests.postgres.test_read_projections": 2,
+    # Run 49443226275 reached 2400s on SQL3 and 2350s on SQL2, while
+    # SQL1 took 1312s and SQL4 took 1667s. Move the complete optimizer
+    # (~632s) to SQL1 and read projections (~342s) to SQL4, retaining
+    # every original occurrence, alias fixture segment and deadline.
+    "tests.postgres.test_read_projections": 4,
     "tests.postgres.test_read_projection_http": 2,
-    "tests.postgres.test_optimizer_transition": 3,
+    "tests.postgres.test_optimizer_transition": 1,
     "tests.postgres.test_economic_transition": 3,
     "tests.postgres.test_legacy_evidence": 3,
     "tests.postgres.test_legacy_retirement": 3,

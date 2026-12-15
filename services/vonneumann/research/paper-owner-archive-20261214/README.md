@@ -118,3 +118,9 @@ for missing USAGE/SET, unexpected default grants after temporary CREATE, and an
 administrator session that merely switches roles. Both exact owned containers
 were removed and their absence verified. No hosted or resource-performance
 acceptance follows from these correctness tests.
+
+`CI-BALANCE-RECEIPT.json` records the subsequent selection-only workload repair.
+It moves three whole modules after actual ordinary/SQL child deadline failures,
+preserving all test occurrences, aliases, fixture segments, opt-ins and limits.
+The new ordinary composition passes 75/75 and all 14 runner guards pass. This
+local preparation does not substitute for a complete new-head eight-job result.

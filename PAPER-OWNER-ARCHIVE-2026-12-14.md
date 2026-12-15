@@ -166,3 +166,11 @@ row and unchanged native originals, accounting, bindings and catalogue. That
 attempt and its receipt remain retained. The managed-schema correction requires
 new non-superuser acceptance and a fresh exact-head CI run; the earlier pass does
 not accept the correction.
+
+The managed-corrected `5f45d6f3` head later completed six CI jobs, with ordinary1
+and SQL3 reaching their fixed child deadlines rather than an assertion failure.
+No corrected production migration or merge occurred under that failed head.
+The measured selection repair moves three complete modules, retaining every
+test occurrence, fixture boundary, opt-in and deadline. Fourteen runner guards
+and the new 75-case ordinary composition pass locally. A fresh eight-job result
+remains required; timing projections and partial CI results are not acceptance.

@@ -53,6 +53,17 @@ USAGE/SET and an administrator session that only switches into `postgres`.
 The seven reader bodies and revoke-only rollback remain unchanged. The new
 reviewed head still requires its own eight-job CI and production receipts.
 
+The managed-corrected `5f45d6f3` head completed six CI jobs successfully, while
+ordinary1 and SQL3 exhausted their unchanged 1500/2400-second child deadlines;
+the logs reported no assertion failure. SQL2 passed with only 44 seconds left.
+Measured whole-module intervals motivate three selection-only anchor moves:
+provider GA1→3, optimizer transition SQL3→1 and read projections SQL2→4. The
+complete new 75-case ordinary composition and all 14 runner guards pass locally.
+All 3071 ordinary/783 native occurrences, both 54-repeat counts, alias/fixture
+boundaries, opt-ins, skips, deadlines and all eight jobs are retained. These are
+preparation results, not a new hosted pass; the next head needs all eight.
+[CI workload evidence](services/vonneumann/research/paper-owner-archive-20261214/CI-BALANCE-RECEIPT.json).
+
 The separate source-only portability candidate passes 24 fresh-copy checks with
 zero repository reads or network operations. It is local and unshipped, with no
 new native/dense/hosted measurement. Its artifact size must not be reported as
