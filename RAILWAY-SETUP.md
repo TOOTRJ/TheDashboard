@@ -3,17 +3,22 @@
 The user approved a **$20/month ceiling for the initial paper pilot** on 2026-10-07.
 It does not authorize account-wide billing changes or edits to other projects.
 
-## December 9 current service and next hosted gates
+## December 14 current service and next hosted gates
 
 The exact Dashboard project/workspace/production/service identities are verified.
-Deployment 60748965-98e6-45c2-80b0-d87f3718b8ba remains SUCCESS and health200 with
-public runtime 50f01a12… on process b7633c3a…. The service has no linked Git/image
+Deployment 60748965-98e6-45c2-80b0-d87f3718b8ba remains SUCCESS. Its last accepted
+runtime verification recorded health200, public source 50f01a12… and process
+b7633c3a…; this batch did not redeploy or repeat that full runtime-file inspection.
+The service has no linked Git/image
 source; worker delivery remains a separate reviewed export. Vercel main merges
 therefore do not implicitly release this worker.
 
 Keep **one 0.5-vCPU/500,000,000-byte replica**, NEVER restart, no sleep, zero overlap,
 30-second drain and the existing health settings. No resource, workspace billing,
-subscription, deployment or environment variable changed in the December 9 audit.
+subscription or worker deployment changed in this batch. The separate December 9
+credential remediation saved only the two replacement provider variables with
+`skipDeploys=true`; all other variables and deployment stayed unchanged. The user
+confirmed old-key retirement and the post-retirement read canary passed.
 The accepted credential-free closed-v6 rollback39dfbb1e… remains historical rollback
 evidence; verify availability/configuration afresh before a future cutover.
 
@@ -32,14 +37,18 @@ cost remain acceptance gates. [Postmortem](PAPER-PILOT-POSTMORTEM-2026-12-09.md)
 
 The planned full-prefix collection cutoff was met at 102,474,290 pre-closing bytes
 versus 102,232,064 allowed. Another pilot needs a reviewed operating/continuation
-budget, fresh finite credentials and validated dedicated provider replacements.
+budget and fresh finite writer credentials. Dedicated provider replacements are
+already validated and saved for a future reviewed worker deployment.
 Do not treat repeated warmup, an increased RAM limit or a faster checkpoint as an
 implicit repair for that independent128-MiB prefix policy.
 
-The source-only checkpoint client remains unshipped: its 563,986,432-byte peak
-exceeds 500MB. Next, prove exact low-memory codec correctness and fresh native
-measurements, then joined held-state/terminal/key-lifecycle behavior under the
-actual target quota. Review durable owner history separately from writer authority.
+The source-only checkpoint repair remains unshipped. Its new local native
+experiment restores the dense source corpus at a 328,843,264-byte fresh-process
+peak; the earlier recorded peak was 563,986,432 bytes. No baseline was subtracted,
+and no real worker quota was applied. Next, prepare portable source packaging and
+prove joined held-state/terminal/key-lifecycle behavior under the actual target
+quota. The independent owner archive has its own migration/browser release gates,
+separate from writer authority. [Archive contract](PAPER-OWNER-ARCHIVE-2026-12-14.md).
 Only after those gates should a controlled successor be configured and started.
 [Current dependency order](TODO.md#active-production-paper-plan--november-17-2026).
 

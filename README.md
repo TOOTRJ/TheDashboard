@@ -13,12 +13,12 @@ in [TODO.md](TODO.md). Completed account/session privacy repairs retain their
 accepted scope; existing financial outputs are not independently accepted
 projections.
 
-## Current implementation status — December 9, 2026
+## Current implementation status — December 14, 2026
 
 Vercel hosts the authenticated dashboard, Supabase stores application data and the
 paper ledger, and Railway hosts the Python worker. PR122's maintained protocol 18
-implementation passed its eight-job acceptance. The later PR125 documentation
-release was independently verified on the exact Vercel production project.
+implementation passed its eight-job acceptance. PR126's reviewed tree passed all
+eight jobs and was independently verified on the exact Vercel production project.
 
 **The first production evolution milestone is verified.** Full original-byte
 forensic replay reproduced all 423 economic entries: eight candidates completed
@@ -39,12 +39,20 @@ The native ledger reached its planned full-replay headroom cutoff. The recent
 source-minute counter is not cumulative saved observations or evidence of a
 reseed. The dashboard update clarifies those units and the recovery-close message.
 
-Continuous operation, target-quota seeded/held recovery, durable owner history,
-provider/cost/resource tails and empirical strategy edge remain open. The separate
-source-only checkpoint candidate exceeds 500MB and remains unshipped. Dedicated
-provider credentials must complete their private replacement/preflight before a
-new pilot. Scenario fills are uncalibrated; no profitability or live execution
-acceptance is claimed.
+An independent owner archive reader and view now have local native/compiled
+browser acceptance, including expired writers, retained positions, ancestry,
+retirement transfers and cancellation. Its guarded migration and actual owner
+production acceptance remain separate release gates.
+[Archive contract](PAPER-OWNER-ARCHIVE-2026-12-14.md).
+
+The local source-only checkpoint repair measured a 328.8-MB fresh decoder peak,
+compared with the separate earlier 564.0-MB experiment. It remains unshipped:
+portable source packaging, joined recovery and actual target-quota operation are
+not accepted by that result. It does not change the retained-prefix cutoff.
+Dedicated provider replacements and user-confirmed old-key retirement are
+complete. Continuous operation, hosted seeded/held recovery, resource/cost tails
+and empirical strategy edge remain open. Scenario fills are uncalibrated; no
+profitability or live execution acceptance is claimed.
 
 This personal app uses one production Supabase database and one Vercel project.
 Reviewed pull requests and offline checks precede merges; only `main` deploys to

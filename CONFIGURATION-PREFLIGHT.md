@@ -1,5 +1,75 @@
 # Dashboard configuration and access preflight
 
+## December 14 recovery and owner archive implementation preflight
+
+Fresh identity checks match the authorized GitHub repository/user, Vercel
+project/team/repository, Supabase project/organization, and exact Railway
+production service. The dedicated Vercel CLI/auth versions remain 62.0.0/0.3.9;
+the reviewed file-storage and Keychain guard procedure remains applicable.
+Railway still reports deployment `60748965-98e6-45c2-80b0-d87f3718b8ba`, one
+0.5-vCPU/500,000,000-byte replica and the unchanged NEVER restart policy. No
+worker deployment, restart or Start accompanies these checks.
+
+PR126 is merged as `a07f9314e104b250086acfa03c966e33741f5367`. Its reviewed
+head passed all eight jobs in run `48426199225`, and the merged tree is identical.
+Exact Vercel production `dpl_7E6qRokhDMp8US9Lss43qcyjRGgm` and its canonical
+alias passed source verification, login200, home/Probes307 to same-origin login,
+and private API401 JSON. Those are the December 9 release checks, separate from
+the current implementation's future acceptance.
+
+The provider credential task is complete: the user confirmed revoking the old
+Jupiter/application Helius keys, and a subsequent replacement-only three-request
+canary passed. Exact Railway saved configuration matched both replacements with
+all other variables/deployment unchanged. No Vercel/local dotenv consumer used
+those old keys; the separate MCP key was unaffected. Private originals remain
+ignored, and no old-key denial test is claimed.
+
+The current browser connection is available again. The signed-in production
+Probes view shows the stopped run at transition423/generation1 with two retained
+positions; its history refresh fails. Cached runtime status is therefore not a
+substitute for durable owner archive reads after finite writer expiry. Current
+work adds a separate owner-authenticated curated reader without weakening the
+writer RPC or reviving that run, alongside an isolated low-memory checkpoint
+revision. New code, native tests, migration/rollback and release acceptance must
+be recorded separately before those additions are called released.
+
+The first archive head `f444073d611523b3e9b6f8f841bf0aed95c7e51f` passed all
+eight jobs in run `49435550962`. Its production migration did not install any
+function or history row; independent readback matched the original native
+records, accounting, bindings and catalogue. The managed `postgres` actor is
+not a superuser and has schema USAGE but no CREATE, with existing non-inherited
+SET access to `vn_contract_owner`. The initial superuser fixture had missed that
+permission boundary. The corrected installer must use a transaction-only CREATE
+grant and restore the exact original namespace and role metadata. The failed
+attempt stays retained; corrected native tests, a new reviewed head and fresh CI
+must precede a separately pinned production submission. No merge or worker
+change follows from the earlier CI pass.
+
+The final corrected source passes all nineteen native cases in 93.897 seconds,
+including the unchanged sixteen genuine-window/held cases and three actual
+non-superuser installer methods. Exact container cleanup passed. The managed
+cases cover success/read/rollback, failure after temporary CREATE, missing
+USAGE/SET and an administrator session that only switches into `postgres`.
+The seven reader bodies and revoke-only rollback remain unchanged. The new
+reviewed head still requires its own eight-job CI and production receipts.
+
+The managed-corrected `5f45d6f3` head completed six CI jobs successfully, while
+ordinary1 and SQL3 exhausted their unchanged 1500/2400-second child deadlines;
+the logs reported no assertion failure. SQL2 passed with only 44 seconds left.
+Measured whole-module intervals motivate three selection-only anchor moves:
+provider GA1→3, optimizer transition SQL3→1 and read projections SQL2→4. The
+complete new 75-case ordinary composition and all 14 runner guards pass locally.
+All 3071 ordinary/783 native occurrences, both 54-repeat counts, alias/fixture
+boundaries, opt-ins, skips, deadlines and all eight jobs are retained. These are
+preparation results, not a new hosted pass; the next head needs all eight.
+[CI workload evidence](services/vonneumann/research/paper-owner-archive-20261214/CI-BALANCE-RECEIPT.json).
+
+The separate source-only portability candidate passes 24 fresh-copy checks with
+zero repository reads or network operations. It is local and unshipped, with no
+new native/dense/hosted measurement. Its artifact size must not be reported as
+RSS or as joined worker recovery acceptance.
+[Derived portability summary](supabase/audits/2026-12-14-source-portability.json).
+
 ## December 9 verified production targets and terminal-pilot review
 
 Fresh read-only checks verify exactly GitHub `TOOTRJ/TheDashboard`/1141090963,
@@ -5328,7 +5398,7 @@ The `codex/dashboard-five-priorities` implementation contains:
   [Report](FIVE-PRIORITIES-RESEARCH-2026-10-12.md).
 - Original-v2 guarded native laboratory atomic journal, original receipt/replay,
   thirteen pins, history/events/projections and owner-scoped exact readback.
-  Final all-history clock suite passes24 actual SQL cases, zero skips,75.576s;
+  Final all-history clock suite passes 24 actual SQL cases, zero skips,75.576s;
   additional bounded projection-header SQL regression passes1 case,2.754s.
   Native min/max clock admission includes every supplied history receipt.
   The frozen genuine-bar positive probe passes664.320501s across real04:00→04:15
@@ -5481,7 +5551,7 @@ deadlines; ten existing sharding cases pass0.006s. Native restoration choreograp
 is repaired with the original five-second rule unchanged: prior load before
 fresh capture, actual current-head/oracle snapshot before one original decision,
 then delayed immutable full/compact equivalence with no later submission. A
-three-case revision passes24.439s; final affected representation/reporting case
+three-case revision passes 24.439s; final affected representation/reporting case
 passes17.695s. Stored native guard intervals are1.646198s and2.895655s after the
 unchanged original fractional receipt. True receipt→integral action delay is
 0.483848s; host action-stage intervals are separately labeled. Earlier expiry,

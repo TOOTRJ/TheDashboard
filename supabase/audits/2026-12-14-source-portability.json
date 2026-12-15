@@ -1,0 +1,33 @@
+{
+  "format": "dashboard-source-portability-derived-summary-v1",
+  "status": "local-unshipped-source-only-candidate",
+  "candidate_manifest_sha256": "c015a651535e7bc006ee3e6897b138e8211811036cf37d58e94636c4e4addb04",
+  "reduced_manifest_sha256": "996e0c6a702bdf51f36ce6aa8c7bc47d713d70d468a4c71af70a942f01265d52",
+  "bootstrap_sha256": "c3154a7e797c90888c6834afe867cf6adb99a168a716e3a8042e897565918598",
+  "fresh_copy_receipt_sha256": "b35162c5c9466037463c8569e8e4d15999b3dca778f1e1b8b3ec52ef433a6498",
+  "artifact_files": 71,
+  "artifact_bytes": 776890,
+  "pinned_source_and_provenance_files": 69,
+  "pinned_source_and_provenance_bytes": 761491,
+  "byte_exact_maintained_modules": 46,
+  "byte_exact_maintained_source_bytes": 561242,
+  "python": "3.12.14",
+  "fresh_copy_tests": 24,
+  "passed": 24,
+  "skipped": 0,
+  "seconds": 0.627,
+  "repository_reads": 0,
+  "repository_test_imports": 0,
+  "network_operations": 0,
+  "audit_scope": "interpreter audit hook; local asyncio wakeup socket objects allowed, connection and bind denied",
+  "new_dense_or_native_measurement": false,
+  "joined_kernel_or_hosted_acceptance": false,
+  "production_adopted": false,
+  "maintained_worker_or_admission_changed": false,
+  "limits": [
+    "Artifact byte sizes are not RSS measurements.",
+    "The earlier 328843264-byte peak belongs to a separate measured revision.",
+    "The fresh-process class graph cannot be inserted alongside another loaded worker implementation.",
+    "Authenticated getter transport, joined state, key lifecycle, target quota and explicit operating-envelope acceptance remain required."
+  ]
+}

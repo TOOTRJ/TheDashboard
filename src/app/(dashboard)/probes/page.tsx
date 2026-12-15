@@ -11,6 +11,7 @@ import { parseSignalPolicy, signalPolicyDescription } from "@/lib/probes/signal-
 import { ProbesDashboard } from "@/components/probes/ProbesDashboard";
 import { PaperDashboard } from "@/components/probes/PaperDashboard";
 import { PaperV6Dashboard } from "@/components/probes/PaperV6Dashboard";
+import { PaperV6Archive } from "@/components/probes/PaperV6Archive";
 import { Skeleton } from "@/components/ui/skeleton";
 import { fetchProbes, fetchGenerationStats, fetchColonyRuns } from "@/lib/probes/probes-supabase";
 import { useProbesWebSocket } from "@/lib/probes/websocket";
@@ -43,7 +44,10 @@ export default function ProbesPage() {
   }
   // An account change unmounts all private state, pending work and subscriptions.
   if (process.env.NEXT_PUBLIC_VN_SERVICE_MODE === 'paper-v6') {
-    return <PaperV6Dashboard key={user.id} owner={user.id} token={session.access_token} />;
+    return <div key={user.id} className="space-y-6">
+      <PaperV6Dashboard owner={user.id} token={session.access_token} includeHistory={false} />
+      <PaperV6Archive owner={user.id} token={session.access_token} />
+    </div>;
   }
   if (process.env.NEXT_PUBLIC_VN_SERVICE_MODE === 'paper-v5') {
     return <PaperDashboard key={user.id} owner={user.id} token={session.access_token} />;

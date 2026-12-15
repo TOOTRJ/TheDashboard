@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-14",
+  "evidence": {
+    "actual_JSON_transfer_bytes": 7716796,
+    "baseline_subtracted": false,
+    "cache_bytes": 5635182,
+    "cold_client_peak_RSS_bytes": 328843264,
+    "comparability_limit": "same1831/two-per-minute protocol; separate synthetic-scoped corpus with independent random IDs, not allocation attribution or same-byte paired benchmark",
+    "cpu_seconds": 10.908099,
+    "executed_driver_sha256": "d0d4fe570a204c8701440f2fc9ab4a0fa87b8cca12e61c2306ba8f558c47b492",
+    "executed_plan_sha256": "cbb7566e7b3c2fd32f7969e2a09f2f02294d126884b02dac07ae3dae67e334b0",
+    "executed_pre_manifest_sha256": "b4a747cce6ac2ab181f9b354202a028a4a2d5de9ac892b9c2a2a210b84465701",
+    "hard_CPU_memory_quota_applied": false,
+    "joined_checkpoint_qualified": false,
+    "maintained128MiB_admission_changed": false,
+    "mechanics_passed": true,
+    "native1GiB_original_retention_changed": false,
+    "native_boundaries_and_original_cache_unchanged": true,
+    "native_getters": [
+      "get_checkpoint",
+      "coverage",
+      "get_checkpoint_receipt"
+    ],
+    "observations": 1831,
+    "original_clocks_aliases_consumption_and_new_epoch_equal": true,
+    "original_recipe_count": 1833,
+    "owned_fixture_cleanup_complete": true,
+    "parent_is_isolated_encoder_measurement": false,
+    "parent_whole_fixture_peak_RSS_bytes": 434503680,
+    "peak_below_target_by_bytes": 171156736,
+    "peak_limit_bytes": 500000000,
+    "prefix_oracle_loaded": false,
+    "production_TLS_proved": false,
+    "real_provider_or_cloud_calls": 0,
+    "recorded_Dec2_cold_client_peak_RSS_bytes": 563986432,
+    "restored_marks": 1831,
+    "scope": "one source-only synthetic-clock local native19 fixture; no real prospective/hosted/joined qualification",
+    "shared_read_budget": {
+      "bytes": 5639775,
+      "elapsed_seconds": 11.165232291445136,
+      "failure": null,
+      "limits": {
+        "bytes": 33554432,
+        "pages": 128,
+        "records": 4096,
+        "seconds": 300
+      },
+      "owned_unsettled_reads": 0,
+      "pages": 3,
+      "records": 3,
+      "running_authority": false
+    },
+    "unattended_continuity_qualified": false,
+    "wall_seconds": 11.165242042392492
+  },
+  "format": "dashboard-source-checkpoint-local-memory-evidence-v1",
+  "reproducibility": "The local candidate depends on preserved untracked frozen research. A reviewed portable source bundle and CI adoption are separate gates. This receipt does not ship that code.",
+  "source_summary_sha256": "851b533120ecf4528f88bea261cea28c40e6b4777337fe8c3362664335b6df6a",
+  "status": "Local research result; not a maintained or deployed checkpoint"
+}

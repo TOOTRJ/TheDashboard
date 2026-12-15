@@ -1,0 +1,95 @@
+{
+  "format": "dashboard-archive-ci-balance-preparation-v1",
+  "baseline_head": "5f45d6f360c509aef7b2a9b0c203ec5df2e1ebb7",
+  "baseline_run": 49443226275,
+  "baseline_result": {
+    "success_jobs": 6,
+    "failed_jobs": 2,
+    "assertion_failure_observed": false,
+    "failures": [
+      "ordinary1 reached unchanged1500-second child deadline during next provider trace setup",
+      "SQL3 reached unchanged2400-second child deadline near the second economic-transition alias segment"
+    ]
+  },
+  "baseline_completed_receipt_sha256": "6860b08d22e787fb0b771b3d5aca0ab953c8e94d68aeab68341fca3f76eacaf7",
+  "moves": [
+    {
+      "mode": "offline",
+      "module": "tests.test_provider_ga_components",
+      "from": 1,
+      "to": 3,
+      "occurrences": 15
+    },
+    {
+      "mode": "postgres",
+      "module": "tests.postgres.test_optimizer_transition",
+      "from": 3,
+      "to": 1,
+      "occurrences": 12
+    },
+    {
+      "mode": "postgres",
+      "module": "tests.postgres.test_read_projections",
+      "from": 2,
+      "to": 4,
+      "occurrences": 12
+    }
+  ],
+  "new_ordinary_counts": [
+    1232,
+    1764,
+    75
+  ],
+  "new_native_counts": [
+    119,
+    120,
+    232,
+    312
+  ],
+  "ordinary_occurrences": 3071,
+  "native_occurrences": 783,
+  "repeated_occurrences_preserved_each_scope": 54,
+  "old_counter_order_alias_fixture_skip_invariants_preserved": true,
+  "jobs": 8,
+  "child_deadlines_seconds": {
+    "offline": 1500,
+    "postgres": 2400
+  },
+  "workflow_optins_and_fallback_unchanged": true,
+  "provider_trace_windows": 32,
+  "provider_candidates_each_trace": 515,
+  "provider_trace_count": 2,
+  "final_runner_sha256": "472144cfdb91ab280f82009f01265ba5b6e732f3756571cdb923e92dd4ecf4d2",
+  "final_guard_source_sha256": "8c7cc86e4a0854d2d7f9e74f1de750e11d82dd85ccc786b64764b3a744bbfc81",
+  "existing_runner_guard_tests": 14,
+  "runner_guard_tests_passed": 14,
+  "runner_guard_seconds": 0.838,
+  "ordinary3_local_composition": {
+    "tests": 75,
+    "executed": 75,
+    "skips": 0,
+    "result": "passed",
+    "wall_seconds": 504.906934,
+    "runner_sha256": "8aed076a9f232a53d3d39a360fe24952604901261cda3b8f64a729567ae8caa4",
+    "receipt_sha256": "4fabb197bba6a2009b25bc20de75212b20ee3ac7248121c6674f051f31364533",
+    "scope": "accepted before native-only hint edits; exact offline executable AST projection unchanged afterward"
+  },
+  "actual_partition_proof_sha256": "536ec4d22e0182467eec5e7b116bec51a865ec675507e3c5dba0afb4380bb82a",
+  "timing_basis": {
+    "native1_complete_seconds": 1312.435,
+    "native2_complete_seconds": 2350.433,
+    "native4_complete_seconds": 1666.902,
+    "optimizer_whole_block_seconds": 632.145,
+    "read_projection_whole_block_seconds": 341.757,
+    "ordinary3_prior_seconds": 524.997,
+    "provider_block_prior_seconds": 329.204,
+    "planning_estimates_are_not_acceptance": true,
+    "SQL3_remaining_occurrences_including_active": 4,
+    "SQL3_last_completed_test_to_timeout_seconds": 4.210238,
+    "SQL3_partial_line_is_not_trusted_start_time": true
+  },
+  "final_exact_head_eight_successes_required": true,
+  "production_migration_or_merge": false,
+  "source_case_bodies_and_migration_unchanged": true,
+  "native_timing_proof_sha256": "38bb0a7c2601e228daf6011d3b00094eb5322a34f1e58114dc4eb49fbcb73416"
+}
