@@ -1,5 +1,25 @@
 # Evolutionary trading bot MVP readiness
 
+## December 14: owner archive released; paper run remains stopped
+
+PR127 is merged, exact production/source/alias verified and actual owner archive
+acceptance complete:423 originals over 17 pages, correct terminal head, eight
+completed/eligible assessments and offspring at240, eight aborted/withheld
+assessments at423 and two held positions. All eight required CI jobs pass.
+[Release evidence](RELEASE-PR127-ACCEPTANCE-2026-12-14.md).
+
+Paper collection remains stopped. Prior first-generation qualification is still
+valid; a second complete generation, continuous operation, hosted cold recovery
+and strategy edge remain unqualified. The next smallest resource gate measures
+the existing protocol 18 service under the supported profile, without changing
+caps, reopening the expired run or adopting protocol 19. A stopped-prefix success
+would establish recovery to safe Stop, not uninterrupted sampling. The controlled
+successor still needs its operating contract, fresh authority/deployment and
+hosted gates. Source-only memory/portability proofs remain separate local work.
+
+The following implementation notes describe pre-release preparation and remain
+historical where they refer to pending PR127 release checks.
+
 ## December 14: archive implementation and measured decoder repair
 
 The independent JWT-owner archive implementation passes 19 native cases and the

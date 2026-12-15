@@ -1,5 +1,26 @@
 # Dashboard configuration and access preflight
 
+## December 14: PR127 verified production owner archive
+
+PR127 is merged as `a623f62a81a465b4ae27678ec4c61fabf9cb71fc`, with a tree identical
+to reviewed head 1332b7cae62a41cc4fb76ffc7432774dd20be317. All eight required jobs
+in run 49450357852 pass. Exact Dashboard production
+`dpl_3aKsFbYc3LtJ739Vaj1WnxgTjGW9`, its canonical alias and all four public boundary
+checks pass. The exact Supabase forward migration, function/grant/history checks,
+original metadata preservation and three anonymous 42501 denials pass. Actual
+owner acceptance covers all 423 display originals over 17 pages, selection 240,
+terminal 423, two held positions and first-page return, with zero archive alerts
+or inspected console errors/warnings. Worker remains stopped and its exact
+Railway deployment/profile are unchanged. Other projects, shared profiles,
+credentials, billing and the user's historical migration edit were untouched.
+
+[Verified release and precise limits](RELEASE-PR127-ACCEPTANCE-2026-12-14.md).
+The next gate is reviewed current-profile whole-service recovery resource
+acceptance and an explicit operating/continuity contract, followed by hosted and
+successor gates. No further account setup is currently required. The older
+December 14 preparation and failed-trial notes below retain their historical
+source scope; they do not override this release record.
+
 ## December 14 recovery and owner archive implementation preflight
 
 Fresh identity checks match the authorized GitHub repository/user, Vercel
