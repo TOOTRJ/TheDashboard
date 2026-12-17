@@ -92,6 +92,12 @@ seven reader functions, exact schema/role restoration and anonymous denial pass.
 The expired writer and terminal run remain unchanged. Larger archive stress is
 a later P2 task, not a blocker to the next resource investigation.
 
+**Release prerequisite — semver advisory.** PR128's initial CI failed the new
+GHSA-rfgr-cjwv-66j6 finding. The four-node6.3.2/7.8.6 lock repair passes independent
+range review, clean isolated installation and full/production audit with zero
+findings/exceptions. New exact-head CI and production acceptance still precede
+release. [Patch scope and evidence](SECURITY-SEMVER-2026-12-16.md).
+
 **Immediate dependency order:**
 
 1. **PAPER-02/05 — Repair recovery responsiveness, then pass the resource gate (P1).**

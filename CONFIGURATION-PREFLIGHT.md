@@ -31,6 +31,16 @@ protocol18 hosted plan is prepared for after applicable local acceptance.
 No user account setup is currently needed.
 [Investigation, receipt and ordered gates](PAPER-WORKER-RESOURCE-TRIAL-2026-12-16.md).
 
+## December16: dependency release gate
+
+PR128's initial workflow49971347022 failed its full advisory gate on newly
+published semver GHSA-rfgr-cjwv-66j6. The minimal four-node patch changes only
+versions/official tarballs/integrities to6.3.2/7.8.6. A clean isolated install and
+both full/production audits pass with zero findings/exceptions; all seven parent
+ranges and unrelated lock metadata are unchanged. New exact-head CI and later
+production readback remain required. No advisory exception is introduced.
+[Security patch record](SECURITY-SEMVER-2026-12-16.md).
+
 ## December 14: PR127 verified production owner archive
 
 PR127 is merged as `a623f62a81a465b4ae27678ec4c61fabf9cb71fc`, with a tree identical
