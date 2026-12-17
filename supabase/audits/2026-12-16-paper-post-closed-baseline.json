@@ -1,0 +1,28 @@
+{
+  "database_mutation": false,
+  "format": "dashboard-paper-post-closed-baseline-v1",
+  "metadata": {
+    "closing_phase": "applied",
+    "closing_reason": "recovery",
+    "controls": 4,
+    "entries": 423,
+    "finite_binding_expired": true,
+    "head": "0fc9afb3b78331e750f276efe2d90489cba421e0563ae6f94c8cb7b31e02c113",
+    "protocol_version": 18,
+    "recipes": 2178,
+    "revision": 423,
+    "sources": 2207
+  },
+  "native_rpc": false,
+  "owner_id": "51406818-2224-4300-91ff-83fe73af40bd",
+  "project": {
+    "id": "fxpxsciltakyypunglzr",
+    "name": "The Dashboard",
+    "owner": "cqfnnaunmupdyobkyqfo"
+  },
+  "query_sha256": "74590039612f065e1eed9b1125dbcce3ebcc745c2614c6d9e90c90f52a7edacf",
+  "raw_bodies_read": false,
+  "recorded_at_utc": "2026-12-17T05:40:16.596072+00:00",
+  "run_id": "730bbbdb-9af1-4e94-a9cd-d3d5c6b6ebc5",
+  "source": "fresh exact-project Management read-only SQL metadata after closed deployment and restart"
+}

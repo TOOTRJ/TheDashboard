@@ -1,5 +1,12 @@
 # Prepared native-host stopped-prefix quota driver
 
+**Current outcome:** the separate reviewed closed cutover and stateless closed
+restart are accepted on deployment `6de5c84c-e346-4fd8-bbc4-9cb766cc166e`.
+The unexecuted staging/operator candidates are repinned to that deployment;
+47 hosted pure guards pass. No private upload or hosted recovery replay has run.
+See [actual baseline and recovery](../../../../PAPER-WORKER-CLOSED-BASELINE-2026-12-16.md).
+The initial source-preparation statements below describe the earlier checkpoint.
+
 December16,2026. **Source preparation only. No private input was read/copied,
 no remote command/upload ran, and no profile/service/replay/HTTP execution ran.**
 This directory is separate from the preserved local resource attempts. It does
@@ -188,8 +195,9 @@ provider/native construction. Prepare these gates before any cloud action:
    process. Owner archive reads remain independent; closed worker status is
    truthful. No claim of continuous paper operation follows.
 5. Only after that acceptance, re-pin the staging/operator target to the actual
-   **new closed deployment ID** and source-reviewed hashes. The current helpers
-   pin607 and must refuse a different deployment. Prepare the concrete five-file
+   **new closed deployment ID** and source-reviewed hashes. This is now complete:
+   only their607 literal changed to6de, with exact reverse-hash tests. The frozen
+   executed cutover remains pinned to607. Prepare the concrete five-file
    transfer/hard-deadline trial plan and request its final handoff approval.
    Recheck actual execution/app cgroup correlation and resource margin; closed
    baseline savings are measured, not assumed from a historical number.
@@ -199,4 +207,5 @@ the saved paper map is a separately reviewed action, never an automatic inverse:
 the old writer remains expired/closed, so historical configuration is not a
 working paper-recovery guarantee. Any need to recover an affected app must use
 the exact reviewed deployment/source/configuration path and postchecks. No
-cutover, rollback, restart, transfer or hosted trial has run from this directory.
+private transfer or hosted trial has run. The separately reviewed cutover and
+closed restart have now run, with the acceptance linked above.

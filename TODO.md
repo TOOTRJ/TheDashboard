@@ -132,11 +132,15 @@ released with it. [Patch scope and evidence](SECURITY-SEMVER-2026-12-16.md).
    hosted resource replay has run. Do not count metadata or synthetic tests as
    this gate. [Selected host metadata](supabase/audits/2026-12-16-paper-host-metadata.json).
    [Actual process scope](supabase/audits/2026-12-16-paper-host-process-scope.json).
-   Do not run duplicate recovery beside the old model without demonstrated
-   memory headroom. Prepare the same-service `paper-v6-closed` baseline using
-   the fresh privately preserved configuration and existing closed factory;
-   verify a working closed inverse, new source/process/cgroup and steady usage
-   before re-pinning one hosted trial. Do not restore expired paper authority.
+   The safer same-service `paper-v6-closed` cutover is now accepted on
+   `6de5c84c-e346-4fd8-bbc4-9cb766cc166e`. Its actual closed restart, source/
+   interpreter/lock, absent provider/native credentials, five HTTP boundaries
+   and process/cgroup scope pass. The post-restart whole-cgroup sample is
+   80,764,928B; it is not a full replay peak. The old expired/applied run and
+   all counts/head remain unchanged. Helpers are repinned and all five local
+   handoff hashes rechecked. **Next: specific five-file browser upload approval,
+   then one bounded hosted trial; acceptance is still open.** Do not restore
+   expired paper authority. [Closed baseline and precise limits](PAPER-WORKER-CLOSED-BASELINE-2026-12-16.md).
    [Actual-target plan](services/vonneumann/research/paper18-source-profile-20261216/NATIVE-TARGET-RESOURCE-PLAN.md).
    If the real target confirms long units or incomplete recovery, implement
    bounded cooperative proof work and a scoped canonical resolver, with exact
@@ -195,6 +199,14 @@ released with it. [Patch scope and evidence](SECURITY-SEMVER-2026-12-16.md).
    old packets/hashes, and never synthesise a timestamp or admit an unknown time.
    The source-backed implementation/research plan is prepared locally; no provider
    fault probe or new account is needed for the first offline review.
+   The December16 review identifies the smallest complete delivery slice: optional
+   versioned status diagnostics for already-retained signed quota evidence,
+   exact int64 decimal strings/actual receipt time/process-local labels, plus
+   frontend decoding/rendering. The frontend currently discards these feed
+   metrics. Preserve old fields, original packets/policies/hashes/clocks and
+   keep new header capture/nullable outcomes separate. Implement the maintained
+   worker change after the frozen resource experiment, since it changes the
+   runtime fingerprint. [Updated source/official-doc review](services/vonneumann/research/provider-diagnostics-review-20261216/README.md).
 
 **Further research:** the actual quota/source/continuity results must drive the
 next contract; do not treat local stopped-prefix recovery as hosted resumption.

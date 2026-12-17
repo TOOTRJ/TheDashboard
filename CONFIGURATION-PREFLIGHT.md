@@ -1,5 +1,34 @@
 # Dashboard configuration and access preflight
 
+## December16 final: closed maintenance baseline accepted
+
+Exact Railway production deployment `6de5c84c-e346-4fd8-bbc4-9cb766cc166e` is
+SUCCESS in `paper-v6-closed` mode. The reviewed one-shot cutover preserved the
+fresh27-value private application map (including replacement provider keys),
+staged/read back exactly8 closed values and used the supported current-service
+redeploy. The resulting image differs from607; fresh142-file50f/lock35ff/Python
+3.12.14/binary4db checks pass. No exact-image reuse assumption was made.
+
+One separately recorded restart of this stateless closed deployment recovered
+to a new app instance with identical source/UID/interpreter. Post-restart health,
+anonymous status, foreign Origin and obsolete routes pass200/401/403/404/404
+with no-store. Read-only Console probes verify absent provider/native credential
+names and actual0.5CPU/499,998,720B/swap-zero allocation; a fixed-PID1/socket/health
+probe proves visible application/Console cgroup correlation at its sample.
+Post-restart sampled whole-cgroup current/peak80,764,928B and zero OOM are
+baseline evidence, not full replay acceptance or long-term usage.
+
+Fresh exact-project Supabase read-only metadata confirms oldrun730's18/423/head,
+four controls/2,207sources/2,178recipes and expired/applied fence unchanged.
+No migration, role renewal, provider call or Start occurred. The recovery
+inverse is this verified stateless closed runtime, not the old expired paper
+map. Research helpers have only their deployment literal repinned; all five
+local copy hashes match the unchanged seal. No private upload or hosted replay
+has occurred; the specific browser handoff approval is pending.
+
+[Actual cutover, recovery and limits](PAPER-WORKER-CLOSED-BASELINE-2026-12-16.md) ·
+[Selected acceptance receipt](supabase/audits/2026-12-16-paper-closed-worker-baseline.json).
+
 ## December16 late: PR128 released; hosted resource preparation
 
 PR128 merged normally with all eight exact-head jobs passing. Production
