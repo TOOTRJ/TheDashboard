@@ -2,7 +2,7 @@
 
 ## Active production paper plan — November 17, 2026
 
-Updated **December 14, 2026 MST**. This is the authoritative current order; the
+Updated **December 16, 2026 MST**. This is the authoritative current order; the
 November 17 heading retains its existing link anchor. Earlier dated checkpoints
 are historical and do not override this status.
 
@@ -38,23 +38,39 @@ credential expiry are separate. Full forensic replay passed the unchanged shared
 correctness on the audit host, not a hosted restart or uninterrupted operation.
 
 **Deployment remains production-only.** Reviewed `codex/` PRs and relevant checks
-precede authorized merges; only `main` deploys to the exact Vercel project.
-Use the existing Supabase project and separate pinned Railway service. PR122's
-implementation and its eight-job acceptance remain historical release evidence;
-PR126 is merged as `a07f9314e104b250086acfa03c966e33741f5367`, with all eight
-required jobs passing on its reviewed head and an identical merged tree. Exact
-Vercel production `dpl_7E6qRokhDMp8US9Lss43qcyjRGgm` and the canonical alias
-passed source verification and four anonymous read-only checks. No additional
-cloud environment, shared credential/profile or account-wide billing change is
-needed. The0.5-vCPU/500,000,000-byte worker and NEVER restart policy remain unchanged.
+precede authorised merges; only main deploys to the exact Vercel project. PR127
+is merged as `a623f62a81a465b4ae27678ec4c61fabf9cb71fc`, with a tree identical to
+reviewed head 1332b7cae62a41cc4fb76ffc7432774dd20be317 and all eight jobs passing.
+Exact production `dpl_3aKsFbYc3LtJ739Vaj1WnxgTjGW9`, canonical alias, four public
+boundary checks, the guarded Supabase migration and real-owner archive pass.
+The existing Supabase project and pinned Railway service remain the only cloud
+targets. Worker deployment/profile and stopped run are unchanged.
+[Verified release](RELEASE-PR127-ACCEPTANCE-2026-12-14.md).
+
+**PAPER-02/05 resource gate — December16: FAILED; responsiveness repair is first.**
+The reviewed handoff contains all4808 records/100,010,546 original wire bytes.
+The first two full attempts failed internal HTTP reads; the observed reset after
+four healthy replies supports a five-second idle-connection boundary inference.
+The sampler-only zero-idle-retention change passed six actual-recipe requests,
+then114 health replies in the final full attempt. That attempt failed the
+unchanged900s deadline at975.105s, before any economic replay. Maximum observed
+loop lag was155.995s; one successful health request took140.125s with
+HTTPX60s phase/inactivity limits, which are not a total-request deadline. Partial cgroup peak311,484,416B, no OOM, zero provider/write
+attempts and exact cleanup do not establish complete recovery. Artifact SQL
+awaits occupied1.704s total; offloading that query alone is not an evidenced fix.
+Localize and repair bounded source-restoration responsiveness/cancellation, then
+review a new complete measurement. Do not raise quotas or call a partial peak
+full acceptance. All earlier failures and narrower passing cases remain intact.
+[Final negative receipt](supabase/audits/2026-12-16-paper-worker-recovery-fresh-probe.json) ·
+[Investigation](PAPER-WORKER-RESOURCE-TRIAL-2026-12-16.md).
 
 | ID | Current status | Remaining evidence |
 | --- | --- | --- |
 | PAPER-01 | Two-EMA mechanism released; actual first replacement verified | Preserve equal capital,460-pair domain, deterministic mutation and lineage. Empirical strategy edge remains PAPER-07. |
-| PAPER-02 | Full real-original and held-state forensic replay accepted | Prove actual target-quota cold recovery, transport tails and interruption handling; the host audit is not that acceptance. |
-| PAPER-03 | Owner canary/status repairs accepted; independent owner archive implemented with local native/browser acceptance | Verify exact-source release and real-owner archive access after expiry, then larger history/lineage stress. See the archive contract. |
+| PAPER-02 | Full real-original host replay accepted; full quota trial failed900s deadline before economic replay | Repair source-restoration responsiveness/cancellation, then prove complete quota recovery, transport tails and interruptions. External file-cache coldness is not yet proved. |
+| PAPER-03 | Independent owner archive released and actual owner accepted after expiry | Larger history/lineage stress, run-selection usability and remaining broader browser acceptance. Core PAPER-03B release is complete. |
 | PAPER-04 | Production release/canary accepted; finite run terminal | Fresh credentials and an explicit operating/continuation plan precede any successor deployment or Start. |
-| PAPER-05 | Exact native Stop and byte-headroom policy verified | Measure sustained CPU/RAM/storage/quota/cost and seeded hosted recovery; keep $20/month pilot ceiling. |
+| PAPER-05 | Exact native Stop and byte-headroom policy verified; all three negative quota attempts retained | Full-process resource acceptance, sustained CPU/RAM/storage/quota/cost and seeded hosted recovery remain; keep $20/month pilot ceiling. |
 | PAPER-06 | **First full evaluation/replacement and following generation verified** | Second complete generation, indefinite operation and profitability are separate claims. |
 | PAPER-07 | Strategy and execution research open | Equal-budget random/fixed EMA/cash/passive controls, representative data, realistic all-outcome costs, multiple seeds and untouched holdouts. |
 | PAPER-08 | Native closing released; local source decoder memory repair measured below 500 MB; portable source-only candidate prepared | Review maintained composition of source+kernel/tail/held state and prove native key/receipt/operator lifecycle; hosted continuation remains unshipped. |
@@ -69,56 +85,85 @@ was unaffected. Revocation is user-confirmed; old-key denial was not separately
 tested. The private handoff and completion receipts remain ignored. This does
 not reopen the expired terminal run or qualify a successor pilot.
 
+**Completed release prerequisite — PAPER-03B.** PR127's actual owner read all 423
+display originals in17 pinned pages after writer expiry. Selection 240 and
+Stop 423 show correct eligibility, ancestry/fills and held-state evidence. The
+seven reader functions, exact schema/role restoration and anonymous denial pass.
+The expired writer and terminal run remain unchanged. Larger archive stress is
+a later P2 task, not a blocker to the next resource investigation.
+
+**Release prerequisite — semver advisory.** PR128's initial CI failed the new
+GHSA-rfgr-cjwv-66j6 finding. The four-node6.3.2/7.8.6 lock repair passes independent
+range review, clean isolated installation and full/production audit with zero
+findings/exceptions. New exact-head CI and production acceptance still precede
+release. [Patch scope and evidence](SECURITY-SEMVER-2026-12-16.md).
+
 **Immediate dependency order:**
 
-1. **PAPER-08B — Port and compose the measured low-memory continuation revision (P1).**
-   A new local source-only receiver passes 24 focused checks and a fresh dense
-   native-certificate experiment: 1,831 marks/1,833 original recipes, three actual
-   getter reads, 328,843,264-byte peak and 11.165242-second host decode. The
-   recorded earlier peak was 563,986,432 bytes; these are separate synthetic-clock
-   experiments, not a controlled same-byte performance benchmark. No baseline was
-   subtracted. All frozen research and HMAC/native/alias/semantic/clock/size guards
-   remain intact. A separate portable source-only candidate now passes 24 fresh-copy
-   checks with zero repository reads, repository-test imports or network operations.
-   Its 71-file artifact contains an explicit new reduced manifest and exact
-   maintained import closure; it remains local and outside this release. Artifact
-   size is not RSS, and the prior memory measurement does not validate this newer
-   revision. Resolve its fresh-process class identity in the maintained composition
-   before CI/export adoption. Then prove joined source/kernel/tail/held state, isolated encoder, steady
-   coexistence and target Linux resource limits. This result does not alter the
-   current recovery admission or original-retention bounds.
-   [Safe derived measurement](supabase/audits/2026-12-14-source-checkpoint-memory.json) ·
+1. **PAPER-02/05 — Repair recovery responsiveness, then pass the resource gate (P1).**
+   Preparation, synthetic guards and measured trial are complete; acceptance is
+   **failed**. Preserve all three full sources/negatives and the sampler fix.
+   Profile the synchronous source-restoration units using bounded phase/cancel
+   evidence. [Concrete repair plan](services/vonneumann/research/paper18-recovery-quota-20261216/RECOVERY-RESPONSIVENESS-PLAN.md). Restore effective health/Stop/deadline responsiveness while
+   preserving canonical types, original/hash/state equality, one cumulative
+   read budget and detached publication. A thread alone is not proof of safe
+   cancellation or journal ownership. Review focused synthetic proof before
+   any new heavy trial. Keep the exact142-file/51-dependency baseline,0.5CPU,
+   requested500,000,000B/effective499,998,720B and900s/128MiB/4096pages/1024entries.
+   No OOM or economic/GA failure was demonstrated; no RAM/cap increase follows.
+   Complete original/held/terminal equality remains required. Recovery-to-safe
+   Stop does not qualify same-cohort continuity after a real source gap.
+2. **PAPER-08B — Review continuation composition and the supported contract (P1).**
+   The measured source-only receiver passes 24 checks and a native-certificate
+   experiment with a 328,843,264B peak. The separate portable candidate passes 24
+   fresh-copy checks with no repository reads or network; it is unshipped and
+   unmeasured under the new packaging. Use one maintained type graph, bind
+   endpoint identities correctly across restart, and preserve source/kernel,
+   RNG/ledger/cohort/held/consumption state and original clocks. Define native
+   receipts, per-run key lifecycle, tail/lost-reply/Stop and head0 handling.
+   Do not promote research19's global legacy-run relabelling. Existing18 may
+   support an explicitly finite session after resource/hosted proof; continuous
+   operation needs separately qualified continuity. Neither result changes the
+   collection cutoff or permits silent capital/position resets.
+   [Concrete composition/authority checklist](services/vonneumann/research/paper18-recovery-quota-20261216/CONTINUATION-GATES.md).
+   [Measured source proof](supabase/audits/2026-12-14-source-checkpoint-memory.json) ·
    [Separate portability summary](supabase/audits/2026-12-14-source-portability.json).
-2. **PAPER-08C — Define a sustainable retained-original operating envelope (P1).**
-   A faster checkpoint alone does not change the current full-prefix accounting
-   cutoff. Review per-transition growth, complete replay/tail bounds and explicit
-   continuation/succession policy. Re-measure the complete worker under target CPU/
-   memory, with held positions, overlapping/lost replies and exact terminal Stop.
-   A 1-GB diagnostic envelope is an unmeasured option, not a guaranteed $20 total
-   or an implicit fix for the 128-MiB prefix bound; no billing/resource change is
-   authorized by this research note.
-3. **PAPER-03B — Verify durable owner history beyond writer expiry (P1, parallel).**
-   The independent JWT-owner directory/summary/history reader and browser view
-   are implemented. Nineteen native cases, including the actual managed
-   non-superuser installer, and the compiled synthetic browser
-   prove the new scope, expiry independence, exact tags/amounts, lineage,
-   retirement and cancellation behavior. Finish exact-source release, guarded
-   forward migration and real-owner archive acceptance without reviving the
-   expired writer or adding a broad service-role fallback. Broader pagination
-   and lineage stress remain separately scoped.
-   [Archive contract and acceptance](PAPER-OWNER-ARCHIVE-2026-12-14.md).
-4. **PAPER-04B — Prepare a controlled successor pilot (after1–3).**
+3. **PAPER-08C — Define sustainable retained-original operation (P1).**
+   Review per-transition/wire/storage growth, complete recovery/tail bounds,
+   terminal reserves and explicit continuation/succession. Measure encoder,
+   decoder and steady-service coexistence under target resources. Current
+   accounted-byte cutoff 102,232,064B, 1-GiB native cap and finite authority remain
+   separate. No unmeasured resource/cap/billing increase follows from a codec.
+   Metadata-only retained-prefix analysis is complete: economic originals are
+   68.4% of raw wire; source checkpoints alone do not remove retained growth.
+   Physical table/TOAST/WAL and steady/encoder/decoder coexistence remain open.
+   [Growth evidence](supabase/audits/2026-12-16-paper-original-growth.json).
+4. **PAPER-04B — Prepare a controlled successor (after1 and the applicable2–3 contract gates).**
    Preserve the old terminal run and issue separately reviewed finite authority.
-   Pin the same exact Dashboard targets, source/config/CA/rollback and intended
-   operating duration. Validate provider credentials and costs before owner Start.
-   Hosted seeded/held recovery and measured operating tails precede unattended
-   restart or renewal. Recreating unexamined warmup is not the continuity repair.
-5. **DATA-02 — Improve bounded provider diagnostics and contracts (parallel).**
-   Retain reviewed gateway request IDs, safe HTTP/failure stage and repeated-block
-   episodes; distinguish reference age from receipt/retention latency. Review
-   missing/nullable Price V3 block references and unknown RPC block times. Preserve
-   old parser/packet policy versions and originals when adding fields. Never
-   synthesize a source timestamp or treat a null as a tradable observation.
+   Pin the same Dashboard targets/source/configuration/CA/rollback and declared
+   duration. Activate the saved replacement provider credentials through a fresh
+   reviewed worker deployment, then verify hosted TLS/auth, resource/recovery
+   and owner controls before Start. Implement a dedicated protocol18 hosted
+   acceptance entrypoint: existing canaries target older contracts, and native18
+   getters can allocate/lock a run. Begin with strict TLS/SCRAM metadata and zero
+   native dispatch; then separately review finite head0 allocation and actual
+   service/held/interruption/owner proof.
+   [Hosted implementation plan](services/vonneumann/research/paper18-recovery-quota-20261216/HOSTED-18-ACCEPTANCE-PLAN.md).
+   Qualify the declared paper operating contract;
+   do not describe a safe terminal restart as uninterrupted collection.
+5. **DATA-02 — Provider diagnostics and contracts (parallel).**
+   Add bounded safe request IDs, failure stage/outcome and signed quota status;
+   distinguish legal null/omitted references, source age, receipt and retention
+   latency, and repeated-block episodes. Version added metadata/policies, preserve
+   old packets/hashes, and never synthesise a timestamp or admit an unknown time.
+   The source-backed implementation/research plan is prepared locally; no provider
+   fault probe or new account is needed for the first offline review.
+
+**Further research:** the actual quota/source/continuity results must drive the
+next contract; do not treat local stopped-prefix recovery as hosted resumption.
+Deepen physical storage/WAL growth, repeated-block availability, historical data
+provenance/licensing and all-outcome costs/overfitting controls before widening
+strategy search. Keep the two EMA genes.
 
 **Deeper research:** historical warmup/backtesting needs explicit point-in-time
 bar/revision/availability and licensing/provenance review; Jupiter Price V3 has no
@@ -131,8 +176,9 @@ remain PAPER-07. Do not add genes before those comparisons justify them.
 provider-contract research and strategy comparisons can proceed in
 separate files. Serialize heavy measurements and consequential releases. All eight
 current CI jobs, native opt-ins, skip rules and shard deadlines remain enforced.
-The measured whole-module rebalance preserves all discovery multiplicities and
-fixture boundaries; its new source still requires a complete eight-job pass.
+The released whole-module rebalance preserves all discovery multiplicities and
+fixture boundaries and passed all eight jobs for PR127. Future implementation
+changes still require their applicable checks before release.
 
 **Live trading follows paper operating acceptance:** dedicate custody and risk
 limits, validate token-atomic unsigned orders, reconcile uncertain submissions
@@ -140,7 +186,9 @@ and balances/fills/P&L, then run a shadow/fault trial. Promote a fixed champion
 explicitly; evolution remains paper-only. Funding, signing, broadcast and live
 activation require separate authorization.
 
-**Broader audit:** preserve completed PR113–117 Nestegg/privacy/precision and
+**Broader audit:** review the visible Notifications unavailable indicator and
+operational alert-delivery readiness (observed, cause not yet diagnosed). Preserve
+completed PR113–117 Nestegg/privacy/precision and
 pagination scopes. Remaining work includes probe/generation pagination, preset
 default merging, stale selected trade fills, React warnings/slow data, household
 horizon/inflation, RMD ledger consistency, saved comparison eligibility and

@@ -1,0 +1,202 @@
+{
+  "accepted": true,
+  "audit_counts": {
+    "socket.bind": 2
+  },
+  "body_limit_seconds": 150,
+  "cleanup": {
+    "exit_code": 0,
+    "inspect_absence": true,
+    "label_inventory_empty": true,
+    "oom_killed": false
+  },
+  "cleanup_complete": true,
+  "client": {
+    "connection_reused": false,
+    "inventory_pages_during_request": 1,
+    "load_active_at_begin": true,
+    "load_active_at_response": true,
+    "recipes_retained_during_request": 15,
+    "request_ordinal": 1,
+    "request_seconds": 1.0927536329254508,
+    "response_bytes": 289,
+    "status": 200
+  },
+  "configuration_selected": false,
+  "date_local": "2026-12-16",
+  "diagnostic_source_sha256": {
+    "http_diagnostic.py": "2b264c47e3331004b528559cab6c9017ba052197afe619d7ed1df8851e29f3f1",
+    "recipe_http_diagnostic.py": "482212a8285bfae6de4dff5497cf8a2f1ceb10e935c34397f69be21abdf1f58e"
+  },
+  "economic_getter_calls": 0,
+  "elapsed_seconds": 13.342787610832602,
+  "feed_constructed": false,
+  "format": "dashboard-paper18-retained-recipe-http-v1",
+  "full_service_recovery_acceptance": false,
+  "health_under_active_restore_observed": true,
+  "host_limit_seconds": 200,
+  "image": "sha256:ff65dcc9a8d56f61b82aadc49f1d1b2fb354c7d7579cc16e9fe3d10dd9d15f33",
+  "input_manifest_sha256": "e78143b787fdcf2f7e101d62563bd307147b10f57696b9a50bc7300052fe8293",
+  "loop_errors": {},
+  "loop_lag": {
+    "interval_seconds": 0.25,
+    "max_lag_seconds": 0.3544828020967543,
+    "over_five_seconds": 0,
+    "over_one_second": 0,
+    "samples": 3,
+    "sum_lag_seconds": 0.6559050236828625
+  },
+  "maintained_recovery_budget": {
+    "checkpoint_import": false,
+    "elapsed_seconds": 1.929573146160692,
+    "fetched_wire_bytes": 356718,
+    "limit_reason": null,
+    "max_bytes": 134217728,
+    "max_entries": 1024,
+    "max_pages": 4096,
+    "max_seconds": 900,
+    "method": "full_original_verification_and_replay",
+    "pages": 2,
+    "replayed_entries": 0
+  },
+  "mutation_attempts": 0,
+  "operator_sha256": "5af1b8366d879d48f5ab471e9cd826a5c3d6461a44920bbce330715ff1fc0912",
+  "original_failed_poll_ordinal_known": false,
+  "private_receipt_sha256": {
+    "attempt-original.json": "4e470e0674a132f1c5e8b5366b841fa088f950262c502095aeea6341c2d09c64",
+    "cleanup-original.json": "2a10b98479834a35d67fd5561f3fdd5393bb5857a8548539955d872c47ebe463",
+    "events-original.json": "bb476646933cb00c10dcdbf7af102cebbfed82d8c320dc5b5779888fb9228a10",
+    "process-original.json": "e85ddc085e21d84745673183956801ed9149bcc8980adbb0130a0d8687cd0024"
+  },
+  "provider_calls": 0,
+  "reads": {
+    "calls": {
+      "artifact_inventory": 2,
+      "inventory_metadata": 3
+    },
+    "elapsed_seconds": 13.342446260154247,
+    "integrity_file_bytes": 105538985,
+    "metadata_bytes": 1757411,
+    "mutation_attempts": 0,
+    "pages": 5,
+    "provider_attempts": 0,
+    "terminal_gets": 0,
+    "total_bytes": 2114129,
+    "wire_bytes": 356718
+  },
+  "replayed_entries": 0,
+  "resources_after": {
+    "cpu_period_us": 100000,
+    "cpu_quota_us": 50000,
+    "cpu_stat": {
+      "burst_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nr_bursts": 0,
+      "nr_periods": 180,
+      "nr_throttled": 177,
+      "system_usec": 120762,
+      "throttled_usec": 9039997,
+      "usage_usec": 8905726,
+      "user_usec": 8784963
+    },
+    "memory_current": 180686848,
+    "memory_events": {
+      "high": 0,
+      "low": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_group_kill": 0,
+      "oom_kill": 0
+    },
+    "memory_max": 499998720,
+    "memory_peak": 180744192,
+    "memory_requested": 500000000,
+    "memory_rounding_delta": -1280,
+    "memory_stat": {
+      "active_file": 0,
+      "anon": 139120640,
+      "file": 38227968,
+      "file_mapped": 0,
+      "inactive_file": 38232064,
+      "kernel": 3186688,
+      "shmem": 0,
+      "slab": 2545672
+    },
+    "process_peak_rss_bytes": 167886848,
+    "swap_max": 0
+  },
+  "resources_before": {
+    "cpu_period_us": 100000,
+    "cpu_quota_us": 50000,
+    "cpu_stat": {
+      "burst_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nr_bursts": 0,
+      "nr_periods": 47,
+      "nr_throttled": 46,
+      "system_usec": 33633,
+      "throttled_usec": 2266444,
+      "usage_usec": 2330570,
+      "user_usec": 2296937
+    },
+    "memory_current": 60469248,
+    "memory_events": {
+      "high": 0,
+      "low": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_group_kill": 0,
+      "oom_kill": 0
+    },
+    "memory_max": 499998720,
+    "memory_peak": 60469248,
+    "memory_requested": 500000000,
+    "memory_rounding_delta": -1280,
+    "memory_stat": {
+      "active_file": 0,
+      "anon": 59125760,
+      "file": 106496,
+      "file_mapped": 0,
+      "inactive_file": 106496,
+      "kernel": 1159168,
+      "shmem": 0,
+      "slab": 878808
+    },
+    "process_peak_rss_bytes": 75104256,
+    "swap_max": 0
+  },
+  "restore": {
+    "inventory": {
+      "added_yields": 0,
+      "cpu_seconds": 0.022770708999999556,
+      "empty_pages": 0,
+      "failed_pages": 0,
+      "last_cursor": 2033,
+      "max_page_cpu_seconds": 0.014445541999998923,
+      "max_page_wall_seconds": 0.014490188099443913,
+      "pages": 2,
+      "query_changed": false,
+      "rows": 50,
+      "wall_seconds": 0.022815457079559565,
+      "wire_bytes": 356718,
+      "worker_threads": 0
+    },
+    "retained_recipe_count": 33,
+    "task_cancelled": true,
+    "task_done": true,
+    "through_sequence": 2016
+  },
+  "restore_complete_before_cleanup": false,
+  "retry": false,
+  "scope": "whole sealed-handoff integrity scan followed by partial retained-recipe store restoration and one first HTTP request",
+  "semantic_scope": "recipe-store-only",
+  "server_errors": {},
+  "setup_times": {
+    "canonical_construction_cpu_seconds": 2.8520769029999995,
+    "canonical_construction_wall_seconds": 5.701251804828644,
+    "whole_handoff_integrity_cpu_seconds": 2.8580131490000005,
+    "whole_handoff_integrity_wall_seconds": 5.710754564963281
+  },
+  "whole_five_file_integrity_read_required": true,
+  "whole_five_file_integrity_verified": true
+}

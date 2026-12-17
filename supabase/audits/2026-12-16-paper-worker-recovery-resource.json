@@ -1,0 +1,144 @@
+{
+  "accepted": false,
+  "claims": {
+    "automatic_retry": false,
+    "cold_cache_proven": false,
+    "fresh_native_authentication": false,
+    "hosted_acceptance": false,
+    "open_run_restart_acceptance": false,
+    "outside_emulation_overhead_included": false,
+    "outside_vm_filesystem_cache_included": false,
+    "production_changes": false,
+    "profitability": false,
+    "unattended_continuity": false
+  },
+  "cleanup": {
+    "inspect_absence": true,
+    "label_inventory_empty": true,
+    "owned_label_verified": true
+  },
+  "date_local": "2026-12-16",
+  "elapsed_seconds": 73.30573769425973,
+  "exception_type": "ReadError",
+  "failure_reason": "trial_failed",
+  "format": "dashboard-paper18-worker-recovery-resource-v1",
+  "full_prefix_recovery_accepted": false,
+  "image_id": "sha256:ff65dcc9a8d56f61b82aadc49f1d1b2fb354c7d7579cc16e9fe3d10dd9d15f33",
+  "input_manifest_sha256": "e78143b787fdcf2f7e101d62563bd307147b10f57696b9a50bc7300052fe8293",
+  "limits": {
+    "bytes": 134217728,
+    "checkpoint_import": false,
+    "economic_entries": 1024,
+    "first_input_open_through_shutdown_seconds": 900,
+    "host_deadline_seconds": 1050,
+    "pages": 4096
+  },
+  "native_protocol": 18,
+  "native_rpc_body_sha256": "68b4e05da3ca906562687318578978d167af8c7ba24df6dff1f9c80156e9d60a",
+  "operator_sha256": "182e4af62c609c5f88a1f6bb9b04ddc181ab7cecc05325f56f9970aec2402eec",
+  "owner_id": "51406818-2224-4300-91ff-83fe73af40bd",
+  "partial_peak_is_full_recovery_peak": false,
+  "private_receipt_sha256": {
+    "attempt": "73ac81bc9104f9f67514860507a8a242f3b9bbb7e53db9fd67642a348cd99bc6",
+    "cleanup": "42e8121d56a900821b66eb71e94a395a59e9856616185c2d3a7a45c047e3d7b0",
+    "events": "41efe4eb1fa8158270dbbefb8111b68eaf43fe9672a8c2f0d482a4c38c311733",
+    "process": "5533118aeab6b13e70d5965ce4527e0adf6cac0f694dae5702545bb48e2687ec"
+  },
+  "process": {
+    "exit_code": 1,
+    "host_seconds": 88.30806249938905,
+    "oom_killed": false,
+    "stderr_bytes": 0,
+    "stdout_bytes": 2006
+  },
+  "quota": {
+    "cpu": 0.5,
+    "effective_memory_bytes": 499998720,
+    "requested_memory_bytes": 500000000,
+    "swap_bytes": 0
+  },
+  "reads": {
+    "calls": {
+      "artifact_inventory": 53,
+      "binding_selection": 1,
+      "config_selection": 1,
+      "get": 1,
+      "get_closing": 1,
+      "head": 1,
+      "inventory_metadata": 3
+    },
+    "elapsed_seconds": 73.30568773625419,
+    "integrity_file_bytes": 105538985,
+    "metadata_bytes": 2123140,
+    "mutation_attempts": 0,
+    "pages": 61,
+    "provider_attempts": 0,
+    "terminal_gets": 1,
+    "total_bytes": 12546386,
+    "wire_bytes": 10423246
+  },
+  "resource_after": {
+    "cpu_period_us": 100000,
+    "cpu_quota_us": 50000,
+    "cpu_stat": {
+      "burst_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nr_bursts": 0,
+      "nr_periods": 830,
+      "nr_throttled": 829,
+      "system_usec": 551980,
+      "throttled_usec": 59442561,
+      "usage_usec": 41474408,
+      "user_usec": 40922428
+    },
+    "memory_current": 221315072,
+    "memory_events": {
+      "high": 0,
+      "low": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_group_kill": 0,
+      "oom_kill": 0
+    },
+    "memory_max": 499998720,
+    "memory_peak": 224718848,
+    "memory_requested": 500000000,
+    "memory_rounding_delta": -1280,
+    "memory_stat": {
+      "active_file": 2228224,
+      "anon": 179097600,
+      "file": 38277120,
+      "file_mapped": 1441792,
+      "inactive_file": 36052992,
+      "kernel": 3428352,
+      "shmem": 0,
+      "slab": 2613968
+    },
+    "process_peak_rss_bytes": 177946624,
+    "swap_max": 0
+  },
+  "run_id": "730bbbdb-9af1-4e94-a9cd-d3d5c6b6ebc5",
+  "scope": "attempted complete retained stopped-prefix local Linux service recovery with forensic storage",
+  "selector_sha256": "eb4fcf31b8be646bf06c94764cbb9872fd4e2ef6e78786011fc74cd7bec82c52",
+  "service_last_failure": null,
+  "source_files": {
+    "adapter.py": {
+      "bytes": 26263,
+      "sha256": "905eb5137b79c34db558ceb5e4757bb87174e5f2b009e3de012be7716d13d5d0"
+    },
+    "runtime-manifest.json": {
+      "bytes": 20697,
+      "sha256": "8156895121d63c140e457b6b2b640522ad29cd9959a097416d7030093c2efbb8"
+    },
+    "trial.py": {
+      "bytes": 20357,
+      "sha256": "c52c11fb005591610a5d8d1f651ebfcf4bc8f43d6462f8da22914476a7bc86cb"
+    }
+  },
+  "source_sha256": "50f01a120c822c1d84cad9b21588232a254794ca2c37492dae20498f16161ddb",
+  "stage": "service_recovery",
+  "timezone": "America/Denver",
+  "verified_counts": {
+    "verified_entries": 0
+  }
+}

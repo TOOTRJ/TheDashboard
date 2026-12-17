@@ -1,5 +1,9 @@
 # Durable owner paper history — December 14, 2026
 
+**Released and production-owner verified through PR127.** The exact release
+record is [here](RELEASE-PR127-ACCEPTANCE-2026-12-14.md). Preparation results and
+failed trials below retain their original source scope.
+
 This change separates saved paper history from the current worker's finite
 write credential. The production browser baseline showed the stopped run at
 transition 423 and generation 1, including two held paper positions, while its
@@ -163,14 +167,23 @@ all eight CI jobs. Its production installation was refused: the original native
 fixture used a superuser and had missed the managed operator's absent schema
 CREATE permission. Independent readback found no new function or migration-history
 row and unchanged native originals, accounting, bindings and catalogue. That
-attempt and its receipt remain retained. The managed-schema correction requires
-new non-superuser acceptance and a fresh exact-head CI run; the earlier pass does
-not accept the correction.
+attempt and its receipt remain retained. At that pre-release stage, the correction
+required new non-superuser acceptance and a fresh exact-head CI run; the earlier
+pass did not accept the correction.
 
 The managed-corrected `5f45d6f3` head later completed six CI jobs, with ordinary1
 and SQL3 reaching their fixed child deadlines rather than an assertion failure.
 No corrected production migration or merge occurred under that failed head.
 The measured selection repair moves three complete modules, retaining every
 test occurrence, fixture boundary, opt-in and deadline. Fourteen runner guards
-and the new 75-case ordinary composition pass locally. A fresh eight-job result
-remains required; timing projections and partial CI results are not acceptance.
+and the new 75-case ordinary composition passed locally. At that stage, a fresh
+eight-job result was still required; timing projections and partial CI results
+were not acceptance.
+
+Final acceptance supersedes those pending gates: reviewed head
+1332b7cae62a41cc4fb76ffc7432774dd20be317 passed all eight jobs in run 49450357852;
+normal merge a623f62a81a465b4ae27678ec4c61fabf9cb71fc has the identical tree.
+The corrected migration e48415a6… installed and passed exact readback/anonymous
+denial. Real-owner acceptance covers 423 originals over 17 pages, selection 240
+and terminal 423 with two held positions. The complete source/deployment/scope
+record is [here](RELEASE-PR127-ACCEPTANCE-2026-12-14.md).

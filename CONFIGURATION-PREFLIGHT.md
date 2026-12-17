@@ -1,5 +1,67 @@
 # Dashboard configuration and access preflight
 
+## December16: exact targets verified; local resource gate failed
+
+Fresh read-only verification matches GitHub TOOTRJ/TheDashboard1141090963 and
+biggrizzly11, Vercel the-dashboard/prj_wFUe9k9USVreOQcmQKNWRAVsx5fH in the exact
+team, Supabase The Dashboard/fxpxsciltakyypunglzr in cqfnnaunmupdyobkyqfo, and the
+pinned Railway project/workspace/environment/service. Dedicated Vercel62.0.0/
+auth0.3.9 file storage and Keychain guard remain valid; no login is needed.
+Railway deployment60748965-98e6-45c2-80b0-d87f3718b8ba,0.5CPU/500,000,000B,
+NEVER restart and the expired terminal run remain unchanged. No cloud mutation,
+provider call, worker restart, owner control or credential change occurred.
+
+The reviewed selector curated all4808 records/100,010,546 wire bytes into an
+unchanged-original five-file handoff. A cross-UID dummy probe passed. Only copied
+read-only leaves beneath an owned0700 ignoredssl directory were mounted;
+originals stayed0600 and no credential/environment folder entered the container.
+Earlier Colima bind-path refusals remain retained without changing shared config.
+
+Two full cases failed HTTP reads. After the six-request sampler proof, the final
+full case completed114 health replies but failed900s recovery at975.105s before
+economic replay. Max loop delay155.995s and late
+observation of the outer900s deadline expose ineffective cooperative wall bounds
+under this load. A140.125s successful HTTP request used60s phase/inactivity
+limits, not a total-request deadline. Partial cgroup
+peak311,484,416B and no OOM are not full resource acceptance. All three cases
+had zero provider/write attempts and verified exact cleanup. No quota increase,
+automatic retry or production activation follows. Source-restoration
+responsiveness/cancellation is the next implementation gate; the dedicated
+protocol18 hosted plan is prepared for after applicable local acceptance.
+No user account setup is currently needed.
+[Investigation, receipt and ordered gates](PAPER-WORKER-RESOURCE-TRIAL-2026-12-16.md).
+
+## December16: dependency release gate
+
+PR128's initial workflow49971347022 failed its full advisory gate on newly
+published semver GHSA-rfgr-cjwv-66j6. The minimal four-node patch changes only
+versions/official tarballs/integrities to6.3.2/7.8.6. A clean isolated install and
+both full/production audits pass with zero findings/exceptions; all seven parent
+ranges and unrelated lock metadata are unchanged. New exact-head CI and later
+production readback remain required. No advisory exception is introduced.
+[Security patch record](SECURITY-SEMVER-2026-12-16.md).
+
+## December 14: PR127 verified production owner archive
+
+PR127 is merged as `a623f62a81a465b4ae27678ec4c61fabf9cb71fc`, with a tree identical
+to reviewed head 1332b7cae62a41cc4fb76ffc7432774dd20be317. All eight required jobs
+in run 49450357852 pass. Exact Dashboard production
+`dpl_3aKsFbYc3LtJ739Vaj1WnxgTjGW9`, its canonical alias and all four public boundary
+checks pass. The exact Supabase forward migration, function/grant/history checks,
+original metadata preservation and three anonymous 42501 denials pass. Actual
+owner acceptance covers all 423 display originals over 17 pages, selection 240,
+terminal 423, two held positions and first-page return, with zero archive alerts
+or inspected console errors/warnings. Worker remains stopped and its exact
+Railway deployment/profile are unchanged. Other projects, shared profiles,
+credentials, billing and the user's historical migration edit were untouched.
+
+[Verified release and precise limits](RELEASE-PR127-ACCEPTANCE-2026-12-14.md).
+The next gate is reviewed current-profile whole-service recovery resource
+acceptance and an explicit operating/continuity contract, followed by hosted and
+successor gates. No further account setup is currently required. The older
+December 14 preparation and failed-trial notes below retain their historical
+source scope; they do not override this release record.
+
 ## December 14 recovery and owner archive implementation preflight
 
 Fresh identity checks match the authorized GitHub repository/user, Vercel
