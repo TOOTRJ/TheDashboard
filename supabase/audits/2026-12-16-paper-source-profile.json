@@ -1,0 +1,447 @@
+{
+  "claims": {
+    "actual_forensic_acceptance": false,
+    "deadline_responsiveness_proven": false,
+    "exclusive_cpu_attribution": false,
+    "full_service_recovery": false,
+    "hosted_acceptance": false,
+    "native_arm64": true,
+    "synthetic_only": true,
+    "target_quota_acceptance": false
+  },
+  "cleanup": {
+    "exit_code": 0,
+    "kill_sent": false,
+    "reaped": true,
+    "started": true
+  },
+  "completed": true,
+  "date_local": "2026-12-16",
+  "elapsed_seconds": 16.509527999907732,
+  "format": "dashboard-paper18-source-profile-public-v1",
+  "limits": {
+    "child_seconds": 175,
+    "events": 48,
+    "output_bytes": 65536,
+    "parent_seconds": 180
+  },
+  "phases": [
+    {
+      "counts": {
+        "cache_count": 0,
+        "marks": 930,
+        "recipes": 930,
+        "wire_checks": 0
+      },
+      "cpu_seconds": 2.914787,
+      "phase": "fixture",
+      "units": [
+        {
+          "calls": 930,
+          "completed": 930,
+          "cpu_seconds": 2.9094910000000005,
+          "failed": 0,
+          "max_cpu_seconds": 0.0037079999999999336,
+          "max_wall_seconds": 0.003726082853972912,
+          "unit": "literal_recipe",
+          "wall_seconds": 2.9096600506454706
+        }
+      ],
+      "wall_seconds": 2.9150140825659037
+    },
+    {
+      "counts": {
+        "cache_count": 0,
+        "marks": 930,
+        "recipes": 932,
+        "wire_checks": 0
+      },
+      "cpu_seconds": 2.038202,
+      "phase": "direct_initial",
+      "units": [
+        {
+          "calls": 2,
+          "completed": 2,
+          "cpu_seconds": 1.2600540000000007,
+          "failed": 0,
+          "max_cpu_seconds": 0.6310790000000002,
+          "max_wall_seconds": 0.6310918750241399,
+          "unit": "freeze_records",
+          "wall_seconds": 1.260073292069137
+        },
+        {
+          "calls": 1,
+          "completed": 1,
+          "cpu_seconds": 0.8561329999999998,
+          "failed": 0,
+          "max_cpu_seconds": 0.8561329999999998,
+          "max_wall_seconds": 0.8561462908983231,
+          "unit": "derive_sampled_history",
+          "wall_seconds": 0.8561462908983231
+        },
+        {
+          "calls": 1,
+          "completed": 1,
+          "cpu_seconds": 0.1718440000000001,
+          "failed": 0,
+          "max_cpu_seconds": 0.1718440000000001,
+          "max_wall_seconds": 0.17185050062835217,
+          "unit": "derive_close_series",
+          "wall_seconds": 0.17185050062835217
+        }
+      ],
+      "wall_seconds": 2.038271707482636
+    },
+    {
+      "counts": {
+        "cache_count": 0,
+        "marks": 930,
+        "recipes": 934,
+        "wire_checks": 0
+      },
+      "cpu_seconds": 0.5649519999999999,
+      "phase": "direct_following",
+      "units": [
+        {
+          "calls": 2,
+          "completed": 2,
+          "cpu_seconds": 0.041818999999999384,
+          "failed": 0,
+          "max_cpu_seconds": 0.020938999999999375,
+          "max_wall_seconds": 0.020938582718372345,
+          "unit": "freeze_records",
+          "wall_seconds": 0.04181866534054279
+        },
+        {
+          "calls": 1,
+          "completed": 1,
+          "cpu_seconds": 0.3588560000000003,
+          "failed": 0,
+          "max_cpu_seconds": 0.3588560000000003,
+          "max_wall_seconds": 0.36052612494677305,
+          "unit": "derive_sampled_history",
+          "wall_seconds": 0.36052612494677305
+        },
+        {
+          "calls": 2,
+          "completed": 2,
+          "cpu_seconds": 0.34142099999999953,
+          "failed": 0,
+          "max_cpu_seconds": 0.17430399999999935,
+          "max_wall_seconds": 0.17430245876312256,
+          "unit": "derive_close_series",
+          "wall_seconds": 0.34145175013691187
+        }
+      ],
+      "wall_seconds": 0.5666565410792828
+    },
+    {
+      "counts": {
+        "cache_count": 930,
+        "marks": 930,
+        "recipes": 934,
+        "wire_checks": 930
+      },
+      "cpu_seconds": 3.082059,
+      "phase": "cold_marks",
+      "units": [
+        {
+          "calls": 930,
+          "completed": 930,
+          "cpu_seconds": 3.075974999999997,
+          "failed": 0,
+          "max_cpu_seconds": 0.0057920000000004634,
+          "max_wall_seconds": 0.008004666306078434,
+          "unit": "reader_mark",
+          "wall_seconds": 3.0824973294511437
+        }
+      ],
+      "wall_seconds": 3.0886795837432146
+    },
+    {
+      "counts": {
+        "cache_count": 930,
+        "marks": 930,
+        "recipes": 934,
+        "wire_checks": 1860
+      },
+      "cpu_seconds": 0.003534000000000148,
+      "phase": "warm_mark_hits",
+      "units": [
+        {
+          "calls": 930,
+          "completed": 930,
+          "cpu_seconds": 0.000844000000000733,
+          "failed": 0,
+          "max_cpu_seconds": 7.000000000090267e-06,
+          "max_wall_seconds": 6.625428795814514e-06,
+          "unit": "reader_mark",
+          "wall_seconds": 0.0008421903476119041
+        }
+      ],
+      "wall_seconds": 0.0035341251641511917
+    },
+    {
+      "counts": {
+        "cache_count": 931,
+        "marks": 930,
+        "recipes": 934,
+        "wire_checks": 1861
+      },
+      "cpu_seconds": 1.5346100000000007,
+      "phase": "warm_history_initial",
+      "units": [
+        {
+          "calls": 1,
+          "completed": 1,
+          "cpu_seconds": 1.5336409999999994,
+          "failed": 0,
+          "max_cpu_seconds": 1.5336409999999994,
+          "max_wall_seconds": 1.5351263750344515,
+          "unit": "reader_history",
+          "wall_seconds": 1.5351263750344515
+        },
+        {
+          "calls": 915,
+          "completed": 915,
+          "cpu_seconds": 0.0008040000000075764,
+          "failed": 0,
+          "max_cpu_seconds": 4.999999999810711e-06,
+          "max_wall_seconds": 4.166737198829651e-06,
+          "unit": "reader_mark",
+          "wall_seconds": 0.0007900707423686981
+        },
+        {
+          "calls": 2,
+          "completed": 2,
+          "cpu_seconds": 1.2884649999999986,
+          "failed": 0,
+          "max_cpu_seconds": 0.6502009999999991,
+          "max_wall_seconds": 0.6516602095216513,
+          "unit": "freeze_records",
+          "wall_seconds": 1.2899471670389175
+        },
+        {
+          "calls": 1,
+          "completed": 1,
+          "cpu_seconds": 0.8659740000000014,
+          "failed": 0,
+          "max_cpu_seconds": 0.8659740000000014,
+          "max_wall_seconds": 0.8659970834851265,
+          "unit": "derive_sampled_history",
+          "wall_seconds": 0.8659970834851265
+        }
+      ],
+      "wall_seconds": 1.536094999872148
+    },
+    {
+      "counts": {
+        "cache_count": 932,
+        "marks": 930,
+        "recipes": 934,
+        "wire_checks": 1862
+      },
+      "cpu_seconds": 0.3806309999999993,
+      "phase": "warm_history_following",
+      "units": [
+        {
+          "calls": 2,
+          "completed": 2,
+          "cpu_seconds": 0.37972999999999857,
+          "failed": 0,
+          "max_cpu_seconds": 0.3797289999999993,
+          "max_wall_seconds": 0.37974479142576456,
+          "unit": "reader_history",
+          "wall_seconds": 0.37974629178643227
+        },
+        {
+          "calls": 30,
+          "completed": 30,
+          "cpu_seconds": 2.7000000004662184e-05,
+          "failed": 0,
+          "max_cpu_seconds": 1.0000000010279564e-06,
+          "max_wall_seconds": 1.2917444109916687e-06,
+          "unit": "reader_mark",
+          "wall_seconds": 3.108568489551544e-05
+        },
+        {
+          "calls": 2,
+          "completed": 2,
+          "cpu_seconds": 0.04151300000000191,
+          "failed": 0,
+          "max_cpu_seconds": 0.020815000000000694,
+          "max_wall_seconds": 0.020815541967749596,
+          "unit": "freeze_records",
+          "wall_seconds": 0.04151379130780697
+        },
+        {
+          "calls": 1,
+          "completed": 1,
+          "cpu_seconds": 0.35457099999999997,
+          "failed": 0,
+          "max_cpu_seconds": 0.35457099999999997,
+          "max_wall_seconds": 0.35457800049334764,
+          "unit": "derive_sampled_history",
+          "wall_seconds": 0.35457800049334764
+        },
+        {
+          "calls": 1,
+          "completed": 1,
+          "cpu_seconds": 0.1747689999999995,
+          "failed": 0,
+          "max_cpu_seconds": 0.1747689999999995,
+          "max_wall_seconds": 0.1747777909040451,
+          "unit": "derive_close_series",
+          "wall_seconds": 0.1747777909040451
+        }
+      ],
+      "wall_seconds": 0.38064679224044085
+    },
+    {
+      "counts": {
+        "cache_count": 0,
+        "marks": 930,
+        "recipes": 934,
+        "wire_checks": 1862
+      },
+      "cpu_seconds": 0.7386949999999999,
+      "phase": "cold_store_load",
+      "units": [],
+      "wall_seconds": 0.747985708527267
+    },
+    {
+      "counts": {
+        "cache_count": 916,
+        "marks": 930,
+        "recipes": 934,
+        "wire_checks": 1863
+      },
+      "cpu_seconds": 4.531528,
+      "phase": "cold_store_history_initial",
+      "units": [
+        {
+          "calls": 1,
+          "completed": 1,
+          "cpu_seconds": 4.530566,
+          "failed": 0,
+          "max_cpu_seconds": 4.530566,
+          "max_wall_seconds": 4.530682583339512,
+          "unit": "reader_history",
+          "wall_seconds": 4.530682583339512
+        },
+        {
+          "calls": 915,
+          "completed": 915,
+          "cpu_seconds": 3.007029999999995,
+          "failed": 0,
+          "max_cpu_seconds": 0.003404999999998992,
+          "max_wall_seconds": 0.003407207317650318,
+          "unit": "reader_mark",
+          "wall_seconds": 3.006998436525464
+        },
+        {
+          "calls": 2,
+          "completed": 2,
+          "cpu_seconds": 1.2768449999999998,
+          "failed": 0,
+          "max_cpu_seconds": 0.6393719999999998,
+          "max_wall_seconds": 0.6393887093290687,
+          "unit": "freeze_records",
+          "wall_seconds": 1.2768820011988282
+        },
+        {
+          "calls": 1,
+          "completed": 1,
+          "cpu_seconds": 0.8665240000000001,
+          "failed": 0,
+          "max_cpu_seconds": 0.8665240000000001,
+          "max_wall_seconds": 0.8665522504597902,
+          "unit": "derive_sampled_history",
+          "wall_seconds": 0.8665522504597902
+        }
+      ],
+      "wall_seconds": 4.531645875424147
+    },
+    {
+      "counts": {
+        "cache_count": 932,
+        "marks": 930,
+        "recipes": 934,
+        "wire_checks": 1864
+      },
+      "cpu_seconds": 0.4309309999999975,
+      "phase": "cold_store_history_following",
+      "units": [
+        {
+          "calls": 2,
+          "completed": 2,
+          "cpu_seconds": 0.43002899999999755,
+          "failed": 0,
+          "max_cpu_seconds": 0.4300280000000001,
+          "max_wall_seconds": 0.4300422500818968,
+          "unit": "reader_history",
+          "wall_seconds": 0.43004379235208035
+        },
+        {
+          "calls": 30,
+          "completed": 30,
+          "cpu_seconds": 0.04951099999999542,
+          "failed": 0,
+          "max_cpu_seconds": 0.003365999999999758,
+          "max_wall_seconds": 0.003365917131304741,
+          "unit": "reader_mark",
+          "wall_seconds": 0.04950983449816704
+        },
+        {
+          "calls": 2,
+          "completed": 2,
+          "cpu_seconds": 0.04183700000000101,
+          "failed": 0,
+          "max_cpu_seconds": 0.020991999999999678,
+          "max_wall_seconds": 0.020990583114326,
+          "unit": "freeze_records",
+          "wall_seconds": 0.04183491598814726
+        },
+        {
+          "calls": 1,
+          "completed": 1,
+          "cpu_seconds": 0.35519199999999884,
+          "failed": 0,
+          "max_cpu_seconds": 0.35519199999999884,
+          "max_wall_seconds": 0.35520725045353174,
+          "unit": "derive_sampled_history",
+          "wall_seconds": 0.35520725045353174
+        },
+        {
+          "calls": 1,
+          "completed": 1,
+          "cpu_seconds": 0.17539599999999922,
+          "failed": 0,
+          "max_cpu_seconds": 0.17539599999999922,
+          "max_wall_seconds": 0.17539541609585285,
+          "unit": "derive_close_series",
+          "wall_seconds": 0.17539541609585285
+        }
+      ],
+      "wall_seconds": 0.43094583321362734
+    }
+  ],
+  "platform": "darwin-arm64",
+  "python": "3.12.14",
+  "retained_metadata_sha256": "5842b78fcc77ef0dc0d05973aee37e9f0cea4bf8de4bf51d6b12ed1d8cd081be",
+  "scope": "synthetic source reconstruction only; native macOS arm64; nested timers inclusive",
+  "skipped_phases": [],
+  "source_sha256": {
+    "profile.py": "4d1fff2a3832cafc07dfe1abcdc42039d5af4e0f82a72f99c9018b029667541d",
+    "tests/security_support.py": "d0ff1adaa35cd4dab046fae2ead824a0ee51cae0a1e501096a040c08cf8b7783",
+    "tests/test_prospective_artifacts.py": "6dae5b858f033d4e58482b854a80638d2d0fefb5b24eff35a9255a1f1dcd0c04",
+    "tests/test_prospective_source_v3.py": "54e785b9d2cbdfdb030c2cb72a61d20c08e5f755f79a4d72a4e3c3bbe6f24c07",
+    "vonneumann/core/prospective_artifacts.py": "c91f852aa40085fb2e4077bfa3b120d7d76a28f0a3cf2444430cfea4b80e88f0",
+    "vonneumann/core/prospective_runtime.py": "3784ddbc683fa75505839b5eba28fb045dec3e36cc348521e4adf11418515d50",
+    "vonneumann/market/prospective_source_v3.py": "ba6f4e838fb040102df1ac22ae16e80e0001af46520df21dfea9a2722be26001",
+    "vonneumann/market/provider_acquisition_v3.py": "ff324f4676e161c6c2915e8403f9ac02ef032184368c155011a728e9df18e5fa",
+    "vonneumann/market/provider_derivation_v3.py": "7585e070f824a491fbfafc61ec5b31e82042de8acd10a80d4c7bafa8f8ced833"
+  },
+  "source_unchanged": true,
+  "timezone": "America/Denver"
+}

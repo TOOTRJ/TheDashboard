@@ -64,6 +64,16 @@ full acceptance. All earlier failures and narrower passing cases remain intact.
 [Final negative receipt](supabase/audits/2026-12-16-paper-worker-recovery-fresh-probe.json) ·
 [Investigation](PAPER-WORKER-RESOURCE-TRIAL-2026-12-16.md).
 
+**Source profiling follow-up — local, separate from PR128.** The single public
+930-record synthetic diagnostic completed all ten phases in16.510s on native
+arm64, with unchanged sources and clean child reaping. Initial history took
+1.536s with prewarmed marks and4.532s in an independent cold store, including
+915 repeated mark reconstructions. Timers are inclusive; neither those wall
+times nor the emulated quota failure predict native Railway throughput.
+This supports the proof-preserving resolver/cooperative-validation repair;
+full service recovery, cancellation and hosted acceptance remain unproved.
+[Profile result and limits](services/vonneumann/research/paper18-source-profile-20261216/RESULTS.md).
+
 | ID | Current status | Remaining evidence |
 | --- | --- | --- |
 | PAPER-01 | Two-EMA mechanism released; actual first replacement verified | Preserve equal capital,460-pair domain, deterministic mutation and lineage. Empirical strategy edge remains PAPER-07. |
@@ -103,8 +113,9 @@ release. [Patch scope and evidence](SECURITY-SEMVER-2026-12-16.md).
 1. **PAPER-02/05 — Repair recovery responsiveness, then pass the resource gate (P1).**
    Preparation, synthetic guards and measured trial are complete; acceptance is
    **failed**. Preserve all three full sources/negatives and the sampler fix.
-   Profile the synchronous source-restoration units using bounded phase/cancel
-   evidence. [Concrete repair plan](services/vonneumann/research/paper18-recovery-quota-20261216/RECOVERY-RESPONSIVENESS-PLAN.md). Restore effective health/Stop/deadline responsiveness while
+   The public synthetic phase profile is complete. Localize remaining target
+   workload costs and add real-work cancellation evidence before changing
+   the synchronous source-restoration units. [Concrete repair plan](services/vonneumann/research/paper18-recovery-quota-20261216/RECOVERY-RESPONSIVENESS-PLAN.md). Restore effective health/Stop/deadline responsiveness while
    preserving canonical types, original/hash/state equality, one cumulative
    read budget and detached publication. A thread alone is not proof of safe
    cancellation or journal ownership. Review focused synthetic proof before
