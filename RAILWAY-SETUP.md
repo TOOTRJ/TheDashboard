@@ -3,7 +3,34 @@
 The user approved a **$20/month ceiling for the initial paper pilot** on 2026-10-07.
 It does not authorize account-wide billing changes or edits to other projects.
 
-## December 14 current service and next hosted gates
+## December16 current service: closed resource-trial baseline
+
+The exact same project/workspace/production/service now runs SUCCESS deployment
+`6de5c84c-e346-4fd8-bbc4-9cb766cc166e` in the existing `paper-v6-closed` factory.
+The reviewed cutover preserved the fresh27-value application configuration
+privately, staged/read back exactly8 closed values, and used a current-service
+redeploy. Provider/native credentials are absent from this maintenance runtime;
+replacement keys remain in the ignored private snapshot for the later pilot.
+No old native authority is restored.
+
+The rebuilt image differs from607, while fresh142-file50f/lock35ff/Python3.12.14/
+binary4db checks pass. One actual stateless closed restart recovered to instance
+`cc27b941-bbfd-4fa4-9e01-2c3c37eb49a6`; all five public HTTP boundaries and
+fixed-PID1/socket/health cgroup correlation pass. Allocation remains one0.5CPU/
+500,000,000B requested (499,998,720B effective), swap0, NEVER/no sleep/overlap0/
+drain30. Post-restart sampled whole-cgroup usage80,764,928B is not full recovery
+resource acceptance. The expired/applied old run and all head/counts are freshly
+verified unchanged by read-only metadata.
+
+The supervised retained-copy trial is prepared and all five local payloads are
+hash-verified. Specific browser upload approval is pending; no private upload,
+hosted replay, new writer, provider request or Start has occurred. Keep this
+verified closed configuration after the experiment. Vercel main merges still do
+not deploy this worker. [Actual operations and acceptance limits](PAPER-WORKER-CLOSED-BASELINE-2026-12-16.md).
+
+The following dated checkpoints describe their historical state.
+
+## December 14 service checkpoint and next hosted gates
 
 The exact Dashboard project/workspace/production/service identities are verified.
 Deployment 60748965-98e6-45c2-80b0-d87f3718b8ba remains SUCCESS. Its last accepted

@@ -19,8 +19,10 @@ ineligible assessments; two complete generations are not claimed.
 Run `730bbbdb-9af1-4e94-a9cd-d3d5c6b6ebc5` closed with reason `recovery` on
 **December 3 at 09:18:48 MST**. Its authorization expired **December 8 at 00:22 MST**.
 The original423 entries,2,207 sources,2,178 recipes and retained accounts/holdings
-remain intact. The exact Railway deployment still responds to health checks;
-that is not an open or collecting paper run. The hourly monitor stopped after
+remain intact. Railway now runs the verified stateless closed maintenance
+deployment `6de5c84c-e346-4fd8-bbc4-9cb766cc166e`, with no collecting service or
+provider/native credentials. Its closed restart passed; recovery of the old
+trading model remains a separate gate. The hourly monitor stopped after
 its first December 2 problem check and is no longer scheduled.
 
 The apparent warmup reset was a new consecutive-minute streak after a 17-minute
@@ -38,14 +40,17 @@ credential expiry are separate. Full forensic replay passed the unchanged shared
 correctness on the audit host, not a hosted restart or uninterrupted operation.
 
 **Deployment remains production-only.** Reviewed `codex/` PRs and relevant checks
-precede authorised merges; only main deploys to the exact Vercel project. PR127
-is merged as `a623f62a81a465b4ae27678ec4c61fabf9cb71fc`, with a tree identical to
-reviewed head 1332b7cae62a41cc4fb76ffc7432774dd20be317 and all eight jobs passing.
-Exact production `dpl_3aKsFbYc3LtJ739Vaj1WnxgTjGW9`, canonical alias, four public
-boundary checks, the guarded Supabase migration and real-owner archive pass.
+precede authorised merges; only main deploys to the exact Vercel project. PR128
+is merged as `a18f131d00a26d9f7a5552e7dd252af19065ce33`, with a tree identical to
+reviewed head046ac8d369736a90bb7b4b2cfad9d88beb17e436 and all eight jobs passing.
+Exact production `dpl_JAtDwBvoDBHLXAUngFoDrsdbxHvS`, canonical alias and four
+public boundary checks pass. PR127's guarded Supabase migration and real-owner
+archive acceptance remain verified separately.
 The existing Supabase project and pinned Railway service remain the only cloud
-targets. Worker deployment/profile and stopped run are unchanged.
-[Verified release](RELEASE-PR127-ACCEPTANCE-2026-12-14.md).
+targets. The separate closed worker maintenance cutover/restart keeps the same
+resource caps and preserves the expired terminal run.
+[Current web release](RELEASE-PR128-ACCEPTANCE-2026-12-16.md) ·
+[Closed worker baseline](PAPER-WORKER-CLOSED-BASELINE-2026-12-16.md).
 
 **PAPER-02/05 local resource gate — December16: FAILED; actual-target localization is next.**
 The reviewed handoff contains all4808 records/100,010,546 original wire bytes.
@@ -79,10 +84,10 @@ full service recovery, cancellation and hosted acceptance remain unproved.
 | ID | Current status | Remaining evidence |
 | --- | --- | --- |
 | PAPER-01 | Two-EMA mechanism released; actual first replacement verified | Preserve equal capital,460-pair domain, deterministic mutation and lineage. Empirical strategy edge remains PAPER-07. |
-| PAPER-02 | Full real-original host replay accepted; full quota trial failed900s deadline before economic replay | Repair source-restoration responsiveness/cancellation, then prove complete quota recovery, transport tails and interruptions. External file-cache coldness is not yet proved. |
+| PAPER-02 | Full real-original host replay accepted; emulated quota trial failed900s; actual-target trial prepared | Measure the exact hosted target, repair demonstrated limits, then prove complete quota recovery, transport tails and interruptions. External file-cache coldness is not yet proved. |
 | PAPER-03 | Independent owner archive released and actual owner accepted after expiry | Larger history/lineage stress, run-selection usability and remaining broader browser acceptance. Core PAPER-03B release is complete. |
-| PAPER-04 | Production release/canary accepted; finite run terminal | Fresh credentials and an explicit operating/continuation plan precede any successor deployment or Start. |
-| PAPER-05 | Exact native Stop and byte-headroom policy verified; all three negative quota attempts retained | Full-process resource acceptance, sustained CPU/RAM/storage/quota/cost and seeded hosted recovery remain; keep $20/month pilot ceiling. |
+| PAPER-04 | Production release/canary accepted; finite run terminal; closed maintenance baseline accepted | Fresh finite native authority and an explicit operating/continuation plan precede a successor pilot. Replacement provider keys are already preserved; no new portal key setup is currently needed. |
+| PAPER-05 | Exact native Stop/headroom verified; three negative local trials retained; actual closed restart/resources accepted | Full recovery trial awaits specific private upload approval; sustained CPU/RAM/storage/quota/cost and seeded hosted recovery remain. Keep $20/month pilot ceiling. |
 | PAPER-06 | **First full evaluation/replacement and following generation verified** | Second complete generation, indefinite operation and profitability are separate claims. |
 | PAPER-07 | Strategy and execution research open | Equal-budget random/fixed EMA/cash/passive controls, representative data, realistic all-outcome costs, multiple seeds and untouched holdouts. |
 | PAPER-08 | Native closing released; local source decoder memory repair measured below 500 MB; portable source-only candidate prepared | Review maintained composition of source+kernel/tail/held state and prove native key/receipt/operator lifecycle; hosted continuation remains unshipped. |
