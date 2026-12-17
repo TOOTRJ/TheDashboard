@@ -1,0 +1,84 @@
+{
+  "format": "dashboard-pr128-resource-release-acceptance-v1",
+  "release_date_mst": "2026-12-16",
+  "accepted": true,
+  "scope": "Dashboard production web release and anonymous authentication boundary",
+  "github": {
+    "repository": "TOOTRJ/TheDashboard",
+    "repository_id": 1141090963,
+    "pull_request": 128,
+    "reviewed_head": "046ac8d369736a90bb7b4b2cfad9d88beb17e436",
+    "workflow_run": 49972235026,
+    "jobs_passed": 8,
+    "merge_commit": "a18f131d00a26d9f7a5552e7dd252af19065ce33",
+    "merged_at": "2026-12-17T04:43:29Z",
+    "merge_tree_matches_reviewed_head": true,
+    "merge_method": "normal merge"
+  },
+  "vercel": {
+    "project_name": "the-dashboard",
+    "project_id": "prj_wFUe9k9USVreOQcmQKNWRAVsx5fH",
+    "team_id": "team_8iNNxiNjrOseD4gdSCHkQEzF",
+    "team_slug": "orderoftheredjester",
+    "project_team_repository_verified": true,
+    "deployment_id": "dpl_JAtDwBvoDBHLXAUngFoDrsdbxHvS",
+    "state": "READY",
+    "target": "production",
+    "source_branch": "main",
+    "source_commit": "a18f131d00a26d9f7a5552e7dd252af19065ce33",
+    "canonical_alias": "the-dashboard-chi.vercel.app",
+    "alias_verified": true,
+    "preview_created": false
+  },
+  "boundary_checks": [
+    {"method": "GET", "path": "/login", "status": 200, "passed": true},
+    {"method": "GET", "path": "/", "status": 307, "same_origin_login": true, "passed": true},
+    {"method": "GET", "path": "/probes", "status": 307, "same_origin_login": true, "passed": true},
+    {"method": "GET", "path": "/api/v1/test?limit=1", "status": 401, "json": true, "passed": true}
+  ],
+  "release_contents": {
+    "semver_advisory": "GHSA-rfgr-cjwv-66j6",
+    "existing_lockfile_nodes_patched": 4,
+    "patched_semver_versions": ["6.3.2", "7.8.6"],
+    "advisory_policy_relaxed": false,
+    "negative_local_resource_evidence_preserved": true
+  },
+  "worker": {
+    "deployment_id": "60748965-98e6-45c2-80b0-d87f3718b8ba",
+    "deployment_unchanged": true,
+    "runtime_source_fingerprint_verified_unchanged": true,
+    "runtime_files": 142,
+    "runtime_bytes": 2113754,
+    "uid": 10001,
+    "replicas": 1,
+    "cpu_vcpu": 0.5,
+    "memory_limit_bytes": 500000000,
+    "paper_run": "terminal_stopped",
+    "worker_deployed_or_restarted": false,
+    "database_migration_applied": false,
+    "provider_calls": 0,
+    "start_submitted": false,
+    "wallet_or_live_trading_operation": false
+  },
+  "resource_evidence": {
+    "receipt": "supabase/audits/2026-12-16-paper-worker-recovery-fresh-probe.json",
+    "sha256": "103905bff0a881022b2b74f348e05f1d60b149dbfb827e809ed9aec76971bc28",
+    "accepted": false,
+    "execution_scope": "local emulated image; not native Railway throughput",
+    "recovery_budget_seconds": 900,
+    "driver_seconds": 975.1052503064275,
+    "economic_entries_verified": 0,
+    "validated_health_responses": 114,
+    "max_event_loop_lag_seconds": 155.99465774698183,
+    "cgroup_peak_bytes": 311484416,
+    "oom": false,
+    "hosted_resource_trial_performed": false,
+    "limits_raised": false
+  },
+  "limits": [
+    "Anonymous boundary acceptance does not repeat PR127 signed-in owner archive acceptance.",
+    "This web release does not qualify worker recovery or unattended continuity.",
+    "Hosted recovery remains subject to a separate reviewed transfer and measured trial.",
+    "HTTPX phase/inactivity timeouts are not a total-request wall-clock deadline."
+  ]
+}

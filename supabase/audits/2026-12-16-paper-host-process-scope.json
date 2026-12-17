@@ -1,0 +1,51 @@
+{
+  "claims": {
+    "existing_app_changed": false,
+    "native_authentication": false,
+    "ongoing_identity_proven": false,
+    "private_files_uploaded": false,
+    "resource_trial_acceptance": false,
+    "sql_or_provider_calls": false
+  },
+  "date_mst": "2026-12-16",
+  "format": "dashboard-host-process-scope-receipt-v1",
+  "interpretation": [
+    "The earlier root probe refusal is preserved; the one forward diagnostic passed after its own identity drop.",
+    "Console and PID1 application shared the visible v2 cgroup at this sample.",
+    "A parallel duplicate recovery would share the same resource budget; enough memory headroom is not proved.",
+    "This is process-scope evidence only, not a hosted replay or paper operating qualification."
+  ],
+  "observed": {
+    "closed_fd_links": 0,
+    "correlated_at_sample": true,
+    "exact_public_health_matches": true,
+    "ok": true,
+    "pid1_fd_count": 13,
+    "pid1_gid": [
+      10001,
+      10001,
+      10001,
+      10001
+    ],
+    "pid1_owns_unique_ipv4_listener": true,
+    "pid1_python_comm": true,
+    "pid1_uid": [
+      10001,
+      10001,
+      10001,
+      10001
+    ],
+    "probe_gid_after_drop": 10001,
+    "probe_uid_after_drop": 10001,
+    "probe_uid_before_drop": 0,
+    "same_visible_v2_cgroup": true,
+    "target_matches": true,
+    "tcp_table_bytes": 1050,
+    "unique_ipv4_8080_listener_count": 1
+  },
+  "operation": "one separately launched public Python diagnostic; only its own UID/GID/groups changed; Console shell and application unchanged",
+  "prior_probe_source_sha256": "aee1393f45dda18294f0bb1811355ce892704f17a954e01db45775bf30f4677e",
+  "runtime_source_sha256": "50f01a120c822c1d84cad9b21588232a254794ca2c37492dae20498f16161ddb",
+  "source_sha256": "125ac1ccb77b60432553c4a2bd9d48994fa4f42f461740e236243a4bd21b2568",
+  "target_deployment": "60748965-98e6-45c2-80b0-d87f3718b8ba"
+}

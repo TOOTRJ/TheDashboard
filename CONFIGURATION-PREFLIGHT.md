@@ -1,5 +1,39 @@
 # Dashboard configuration and access preflight
 
+## December16 late: PR128 released; hosted resource preparation
+
+PR128 merged normally with all eight exact-head jobs passing. Production
+deployment `dpl_JAtDwBvoDBHLXAUngFoDrsdbxHvS` is READY from merge
+`a18f131d00a26d9f7a5552e7dd252af19065ce33`, with exact project/team/Git source,
+canonical alias and four public authentication boundaries verified. No worker
+or database release accompanied it. [Release acceptance](RELEASE-PR128-ACCEPTANCE-2026-12-16.md).
+
+The exact Railway browser Console and Files route are available without new
+login or SSH registration. Public read-only probes verify the source/interpreter/
+lock and actual0.5CPU/499,998,720B/swap-zero cgroup. A forward probe changed only
+its own identity to10001 and correlated PID1, its unique8080 listener, exact
+health instance and visible cgroup at the sample; the first refused probe is
+retained. No hosted resource replay or private handoff has occurred.
+
+The180.7MB sampled old-app usage plus311.5MB **partial** local recovery peak do
+not establish safe full-replay headroom. Prepare the existing same-service closed
+factory before the heavy trial, instead of assuming a duplicate process fits.
+The fresh private snapshot contains27 application values;11 generated Railway
+values are excluded. Both saved replacement provider values match the private
+handoff. The desired closed map contains exactly eight values and no provider or
+native login/CA. These are mode0600 local plans only; no variable change,
+redeploy, restart, provider request, new writer or Start has occurred yet.
+Current607 remains active and the native run remains expired/applied/stopped.
+
+Do not use `deploymentRedeploy607` or an assumed exact-image reuse flag as proof
+that new closed variables apply. The supported service redeploy uses the existing
+source; any rebuild must pass fresh runtime/closed/process/resource checks.
+The old expired paper map is not an automatic working inverse. Establish the
+new closed deployment and its closed recovery path, re-pin the research helpers,
+then request the specific five-file handoff approval before the one-shot trial.
+
+The dated preparation and failure notes below retain their original scope.
+
 ## December16: exact targets verified; local resource gate failed
 
 Fresh read-only verification matches GitHub TOOTRJ/TheDashboard1141090963 and
@@ -31,14 +65,31 @@ protocol18 hosted plan is prepared for after applicable local acceptance.
 No user account setup is currently needed.
 [Investigation, receipt and ordered gates](PAPER-WORKER-RESOURCE-TRIAL-2026-12-16.md).
 
+## December16: follow-up profiling and storage, local next branch
+
+The public synthetic930-record source profile completed all ten phases in16.510s
+on native arm64, with unchanged sources and verified child reaping. Its nested
+unit timers support examining history validation and the separate cold resolver;
+they do not predict Railway throughput. The local Linux quota case used amd64
+under Colima emulation. The next plan therefore localizes actual-target resource
+behavior before a broad inverse rewrite, with closed admission and a reviewed
+private-copy/exec/cleanup route. No hosted diagnostic or private upload occurred.
+
+A fresh exact-project Supabase metadata-only read sizes all seven vn_paper_v6
+physical tables, indexes and TOAST at60,047,360B across retained runs. No financial
+row bodies, native RPC, write or schema change was involved. This is a physical
+snapshot, not WAL growth, per-run attribution or platform billing.
+[Profile result](services/vonneumann/research/paper18-source-profile-20261216/RESULTS.md) ·
+[Storage receipt](supabase/audits/2026-12-16-paper-physical-storage.json).
+
 ## December16: dependency release gate
 
 PR128's initial workflow49971347022 failed its full advisory gate on newly
 published semver GHSA-rfgr-cjwv-66j6. The minimal four-node patch changes only
 versions/official tarballs/integrities to6.3.2/7.8.6. A clean isolated install and
 both full/production audits pass with zero findings/exceptions; all seven parent
-ranges and unrelated lock metadata are unchanged. New exact-head CI and later
-production readback remain required. No advisory exception is introduced.
+ranges and unrelated lock metadata are unchanged. The later release record above
+completes exact-head CI and production readback. No advisory exception is introduced.
 [Security patch record](SECURITY-SEMVER-2026-12-16.md).
 
 ## December 14: PR127 verified production owner archive

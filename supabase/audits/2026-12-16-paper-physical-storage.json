@@ -1,0 +1,86 @@
+{
+  "database_mutation": false,
+  "date_local": "2026-12-16",
+  "format": "dashboard-paper18-physical-storage-snapshot-v1",
+  "method": "read-only pg_catalog relation size functions; no table-row scan, native RPC, WAL reset or schema change",
+  "platform_billable_disk_measured": false,
+  "project": {
+    "id": "fxpxsciltakyypunglzr",
+    "name": "The Dashboard",
+    "owner": "cqfnnaunmupdyobkyqfo"
+  },
+  "query_sha256": "e1aebeb4f499436df44b9fde1ca7b4fabb8b95d782d607deafef8615c8ab1d57",
+  "recorded_at_utc": "2026-12-17T04:23:22.956914+00:00",
+  "schema": "vn_paper_v6",
+  "scope": "whole physical tables in the authorized Dashboard project; multiple retained runs; no per-run attribution or growth rate",
+  "source": "https://www.postgresql.org/docs/17/functions-admin.html#FUNCTIONS-ADMIN-DBSIZE",
+  "tables": [
+    {
+      "base_indexes_bytes": 843776,
+      "heap_main_bytes": 663552,
+      "server_major": 17,
+      "table_including_toast_bytes": 18178048,
+      "table_name": "artifacts",
+      "toast_including_indexes_bytes": 17481728,
+      "total_including_indexes_toast_bytes": 19021824
+    },
+    {
+      "base_indexes_bytes": 32768,
+      "heap_main_bytes": 8192,
+      "server_major": 17,
+      "table_including_toast_bytes": 8192,
+      "table_name": "bindings",
+      "toast_including_indexes_bytes": 0,
+      "total_including_indexes_toast_bytes": 40960
+    },
+    {
+      "base_indexes_bytes": 32768,
+      "heap_main_bytes": 8192,
+      "server_major": 17,
+      "table_including_toast_bytes": 16384,
+      "table_name": "controls",
+      "toast_including_indexes_bytes": 8192,
+      "total_including_indexes_toast_bytes": 49152
+    },
+    {
+      "base_indexes_bytes": 98304,
+      "heap_main_bytes": 114688,
+      "server_major": 17,
+      "table_including_toast_bytes": 21323776,
+      "table_name": "entries",
+      "toast_including_indexes_bytes": 21184512,
+      "total_including_indexes_toast_bytes": 21422080
+    },
+    {
+      "base_indexes_bytes": 8192,
+      "heap_main_bytes": 0,
+      "server_major": 17,
+      "table_including_toast_bytes": 8192,
+      "table_name": "rejections",
+      "toast_including_indexes_bytes": 8192,
+      "total_including_indexes_toast_bytes": 16384
+    },
+    {
+      "base_indexes_bytes": 16384,
+      "heap_main_bytes": 8192,
+      "server_major": 17,
+      "table_including_toast_bytes": 458752,
+      "table_name": "runs",
+      "toast_including_indexes_bytes": 417792,
+      "total_including_indexes_toast_bytes": 475136
+    },
+    {
+      "base_indexes_bytes": 483328,
+      "heap_main_bytes": 1089536,
+      "server_major": 17,
+      "table_including_toast_bytes": 18538496,
+      "table_name": "sources",
+      "toast_including_indexes_bytes": 17416192,
+      "total_including_indexes_toast_bytes": 19021824
+    }
+  ],
+  "toast_is_already_included_do_not_add_twice": true,
+  "total_table_and_index_bytes": 60047360,
+  "wal_bytes_or_growth_rate_measured": false,
+  "worker_recovery_accepted": false
+}

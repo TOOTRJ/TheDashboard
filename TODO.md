@@ -47,7 +47,7 @@ The existing Supabase project and pinned Railway service remain the only cloud
 targets. Worker deployment/profile and stopped run are unchanged.
 [Verified release](RELEASE-PR127-ACCEPTANCE-2026-12-14.md).
 
-**PAPER-02/05 resource gate — December16: FAILED; responsiveness repair is first.**
+**PAPER-02/05 local resource gate — December16: FAILED; actual-target localization is next.**
 The reviewed handoff contains all4808 records/100,010,546 original wire bytes.
 The first two full attempts failed internal HTTP reads; the observed reset after
 four healthy replies supports a five-second idle-connection boundary inference.
@@ -58,8 +58,10 @@ loop lag was155.995s; one successful health request took140.125s with
 HTTPX60s phase/inactivity limits, which are not a total-request deadline. Partial cgroup peak311,484,416B, no OOM, zero provider/write
 attempts and exact cleanup do not establish complete recovery. Artifact SQL
 awaits occupied1.704s total; offloading that query alone is not an evidenced fix.
-Localize and repair bounded source-restoration responsiveness/cancellation, then
-review a new complete measurement. Do not raise quotas or call a partial peak
+The later native-arm64 synthetic profile confirms meaningful synchronous work
+and a separate cold resolver, but cannot predict Railway performance. Prepare
+an actual-target resource-only measurement before a broad proof rewrite, then
+repair the demonstrated bottlenecks and requalify. Do not raise quotas or call a partial peak
 full acceptance. All earlier failures and narrower passing cases remain intact.
 [Final negative receipt](supabase/audits/2026-12-16-paper-worker-recovery-fresh-probe.json) ·
 [Investigation](PAPER-WORKER-RESOURCE-TRIAL-2026-12-16.md).
@@ -102,28 +104,48 @@ seven reader functions, exact schema/role restoration and anonymous denial pass.
 The expired writer and terminal run remain unchanged. Larger archive stress is
 a later P2 task, not a blocker to the next resource investigation.
 
-**Release prerequisite — semver advisory.** PR128's initial CI failed the new
+**Completed release prerequisite — semver advisory.** PR128's initial CI failed the new
 GHSA-rfgr-cjwv-66j6 finding. The four-node6.3.2/7.8.6 lock repair passes independent
 range review, clean isolated installation and full/production audit with zero
-findings/exceptions. New exact-head CI and production acceptance still precede
-release. [Patch scope and evidence](SECURITY-SEMVER-2026-12-16.md).
+findings/exceptions. All eight exact-head CI jobs passed; normal merge
+`a18f131d00a26d9f7a5552e7dd252af19065ce33` has the reviewed tree. The exact
+production deployment is READY with the canonical alias, Git source and four
+public authentication boundaries verified. No Railway worker or migration was
+released with it. [Patch scope and evidence](SECURITY-SEMVER-2026-12-16.md).
 
 **Immediate dependency order:**
 
-1. **PAPER-02/05 — Repair recovery responsiveness, then pass the resource gate (P1).**
-   Preparation, synthetic guards and measured trial are complete; acceptance is
-   **failed**. Preserve all three full sources/negatives and the sampler fix.
-   The public synthetic phase profile is complete. Localize remaining target
-   workload costs and add real-work cancellation evidence before changing
-   the synchronous source-restoration units. [Concrete repair plan](services/vonneumann/research/paper18-recovery-quota-20261216/RECOVERY-RESPONSIVENESS-PLAN.md). Restore effective health/Stop/deadline responsiveness while
-   preserving canonical types, original/hash/state equality, one cumulative
-   read budget and detached publication. A thread alone is not proof of safe
-   cancellation or journal ownership. Review focused synthetic proof before
-   any new heavy trial. Keep the exact142-file/51-dependency baseline,0.5CPU,
-   requested500,000,000B/effective499,998,720B and900s/128MiB/4096pages/1024entries.
-   No OOM or economic/GA failure was demonstrated; no RAM/cap increase follows.
-   Complete original/held/terminal equality remains required. Recovery-to-safe
-   Stop does not qualify same-cohort continuity after a real source gap.
+1. **PAPER-02/05 — Qualify the actual target and repair demonstrated recovery limits (P1).**
+   Local preparation and measurements are complete; the emulated Linux quota
+   result is **failed**, not proof of native Railway failure. The native-arm64
+   synthetic profile completed; its different workload/timings cannot be scaled
+   to the target. Preserve all negatives and the sampler-only correction.
+   Prepare the exact existing-service execution/data route, accepted closed
+   admission baseline and inverse, separate private probe port, whole-cgroup
+   accounting and cleanup. Then review one bounded retained-copy resource-only
+   attempt on the actual Railway service: no SQL, fresh writer, provider or Start.
+   The exact Console/source/interpreter/dependency profile and its effective
+   499,998,720-byte/0.5-CPU/swap-zero cgroup are observed. The initial fixed-PID1
+   probe refusal is retained; a separately reviewed one-pass diagnostic changed
+   only its own UID and proved application/Console cgroup correlation at its
+   sample. No private files have been uploaded and no
+   hosted resource replay has run. Do not count metadata or synthetic tests as
+   this gate. [Selected host metadata](supabase/audits/2026-12-16-paper-host-metadata.json).
+   [Actual process scope](supabase/audits/2026-12-16-paper-host-process-scope.json).
+   Do not run duplicate recovery beside the old model without demonstrated
+   memory headroom. Prepare the same-service `paper-v6-closed` baseline using
+   the fresh privately preserved configuration and existing closed factory;
+   verify a working closed inverse, new source/process/cgroup and steady usage
+   before re-pinning one hosted trial. Do not restore expired paper authority.
+   [Actual-target plan](services/vonneumann/research/paper18-source-profile-20261216/NATIVE-TARGET-RESOURCE-PLAN.md).
+   If the real target confirms long units or incomplete recovery, implement
+   bounded cooperative proof work and a scoped canonical resolver, with exact
+   type/wire/hash/clock/mutation equivalence and Stop/cancellation tests.
+   [Repair scope](services/vonneumann/research/paper18-recovery-quota-20261216/RECOVERY-RESPONSIVENESS-PLAN.md).
+   Keep0.5CPU,500,000,000B requested,900s/128MiB/4096pages/1024entries; observe actual
+   effective limits. No RAM/cap increase, private-cache cast, skipped proof or
+   economic/GA failure claim follows. Complete423/held/terminal equality and
+   all applicable hosted gates remain necessary. Safe Stop is not continuity.
 2. **PAPER-08B — Review continuation composition and the supported contract (P1).**
    The measured source-only receiver passes 24 checks and a native-certificate
    experiment with a 328,843,264B peak. The separate portable candidate passes 24
@@ -147,7 +169,11 @@ release. [Patch scope and evidence](SECURITY-SEMVER-2026-12-16.md).
    separate. No unmeasured resource/cap/billing increase follows from a codec.
    Metadata-only retained-prefix analysis is complete: economic originals are
    68.4% of raw wire; source checkpoints alone do not remove retained growth.
-   Physical table/TOAST/WAL and steady/encoder/decoder coexistence remain open.
+   The exact-project read-only physical snapshot is complete: seven v6 tables
+   with indexes/TOAST total60,047,360B across retained runs. It is not a per-run
+   growth rate or billed-disk measurement. Longitudinal physical/WAL growth and
+   steady/encoder/decoder coexistence remain open.
+   [Physical storage snapshot](supabase/audits/2026-12-16-paper-physical-storage.json).
    [Growth evidence](supabase/audits/2026-12-16-paper-original-growth.json).
 4. **PAPER-04B — Prepare a controlled successor (after1 and the applicable2–3 contract gates).**
    Preserve the old terminal run and issue separately reviewed finite authority.
