@@ -19,8 +19,10 @@ ineligible assessments; two complete generations are not claimed.
 Run `730bbbdb-9af1-4e94-a9cd-d3d5c6b6ebc5` closed with reason `recovery` on
 **December 3 at 09:18:48 MST**. Its authorization expired **December 8 at 00:22 MST**.
 The original423 entries,2,207 sources,2,178 recipes and retained accounts/holdings
-remain intact. The exact Railway deployment still responds to health checks;
-that is not an open or collecting paper run. The hourly monitor stopped after
+remain intact. Railway now runs the verified stateless closed maintenance
+deployment `6de5c84c-e346-4fd8-bbc4-9cb766cc166e`, with no collecting service or
+provider/native credentials. Its closed restart passed; recovery of the old
+trading model remains a separate gate. The hourly monitor stopped after
 its first December 2 problem check and is no longer scheduled.
 
 The apparent warmup reset was a new consecutive-minute streak after a 17-minute
@@ -38,16 +40,19 @@ credential expiry are separate. Full forensic replay passed the unchanged shared
 correctness on the audit host, not a hosted restart or uninterrupted operation.
 
 **Deployment remains production-only.** Reviewed `codex/` PRs and relevant checks
-precede authorised merges; only main deploys to the exact Vercel project. PR127
-is merged as `a623f62a81a465b4ae27678ec4c61fabf9cb71fc`, with a tree identical to
-reviewed head 1332b7cae62a41cc4fb76ffc7432774dd20be317 and all eight jobs passing.
-Exact production `dpl_3aKsFbYc3LtJ739Vaj1WnxgTjGW9`, canonical alias, four public
-boundary checks, the guarded Supabase migration and real-owner archive pass.
+precede authorised merges; only main deploys to the exact Vercel project. PR128
+is merged as `a18f131d00a26d9f7a5552e7dd252af19065ce33`, with a tree identical to
+reviewed head046ac8d369736a90bb7b4b2cfad9d88beb17e436 and all eight jobs passing.
+Exact production `dpl_JAtDwBvoDBHLXAUngFoDrsdbxHvS`, canonical alias and four
+public boundary checks pass. PR127's guarded Supabase migration and real-owner
+archive acceptance remain verified separately.
 The existing Supabase project and pinned Railway service remain the only cloud
-targets. Worker deployment/profile and stopped run are unchanged.
-[Verified release](RELEASE-PR127-ACCEPTANCE-2026-12-14.md).
+targets. The separate closed worker maintenance cutover/restart keeps the same
+resource caps and preserves the expired terminal run.
+[Current web release](RELEASE-PR128-ACCEPTANCE-2026-12-16.md) ·
+[Closed worker baseline](PAPER-WORKER-CLOSED-BASELINE-2026-12-16.md).
 
-**PAPER-02/05 resource gate — December16: FAILED; responsiveness repair is first.**
+**PAPER-02/05 local resource gate — December16: FAILED; actual-target localization is next.**
 The reviewed handoff contains all4808 records/100,010,546 original wire bytes.
 The first two full attempts failed internal HTTP reads; the observed reset after
 four healthy replies supports a five-second idle-connection boundary inference.
@@ -58,19 +63,31 @@ loop lag was155.995s; one successful health request took140.125s with
 HTTPX60s phase/inactivity limits, which are not a total-request deadline. Partial cgroup peak311,484,416B, no OOM, zero provider/write
 attempts and exact cleanup do not establish complete recovery. Artifact SQL
 awaits occupied1.704s total; offloading that query alone is not an evidenced fix.
-Localize and repair bounded source-restoration responsiveness/cancellation, then
-review a new complete measurement. Do not raise quotas or call a partial peak
+The later native-arm64 synthetic profile confirms meaningful synchronous work
+and a separate cold resolver, but cannot predict Railway performance. Prepare
+an actual-target resource-only measurement before a broad proof rewrite, then
+repair the demonstrated bottlenecks and requalify. Do not raise quotas or call a partial peak
 full acceptance. All earlier failures and narrower passing cases remain intact.
 [Final negative receipt](supabase/audits/2026-12-16-paper-worker-recovery-fresh-probe.json) ·
 [Investigation](PAPER-WORKER-RESOURCE-TRIAL-2026-12-16.md).
 
+**Source profiling follow-up — local, separate from PR128.** The single public
+930-record synthetic diagnostic completed all ten phases in16.510s on native
+arm64, with unchanged sources and clean child reaping. Initial history took
+1.536s with prewarmed marks and4.532s in an independent cold store, including
+915 repeated mark reconstructions. Timers are inclusive; neither those wall
+times nor the emulated quota failure predict native Railway throughput.
+This supports the proof-preserving resolver/cooperative-validation repair;
+full service recovery, cancellation and hosted acceptance remain unproved.
+[Profile result and limits](services/vonneumann/research/paper18-source-profile-20261216/RESULTS.md).
+
 | ID | Current status | Remaining evidence |
 | --- | --- | --- |
 | PAPER-01 | Two-EMA mechanism released; actual first replacement verified | Preserve equal capital,460-pair domain, deterministic mutation and lineage. Empirical strategy edge remains PAPER-07. |
-| PAPER-02 | Full real-original host replay accepted; full quota trial failed900s deadline before economic replay | Repair source-restoration responsiveness/cancellation, then prove complete quota recovery, transport tails and interruptions. External file-cache coldness is not yet proved. |
+| PAPER-02 | Full real-original host replay accepted; emulated quota trial failed900s; actual-target trial prepared | Measure the exact hosted target, repair demonstrated limits, then prove complete quota recovery, transport tails and interruptions. External file-cache coldness is not yet proved. |
 | PAPER-03 | Independent owner archive released and actual owner accepted after expiry | Larger history/lineage stress, run-selection usability and remaining broader browser acceptance. Core PAPER-03B release is complete. |
-| PAPER-04 | Production release/canary accepted; finite run terminal | Fresh credentials and an explicit operating/continuation plan precede any successor deployment or Start. |
-| PAPER-05 | Exact native Stop and byte-headroom policy verified; all three negative quota attempts retained | Full-process resource acceptance, sustained CPU/RAM/storage/quota/cost and seeded hosted recovery remain; keep $20/month pilot ceiling. |
+| PAPER-04 | Production release/canary accepted; finite run terminal; closed maintenance baseline accepted | Fresh finite native authority and an explicit operating/continuation plan precede a successor pilot. Replacement provider keys are already preserved; no new portal key setup is currently needed. |
+| PAPER-05 | Exact native Stop/headroom verified; three negative local trials retained; actual closed restart/resources accepted | Full recovery trial awaits specific private upload approval; sustained CPU/RAM/storage/quota/cost and seeded hosted recovery remain. Keep $20/month pilot ceiling. |
 | PAPER-06 | **First full evaluation/replacement and following generation verified** | Second complete generation, indefinite operation and profitability are separate claims. |
 | PAPER-07 | Strategy and execution research open | Equal-budget random/fixed EMA/cash/passive controls, representative data, realistic all-outcome costs, multiple seeds and untouched holdouts. |
 | PAPER-08 | Native closing released; local source decoder memory repair measured below 500 MB; portable source-only candidate prepared | Review maintained composition of source+kernel/tail/held state and prove native key/receipt/operator lifecycle; hosted continuation remains unshipped. |
@@ -92,27 +109,52 @@ seven reader functions, exact schema/role restoration and anonymous denial pass.
 The expired writer and terminal run remain unchanged. Larger archive stress is
 a later P2 task, not a blocker to the next resource investigation.
 
-**Release prerequisite — semver advisory.** PR128's initial CI failed the new
+**Completed release prerequisite — semver advisory.** PR128's initial CI failed the new
 GHSA-rfgr-cjwv-66j6 finding. The four-node6.3.2/7.8.6 lock repair passes independent
 range review, clean isolated installation and full/production audit with zero
-findings/exceptions. New exact-head CI and production acceptance still precede
-release. [Patch scope and evidence](SECURITY-SEMVER-2026-12-16.md).
+findings/exceptions. All eight exact-head CI jobs passed; normal merge
+`a18f131d00a26d9f7a5552e7dd252af19065ce33` has the reviewed tree. The exact
+production deployment is READY with the canonical alias, Git source and four
+public authentication boundaries verified. No Railway worker or migration was
+released with it. [Patch scope and evidence](SECURITY-SEMVER-2026-12-16.md).
 
 **Immediate dependency order:**
 
-1. **PAPER-02/05 — Repair recovery responsiveness, then pass the resource gate (P1).**
-   Preparation, synthetic guards and measured trial are complete; acceptance is
-   **failed**. Preserve all three full sources/negatives and the sampler fix.
-   Profile the synchronous source-restoration units using bounded phase/cancel
-   evidence. [Concrete repair plan](services/vonneumann/research/paper18-recovery-quota-20261216/RECOVERY-RESPONSIVENESS-PLAN.md). Restore effective health/Stop/deadline responsiveness while
-   preserving canonical types, original/hash/state equality, one cumulative
-   read budget and detached publication. A thread alone is not proof of safe
-   cancellation or journal ownership. Review focused synthetic proof before
-   any new heavy trial. Keep the exact142-file/51-dependency baseline,0.5CPU,
-   requested500,000,000B/effective499,998,720B and900s/128MiB/4096pages/1024entries.
-   No OOM or economic/GA failure was demonstrated; no RAM/cap increase follows.
-   Complete original/held/terminal equality remains required. Recovery-to-safe
-   Stop does not qualify same-cohort continuity after a real source gap.
+1. **PAPER-02/05 — Qualify the actual target and repair demonstrated recovery limits (P1).**
+   Local preparation and measurements are complete; the emulated Linux quota
+   result is **failed**, not proof of native Railway failure. The native-arm64
+   synthetic profile completed; its different workload/timings cannot be scaled
+   to the target. Preserve all negatives and the sampler-only correction.
+   Prepare the exact existing-service execution/data route, accepted closed
+   admission baseline and inverse, separate private probe port, whole-cgroup
+   accounting and cleanup. Then review one bounded retained-copy resource-only
+   attempt on the actual Railway service: no SQL, fresh writer, provider or Start.
+   The exact Console/source/interpreter/dependency profile and its effective
+   499,998,720-byte/0.5-CPU/swap-zero cgroup are observed. The initial fixed-PID1
+   probe refusal is retained; a separately reviewed one-pass diagnostic changed
+   only its own UID and proved application/Console cgroup correlation at its
+   sample. No private files have been uploaded and no
+   hosted resource replay has run. Do not count metadata or synthetic tests as
+   this gate. [Selected host metadata](supabase/audits/2026-12-16-paper-host-metadata.json).
+   [Actual process scope](supabase/audits/2026-12-16-paper-host-process-scope.json).
+   The safer same-service `paper-v6-closed` cutover is now accepted on
+   `6de5c84c-e346-4fd8-bbc4-9cb766cc166e`. Its actual closed restart, source/
+   interpreter/lock, absent provider/native credentials, five HTTP boundaries
+   and process/cgroup scope pass. The post-restart whole-cgroup sample is
+   80,764,928B; it is not a full replay peak. The old expired/applied run and
+   all counts/head remain unchanged. Helpers are repinned and all five local
+   handoff hashes rechecked. **Next: specific five-file browser upload approval,
+   then one bounded hosted trial; acceptance is still open.** Do not restore
+   expired paper authority. [Closed baseline and precise limits](PAPER-WORKER-CLOSED-BASELINE-2026-12-16.md).
+   [Actual-target plan](services/vonneumann/research/paper18-source-profile-20261216/NATIVE-TARGET-RESOURCE-PLAN.md).
+   If the real target confirms long units or incomplete recovery, implement
+   bounded cooperative proof work and a scoped canonical resolver, with exact
+   type/wire/hash/clock/mutation equivalence and Stop/cancellation tests.
+   [Repair scope](services/vonneumann/research/paper18-recovery-quota-20261216/RECOVERY-RESPONSIVENESS-PLAN.md).
+   Keep0.5CPU,500,000,000B requested,900s/128MiB/4096pages/1024entries; observe actual
+   effective limits. No RAM/cap increase, private-cache cast, skipped proof or
+   economic/GA failure claim follows. Complete423/held/terminal equality and
+   all applicable hosted gates remain necessary. Safe Stop is not continuity.
 2. **PAPER-08B — Review continuation composition and the supported contract (P1).**
    The measured source-only receiver passes 24 checks and a native-certificate
    experiment with a 328,843,264B peak. The separate portable candidate passes 24
@@ -136,7 +178,11 @@ release. [Patch scope and evidence](SECURITY-SEMVER-2026-12-16.md).
    separate. No unmeasured resource/cap/billing increase follows from a codec.
    Metadata-only retained-prefix analysis is complete: economic originals are
    68.4% of raw wire; source checkpoints alone do not remove retained growth.
-   Physical table/TOAST/WAL and steady/encoder/decoder coexistence remain open.
+   The exact-project read-only physical snapshot is complete: seven v6 tables
+   with indexes/TOAST total60,047,360B across retained runs. It is not a per-run
+   growth rate or billed-disk measurement. Longitudinal physical/WAL growth and
+   steady/encoder/decoder coexistence remain open.
+   [Physical storage snapshot](supabase/audits/2026-12-16-paper-physical-storage.json).
    [Growth evidence](supabase/audits/2026-12-16-paper-original-growth.json).
 4. **PAPER-04B — Prepare a controlled successor (after1 and the applicable2–3 contract gates).**
    Preserve the old terminal run and issue separately reviewed finite authority.
@@ -158,6 +204,14 @@ release. [Patch scope and evidence](SECURITY-SEMVER-2026-12-16.md).
    old packets/hashes, and never synthesise a timestamp or admit an unknown time.
    The source-backed implementation/research plan is prepared locally; no provider
    fault probe or new account is needed for the first offline review.
+   The December16 review identifies the smallest complete delivery slice: optional
+   versioned status diagnostics for already-retained signed quota evidence,
+   exact int64 decimal strings/actual receipt time/process-local labels, plus
+   frontend decoding/rendering. The frontend currently discards these feed
+   metrics. Preserve old fields, original packets/policies/hashes/clocks and
+   keep new header capture/nullable outcomes separate. Implement the maintained
+   worker change after the frozen resource experiment, since it changes the
+   runtime fingerprint. [Updated source/official-doc review](services/vonneumann/research/provider-diagnostics-review-20261216/README.md).
 
 **Further research:** the actual quota/source/continuity results must drive the
 next contract; do not treat local stopped-prefix recovery as hosted resumption.

@@ -1,0 +1,92 @@
+{
+  "closed_recovery": {
+    "fresh_health_verified": true,
+    "old_trading_model_restoration_claim": false,
+    "one_restart_acknowledged": true,
+    "prior_instance": "9abd9b83-587c-4dcb-a3a6-0859d24836e6",
+    "recovered_instance": "cc27b941-bbfd-4fa4-9e01-2c3c37eb49a6"
+  },
+  "cutover": {
+    "closed_application_variables": 8,
+    "image_digest": "sha256:8e107cb2b1688c6d186f094ba9392487c7cb17a9609351730dbb0dbceec20504",
+    "old_paper_configuration_restored": false,
+    "platform_generated_variables_excluded": 11,
+    "private_saved_application_variables": 27,
+    "replacement_provider_keys_preserved_privately": true,
+    "same_old_image_observed": false,
+    "service_redeploy_acknowledged": true,
+    "source_sha256": "f073579a041f18cc0b5427568204b2cf743ecd59a1402553fb300d28dfb0a943",
+    "success_verified": true
+  },
+  "date_mst": "2026-12-16",
+  "format": "dashboard-paper-closed-worker-baseline-v1",
+  "http_after_restart": {
+    "all_no_store": true,
+    "anonymous_v6_status": 401,
+    "docs": 404,
+    "foreign_origin": 403,
+    "health": 200,
+    "legacy_colonies": 404
+  },
+  "prepared_handoff": {
+    "files": 5,
+    "hosted_resource_trial_executed": false,
+    "input_manifest_sha256": "e78143b787fdcf2f7e101d62563bd307147b10f57696b9a50bc7300052fe8293",
+    "local_payload_hashes_verified": true,
+    "specific_transfer_approval_pending": true,
+    "total_bytes": 105538985,
+    "uploaded": false
+  },
+  "probe_sources": {
+    "metadata": "18414f267675d55333c60b61f57a41083c6577609b28c841af296eee8acc77d9",
+    "scope": "1900d7422dbe2164a4cd3f969ce90dd6dc8a563d5da6c3fb5baad5ab8b8854c4"
+  },
+  "resource_sample_after_restart": {
+    "application_console_cgroup_correlated_at_sample": true,
+    "cpu_period_us": 100000,
+    "cpu_quota_us": 50000,
+    "memory_current_bytes": 80764928,
+    "memory_max_bytes": 499998720,
+    "memory_peak_bytes": 80764928,
+    "ongoing_identity_claim": false,
+    "oom": 0,
+    "oom_kill": 0,
+    "scope": "whole visible current cgroup; includes helper/cache overhead",
+    "swap_max_bytes": 0
+  },
+  "runtime": {
+    "bytes": 2113754,
+    "credential_values_read_by_probe": false,
+    "files": 142,
+    "lock_sha256": "35ff125f03568ce2f940890110ef6eafa88c76d20f964fac552d773e01bf066b",
+    "provider_native_credentials_absent_by_name": true,
+    "python": "3.12.14",
+    "python_executable_sha256": "4dbf3143240288fb2170257ffaa7bd030cdda5d2703d1f5f30b627042267e2e3",
+    "service_mode": "paper-v6-closed",
+    "source_sha256": "50f01a120c822c1d84cad9b21588232a254794ca2c37492dae20498f16161ddb",
+    "uid": 10001
+  },
+  "target": {
+    "deployment_id": "6de5c84c-e346-4fd8-bbc4-9cb766cc166e",
+    "environment_id": "9bbe52c6-2305-467a-bf39-8d5e1a98e4e4",
+    "environment_name": "production",
+    "project_id": "38facb49-4de9-4d66-85aa-2861e0306dcf",
+    "service_id": "8e78ad4b-1d8f-43e7-898a-3882ac5053d7",
+    "service_name": "dashboard-paper-worker",
+    "workspace_id": "f3fcd4b2-e424-4c6b-ac33-91196ccc96e1"
+  },
+  "verification": {
+    "all_passed": true,
+    "database_mutation": false,
+    "full_resource_acceptance": false,
+    "hosted_preparation_pure_tests": 47,
+    "live_trading": false,
+    "native_rpc": false,
+    "new_writer": false,
+    "paper_collection": false,
+    "post_cutover_supabase_receipt": "supabase/audits/2026-12-16-paper-post-closed-baseline.json",
+    "provider_requests": 0,
+    "source_profile_probe_pure_tests": 56,
+    "start_requests": 0
+  }
+}

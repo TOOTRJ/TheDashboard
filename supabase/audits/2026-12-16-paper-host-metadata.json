@@ -1,0 +1,58 @@
+{
+  "claims": {
+    "absence_of_emulation_proven": false,
+    "application_pid_cgroup_correlation_proven": false,
+    "credential_values_read": false,
+    "metadata_only": true,
+    "native_authentication": false,
+    "paper_collection_started": false,
+    "private_files_uploaded": false,
+    "resource_trial_acceptance": false,
+    "sql_or_provider_request": false
+  },
+  "format": "dashboard-host-selected-metadata-receipt-v1",
+  "limits": [
+    "Console cgroup root is not yet correlated to the application PID.",
+    "Console root identity differs from application UID10001.",
+    "Machine architecture is coarse; hardware/emulation provenance is not proved.",
+    "Cumulative cgroup counters and one metadata sample are not a recovery measurement."
+  ],
+  "method": "reviewed public Python source through authenticated Railway Console; rendered DOM result",
+  "observed": {
+    "console_gid": 0,
+    "console_uid": 0,
+    "cpu_period_us": 100000,
+    "cpu_quota_us": 50000,
+    "dotenv_disable_flags_present": true,
+    "lock_sha256": "35ff125f03568ce2f940890110ef6eafa88c76d20f964fac552d773e01bf066b",
+    "memory_max_bytes": 499998720,
+    "public_application_uid": 10001,
+    "python_executable_sha256": "4dbf3143240288fb2170257ffaa7bd030cdda5d2703d1f5f30b627042267e2e3",
+    "python_version": "3.12.14",
+    "runtime_bytes": 2113754,
+    "runtime_files": 142,
+    "runtime_sha256": "50f01a120c822c1d84cad9b21588232a254794ca2c37492dae20498f16161ddb",
+    "sample_memory_current_bytes": 180744192,
+    "sample_memory_peak_bytes": 202948608,
+    "sample_oom": 0,
+    "sample_oom_kill": 0,
+    "service_mode": "paper-v6",
+    "swap_max_bytes": 0,
+    "uname_machine": "x86_64"
+  },
+  "observed_date_mst": "2026-12-16",
+  "probe_source_sha256": "97b65446d32314f0be25cfd64884252bdeb300235c1c7f8acb02c3b7f6e98669",
+  "scope_followup": {
+    "correlated_at_sample": false,
+    "failure": "ipv4_listener_unavailable",
+    "ok": false,
+    "source_sha256": "aee1393f45dda18294f0bb1811355ce892704f17a954e01db45775bf30f4677e"
+  },
+  "target": {
+    "deployment": "60748965-98e6-45c2-80b0-d87f3718b8ba",
+    "environment": "9bbe52c6-2305-467a-bf39-8d5e1a98e4e4",
+    "project": "38facb49-4de9-4d66-85aa-2861e0306dcf",
+    "service": "8e78ad4b-1d8f-43e7-898a-3882ac5053d7",
+    "workspace": "f3fcd4b2-e424-4c6b-ac33-91196ccc96e1"
+  }
+}
