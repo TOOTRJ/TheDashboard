@@ -2,7 +2,7 @@
 
 ## Active production paper plan — November 17, 2026
 
-Updated **December 14, 2026 MST**. This is the authoritative current order; the
+Updated **December 16, 2026 MST**. This is the authoritative current order; the
 November 17 heading retains its existing link anchor. Earlier dated checkpoints
 are historical and do not override this status.
 
@@ -47,13 +47,30 @@ The existing Supabase project and pinned Railway service remain the only cloud
 targets. Worker deployment/profile and stopped run are unchanged.
 [Verified release](RELEASE-PR127-ACCEPTANCE-2026-12-14.md).
 
+**PAPER-02/05 resource gate — December16: FAILED; responsiveness repair is first.**
+The reviewed handoff contains all4808 records/100,010,546 original wire bytes.
+The first two full attempts failed internal HTTP reads; the observed reset after
+four healthy replies supports a five-second idle-connection boundary inference.
+The sampler-only zero-idle-retention change passed six actual-recipe requests,
+then114 health replies in the final full attempt. That attempt failed the
+unchanged900s deadline at975.105s, before any economic replay. Maximum observed
+loop lag was155.995s; one successful health request took140.125s with
+HTTPX60s phase/inactivity limits, which are not a total-request deadline. Partial cgroup peak311,484,416B, no OOM, zero provider/write
+attempts and exact cleanup do not establish complete recovery. Artifact SQL
+awaits occupied1.704s total; offloading that query alone is not an evidenced fix.
+Localize and repair bounded source-restoration responsiveness/cancellation, then
+review a new complete measurement. Do not raise quotas or call a partial peak
+full acceptance. All earlier failures and narrower passing cases remain intact.
+[Final negative receipt](supabase/audits/2026-12-16-paper-worker-recovery-fresh-probe.json) ·
+[Investigation](PAPER-WORKER-RESOURCE-TRIAL-2026-12-16.md).
+
 | ID | Current status | Remaining evidence |
 | --- | --- | --- |
 | PAPER-01 | Two-EMA mechanism released; actual first replacement verified | Preserve equal capital,460-pair domain, deterministic mutation and lineage. Empirical strategy edge remains PAPER-07. |
-| PAPER-02 | Full real-original and held-state forensic replay accepted | Prove actual target-quota cold recovery, transport tails and interruption handling; the host audit is not that acceptance. |
+| PAPER-02 | Full real-original host replay accepted; full quota trial failed900s deadline before economic replay | Repair source-restoration responsiveness/cancellation, then prove complete quota recovery, transport tails and interruptions. External file-cache coldness is not yet proved. |
 | PAPER-03 | Independent owner archive released and actual owner accepted after expiry | Larger history/lineage stress, run-selection usability and remaining broader browser acceptance. Core PAPER-03B release is complete. |
 | PAPER-04 | Production release/canary accepted; finite run terminal | Fresh credentials and an explicit operating/continuation plan precede any successor deployment or Start. |
-| PAPER-05 | Exact native Stop and byte-headroom policy verified | Measure sustained CPU/RAM/storage/quota/cost and seeded hosted recovery; keep $20/month pilot ceiling. |
+| PAPER-05 | Exact native Stop and byte-headroom policy verified; all three negative quota attempts retained | Full-process resource acceptance, sustained CPU/RAM/storage/quota/cost and seeded hosted recovery remain; keep $20/month pilot ceiling. |
 | PAPER-06 | **First full evaluation/replacement and following generation verified** | Second complete generation, indefinite operation and profitability are separate claims. |
 | PAPER-07 | Strategy and execution research open | Equal-budget random/fixed EMA/cash/passive controls, representative data, realistic all-outcome costs, multiple seeds and untouched holdouts. |
 | PAPER-08 | Native closing released; local source decoder memory repair measured below 500 MB; portable source-only candidate prepared | Review maintained composition of source+kernel/tail/held state and prove native key/receipt/operator lifecycle; hosted continuation remains unshipped. |
@@ -77,17 +94,19 @@ a later P2 task, not a blocker to the next resource investigation.
 
 **Immediate dependency order:**
 
-1. **PAPER-02/05 — Measure the existing whole-service recovery profile (P1).**
-   Prepare/review the literal private input selector and five-file handoff, then
-   the actual service/feed/store/HTTP-stack adapter before one bounded local
-   Linux quota trial. The exact cached 142-file/51-dependency image is verified;
-   no image rebuild or account upgrade is required for preparation. Preserve
-   0.5 CPU, requested 500,000,000B, 900s/128MiB/4,096 pages/1,024 economic entries.
-   State page-rounded effective memory and outside file-cache effects exactly.
-   Full original/held-state/terminal equality and all returned-read accounting
-   precede acceptance. This is still unimplemented preparation, not a passed
-   resource trial. Recovery blocks sampling; a post-seed gap may close the run,
-   so recovery-to-safe-Stop does not qualify resumed same-cohort evolution.
+1. **PAPER-02/05 — Repair recovery responsiveness, then pass the resource gate (P1).**
+   Preparation, synthetic guards and measured trial are complete; acceptance is
+   **failed**. Preserve all three full sources/negatives and the sampler fix.
+   Profile the synchronous source-restoration units using bounded phase/cancel
+   evidence. [Concrete repair plan](services/vonneumann/research/paper18-recovery-quota-20261216/RECOVERY-RESPONSIVENESS-PLAN.md). Restore effective health/Stop/deadline responsiveness while
+   preserving canonical types, original/hash/state equality, one cumulative
+   read budget and detached publication. A thread alone is not proof of safe
+   cancellation or journal ownership. Review focused synthetic proof before
+   any new heavy trial. Keep the exact142-file/51-dependency baseline,0.5CPU,
+   requested500,000,000B/effective499,998,720B and900s/128MiB/4096pages/1024entries.
+   No OOM or economic/GA failure was demonstrated; no RAM/cap increase follows.
+   Complete original/held/terminal equality remains required. Recovery-to-safe
+   Stop does not qualify same-cohort continuity after a real source gap.
 2. **PAPER-08B — Review continuation composition and the supported contract (P1).**
    The measured source-only receiver passes 24 checks and a native-certificate
    experiment with a 328,843,264B peak. The separate portable candidate passes 24
@@ -100,6 +119,7 @@ a later P2 task, not a blocker to the next resource investigation.
    support an explicitly finite session after resource/hosted proof; continuous
    operation needs separately qualified continuity. Neither result changes the
    collection cutoff or permits silent capital/position resets.
+   [Concrete composition/authority checklist](services/vonneumann/research/paper18-recovery-quota-20261216/CONTINUATION-GATES.md).
    [Measured source proof](supabase/audits/2026-12-14-source-checkpoint-memory.json) ·
    [Separate portability summary](supabase/audits/2026-12-14-source-portability.json).
 3. **PAPER-08C — Define sustainable retained-original operation (P1).**
@@ -108,12 +128,22 @@ a later P2 task, not a blocker to the next resource investigation.
    decoder and steady-service coexistence under target resources. Current
    accounted-byte cutoff 102,232,064B, 1-GiB native cap and finite authority remain
    separate. No unmeasured resource/cap/billing increase follows from a codec.
-4. **PAPER-04B — Prepare a controlled successor (after 1–3).**
+   Metadata-only retained-prefix analysis is complete: economic originals are
+   68.4% of raw wire; source checkpoints alone do not remove retained growth.
+   Physical table/TOAST/WAL and steady/encoder/decoder coexistence remain open.
+   [Growth evidence](supabase/audits/2026-12-16-paper-original-growth.json).
+4. **PAPER-04B — Prepare a controlled successor (after1 and the applicable2–3 contract gates).**
    Preserve the old terminal run and issue separately reviewed finite authority.
    Pin the same Dashboard targets/source/configuration/CA/rollback and declared
    duration. Activate the saved replacement provider credentials through a fresh
    reviewed worker deployment, then verify hosted TLS/auth, resource/recovery
-   and owner controls before Start. Qualify the declared paper operating contract;
+   and owner controls before Start. Implement a dedicated protocol18 hosted
+   acceptance entrypoint: existing canaries target older contracts, and native18
+   getters can allocate/lock a run. Begin with strict TLS/SCRAM metadata and zero
+   native dispatch; then separately review finite head0 allocation and actual
+   service/held/interruption/owner proof.
+   [Hosted implementation plan](services/vonneumann/research/paper18-recovery-quota-20261216/HOSTED-18-ACCEPTANCE-PLAN.md).
+   Qualify the declared paper operating contract;
    do not describe a safe terminal restart as uninterrupted collection.
 5. **DATA-02 — Provider diagnostics and contracts (parallel).**
    Add bounded safe request IDs, failure stage/outcome and signed quota status;
@@ -140,8 +170,9 @@ remain PAPER-07. Do not add genes before those comparisons justify them.
 provider-contract research and strategy comparisons can proceed in
 separate files. Serialize heavy measurements and consequential releases. All eight
 current CI jobs, native opt-ins, skip rules and shard deadlines remain enforced.
-The measured whole-module rebalance preserves all discovery multiplicities and
-fixture boundaries; its new source still requires a complete eight-job pass.
+The released whole-module rebalance preserves all discovery multiplicities and
+fixture boundaries and passed all eight jobs for PR127. Future implementation
+changes still require their applicable checks before release.
 
 **Live trading follows paper operating acceptance:** dedicate custody and risk
 limits, validate token-atomic unsigned orders, reconcile uncertain submissions

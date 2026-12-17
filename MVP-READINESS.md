@@ -1,5 +1,32 @@
 # Evolutionary trading bot MVP readiness
 
+## December16: resource trial complete; recovery acceptance failed
+
+The real canonical service/store/feed/HTTP-stack trial ran under0.5CPU and an
+effective499,998,720-byte cgroup ceiling, using all4808 retained originals.
+The initial two HTTP-read failures are preserved. Disabling idle reuse only in
+the diagnostic sampler passed six narrow requests and114 full-case health
+replies; the full case then failed900s recovery at975.105s before economic
+replay. Max loop lag155.995s and the late outer timeout demonstrate ineffective
+cooperative wall bounds under this workload. A140.125s successful health
+request used60s HTTPX phase/inactivity limits, not a total-request deadline.
+Observed partial cgroup peak311,484,416B, no OOM, zero provider/write attempts
+and exact cleanup are not complete recovery acceptance.
+
+The immediate implementation priority is bounded source-restoration
+responsiveness/cancellation, followed by a separately reviewed full quota case.
+A finite18 session does not intrinsically require checkpoint/HMAC/native19, but
+cannot bypass that failed resource gate or subsequent hosted/owner acceptance.
+The first dedicated hosted18 slice is planned as TLS/SCRAM session metadata with
+zero native RPC dispatch; legacy canaries and app(None) do not prove it.
+Continuous operation still requires source/kernel, receipt/key, interruption and
+sustainable-growth proof. Economic originals account for68.4% of retained raw
+wire; source-cache compression alone cannot solve that growth.
+
+Production collection remains stopped. The old terminal/expired run, deployment,
+authority and quotas are unchanged. No account setup is currently needed.
+[Resource investigation and current priorities](PAPER-WORKER-RESOURCE-TRIAL-2026-12-16.md).
+
 ## December 14: owner archive released; paper run remains stopped
 
 PR127 is merged, exact production/source/alias verified and actual owner archive

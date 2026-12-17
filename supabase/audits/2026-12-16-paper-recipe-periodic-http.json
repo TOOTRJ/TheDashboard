@@ -1,0 +1,253 @@
+{
+  "accepted": true,
+  "all_health_samples_under_active_restore_observed": true,
+  "audit_counts": {
+    "socket.bind": 2
+  },
+  "body_limit_seconds": 150,
+  "cleanup": {
+    "exit_code": 0,
+    "inspect_absence": true,
+    "label_inventory_empty": true,
+    "oom_killed": false
+  },
+  "cleanup_complete": true,
+  "client": {
+    "attempted_requests": 3,
+    "failed_or_in_flight_request": null,
+    "health_samples": 3,
+    "last_success_end_elapsed": 29.819282411132008,
+    "last_success_ordinal": 3,
+    "planned_health_samples": 3,
+    "requests": [
+      {
+        "inventory_pages_during_request": 0,
+        "last_health_schedule_elapsed_seconds": 0.0,
+        "load_active_at_begin": true,
+        "load_active_at_response": true,
+        "recipes_retained_during_request": 15,
+        "request_begin_elapsed_seconds": 19.18722988292575,
+        "request_end_elapsed_seconds": 20.18037332314998,
+        "request_ordinal": 1,
+        "request_seconds": 0.9931373982690275,
+        "response_bytes": 289,
+        "response_status": 200,
+        "same_network_stream_as_last_success": false,
+        "scheduled_pre_request_elapsed_seconds": 19.187201300170273,
+        "since_last_success_end_seconds": null,
+        "successful_samples_before_request": 0
+      },
+      {
+        "inventory_pages_during_request": 0,
+        "last_health_schedule_elapsed_seconds": 19.187201300170273,
+        "load_active_at_begin": true,
+        "load_active_at_response": true,
+        "recipes_retained_during_request": 10,
+        "request_begin_elapsed_seconds": 24.398509552236646,
+        "request_end_elapsed_seconds": 24.713379702996463,
+        "request_ordinal": 2,
+        "request_seconds": 0.31486781779676676,
+        "response_bytes": 289,
+        "response_status": 200,
+        "same_network_stream_as_last_success": true,
+        "scheduled_pre_request_elapsed_seconds": 24.39847671892494,
+        "since_last_success_end_seconds": 4.218136229086667,
+        "successful_samples_before_request": 1
+      },
+      {
+        "inventory_pages_during_request": 1,
+        "last_health_schedule_elapsed_seconds": 24.39847671892494,
+        "load_active_at_begin": true,
+        "load_active_at_response": true,
+        "recipes_retained_during_request": 10,
+        "request_begin_elapsed_seconds": 29.492073048837483,
+        "request_end_elapsed_seconds": 29.819282411132008,
+        "request_ordinal": 3,
+        "request_seconds": 0.3272075713612139,
+        "response_bytes": 289,
+        "response_status": 200,
+        "same_network_stream_as_last_success": true,
+        "scheduled_pre_request_elapsed_seconds": 29.49206159124151,
+        "since_last_success_end_seconds": 4.77869334584102,
+        "successful_samples_before_request": 2
+      }
+    ]
+  },
+  "configuration_selected": false,
+  "date_local": "2026-12-16",
+  "diagnostic_source_sha256": {
+    "http_diagnostic.py": "2b264c47e3331004b528559cab6c9017ba052197afe619d7ed1df8851e29f3f1",
+    "recipe_periodic_http_diagnostic.py": "073ba7d60af2b480f4379f9085a2807ebe262fd17e7c2c0a1d4bc2122e9e6624"
+  },
+  "economic_getter_calls": 0,
+  "elapsed_seconds": 30.32806978886947,
+  "feed_constructed": false,
+  "format": "dashboard-paper18-retained-recipe-periodic-http-v1",
+  "full_service_recovery_acceptance": false,
+  "host_limit_seconds": 200,
+  "image": "sha256:ff65dcc9a8d56f61b82aadc49f1d1b2fb354c7d7579cc16e9fe3d10dd9d15f33",
+  "input_manifest_sha256": "e78143b787fdcf2f7e101d62563bd307147b10f57696b9a50bc7300052fe8293",
+  "loop_errors": {},
+  "loop_lag": {
+    "interval_seconds": 0.25,
+    "max_lag_seconds": 0.2597572701051831,
+    "over_five_seconds": 0,
+    "over_one_second": 0,
+    "samples": 36,
+    "sum_lag_seconds": 2.0027776774950325
+  },
+  "maintained_recovery_budget": {
+    "checkpoint_import": false,
+    "elapsed_seconds": 12.33327352302149,
+    "fetched_wire_bytes": 2497038,
+    "limit_reason": null,
+    "max_bytes": 134217728,
+    "max_entries": 1024,
+    "max_pages": 4096,
+    "max_seconds": 900,
+    "method": "full_original_verification_and_replay",
+    "pages": 14,
+    "replayed_entries": 0
+  },
+  "mutation_attempts": 0,
+  "operator_sha256": "3386cba56983da8d8149105d61b8c1e1764f5e3e6322822498065dc0410705f4",
+  "original_failed_poll_ordinal_known": false,
+  "original_failure_explained": false,
+  "private_receipt_sha256": {
+    "attempt-original.json": "57560b486d2b92ce1f98c4e142d29331e0e9aed23a9a6db91ba7359e7b8ef3d7",
+    "cleanup-original.json": "3c7172d3f4c2e0de97ea056820f7544f5942390efd2a99722cce16ed7bbfedc5",
+    "events-original.json": "415d3db8aa02d2d6412657f5e62cfd411ff0c8424a2310c542866dabedacfc04",
+    "process-original.json": "ef35eee256372e99297a1a1999057f7b86fe3f5c780fba62f0f6a285729df6c4"
+  },
+  "provider_calls": 0,
+  "reads": {
+    "calls": {
+      "artifact_inventory": 14,
+      "inventory_metadata": 3
+    },
+    "elapsed_seconds": 30.32781316805631,
+    "integrity_file_bytes": 105538985,
+    "metadata_bytes": 1842911,
+    "mutation_attempts": 0,
+    "pages": 17,
+    "provider_attempts": 0,
+    "terminal_gets": 0,
+    "total_bytes": 4339949,
+    "wire_bytes": 2497038
+  },
+  "replayed_entries": 0,
+  "resources_after": {
+    "cpu_period_us": 100000,
+    "cpu_quota_us": 50000,
+    "cpu_stat": {
+      "burst_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nr_bursts": 0,
+      "nr_periods": 372,
+      "nr_throttled": 369,
+      "system_usec": 295830,
+      "throttled_usec": 18532450,
+      "usage_usec": 18512633,
+      "user_usec": 18216803
+    },
+    "memory_current": 182337536,
+    "memory_events": {
+      "high": 0,
+      "low": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_group_kill": 0,
+      "oom_kill": 0
+    },
+    "memory_max": 499998720,
+    "memory_peak": 182337536,
+    "memory_requested": 500000000,
+    "memory_rounding_delta": -1280,
+    "memory_stat": {
+      "active_file": 0,
+      "anon": 140517376,
+      "file": 38248448,
+      "file_mapped": 0,
+      "inactive_file": 38252544,
+      "kernel": 3186688,
+      "shmem": 0,
+      "slab": 2551144
+    },
+    "process_peak_rss_bytes": 168710144,
+    "swap_max": 0
+  },
+  "resources_before": {
+    "cpu_period_us": 100000,
+    "cpu_quota_us": 50000,
+    "cpu_stat": {
+      "burst_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nr_bursts": 0,
+      "nr_periods": 69,
+      "nr_throttled": 68,
+      "system_usec": 72204,
+      "throttled_usec": 3377713,
+      "usage_usec": 3447025,
+      "user_usec": 3374821
+    },
+    "memory_current": 60887040,
+    "memory_events": {
+      "high": 0,
+      "low": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_group_kill": 0,
+      "oom_kill": 0
+    },
+    "memory_max": 499998720,
+    "memory_peak": 60887040,
+    "memory_requested": 500000000,
+    "memory_rounding_delta": -1280,
+    "memory_stat": {
+      "active_file": 0,
+      "anon": 59371520,
+      "file": 110592,
+      "file_mapped": 0,
+      "inactive_file": 110592,
+      "kernel": 1150976,
+      "shmem": 0,
+      "slab": 876296
+    },
+    "process_peak_rss_bytes": 75509760,
+    "swap_max": 0
+  },
+  "restore": {
+    "inventory": {
+      "added_yields": 0,
+      "cpu_seconds": 0.17435828899999528,
+      "empty_pages": 0,
+      "failed_pages": 0,
+      "last_cursor": 2333,
+      "max_page_cpu_seconds": 0.0304091660000001,
+      "max_page_wall_seconds": 0.08206008467823267,
+      "pages": 14,
+      "query_changed": false,
+      "rows": 350,
+      "wall_seconds": 0.2783578331582248,
+      "wire_bytes": 2497038,
+      "worker_threads": 0
+    },
+    "retained_recipe_count": 342,
+    "task_cancelled": true,
+    "task_done": true,
+    "through_sequence": 2325
+  },
+  "restore_complete_before_cleanup": false,
+  "retry": false,
+  "scope": "three fixed persistent-client health requests during partial retained-recipe restoration",
+  "semantic_scope": "recipe-store-only",
+  "server_errors": {},
+  "setup_times": {
+    "canonical_construction_cpu_seconds": 4.314956059,
+    "canonical_construction_wall_seconds": 8.622098488267511,
+    "whole_handoff_integrity_cpu_seconds": 4.670116053,
+    "whole_handoff_integrity_wall_seconds": 9.366791634820402
+  },
+  "whole_five_file_integrity_read_required": true,
+  "whole_five_file_integrity_verified": true
+}

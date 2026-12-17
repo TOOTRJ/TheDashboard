@@ -1,0 +1,778 @@
+{
+  "accepted": false,
+  "cleanup": {
+    "exit_code": 1,
+    "inspect_absence": true,
+    "label_inventory_empty": true,
+    "oom_killed": false
+  },
+  "code_sha256": {
+    "adapter.py": "905eb5137b79c34db558ceb5e4757bb87174e5f2b009e3de012be7716d13d5d0",
+    "runtime-manifest.json": "8156895121d63c140e457b6b2b640522ad29cd9959a097416d7030093c2efbb8",
+    "trial_observed.py": "b291d4bebf3ed712bc0ea9c383c54d6a0f1c316753de49746793952d6cc52c32"
+  },
+  "date_local": "2026-12-16",
+  "elapsed_seconds": 54.41242924099788,
+  "exception_type": "ReadError",
+  "failure_reason": "trial_failed",
+  "failure_timing": {
+    "failed_request_seconds": 0.20645385887473822,
+    "ordinal": 5,
+    "prior_validated_successes": 4,
+    "since_prior_response_at_failure_seconds": 5.0334518016316,
+    "since_prior_response_at_request_begin_seconds": 4.8269979427568614
+  },
+  "format": "dashboard-paper18-observed-recovery-resource-v1",
+  "http": {
+    "health_samples": 4,
+    "max_health_seconds": 1.8042353806085885
+  },
+  "image": "sha256:ff65dcc9a8d56f61b82aadc49f1d1b2fb354c7d7579cc16e9fe3d10dd9d15f33",
+  "input_manifest_sha256": "e78143b787fdcf2f7e101d62563bd307147b10f57696b9a50bc7300052fe8293",
+  "interpretation": {
+    "algorithm_failure_demonstrated": false,
+    "cold_cache_proven": false,
+    "failed_connection_reuse_directly_observed": false,
+    "full_recovery_accepted": false,
+    "idle_close_boundary_supported_inference": true,
+    "memory_or_recovery_budget_failure_demonstrated": false,
+    "native_mutations": false,
+    "production_changes": false,
+    "provider_calls": false,
+    "server_close_callback_observed": false
+  },
+  "limits": {
+    "body_seconds": 900,
+    "bytes": 134217728,
+    "entries": 1024,
+    "host_seconds": 1050,
+    "pages": 4096
+  },
+  "observation": {
+    "artifact_reads": {
+      "active": null,
+      "attempts": 23,
+      "completed": 23,
+      "cpu_seconds": 0.2776718740000135,
+      "failed": 0,
+      "inserted_yields": 0,
+      "last_eight_pages": [
+        {
+          "after_sequence": 2358,
+          "cpu_seconds": 0.009276875000001183,
+          "limit": 100,
+          "ordinal": 16,
+          "outcome": "returned",
+          "rows": 25,
+          "wall_seconds": 0.009276852011680603,
+          "wire_bytes": 178367
+        },
+        {
+          "after_sequence": 2383,
+          "cpu_seconds": 0.009571459000000004,
+          "limit": 100,
+          "ordinal": 17,
+          "outcome": "returned",
+          "rows": 25,
+          "wall_seconds": 0.009571971837431192,
+          "wire_bytes": 178355
+        },
+        {
+          "after_sequence": 2408,
+          "cpu_seconds": 0.016499958000000703,
+          "limit": 100,
+          "ordinal": 18,
+          "outcome": "returned",
+          "rows": 25,
+          "wall_seconds": 0.06649793684482574,
+          "wire_bytes": 178367
+        },
+        {
+          "after_sequence": 2433,
+          "cpu_seconds": 0.01307112499999974,
+          "limit": 100,
+          "ordinal": 19,
+          "outcome": "returned",
+          "rows": 25,
+          "wall_seconds": 0.013072483707219362,
+          "wire_bytes": 178363
+        },
+        {
+          "after_sequence": 2458,
+          "cpu_seconds": 0.010069041000001278,
+          "limit": 100,
+          "ordinal": 20,
+          "outcome": "returned",
+          "rows": 25,
+          "wall_seconds": 0.010704283136874437,
+          "wire_bytes": 178375
+        },
+        {
+          "after_sequence": 2483,
+          "cpu_seconds": 0.009534750000000258,
+          "limit": 100,
+          "ordinal": 21,
+          "outcome": "returned",
+          "rows": 25,
+          "wall_seconds": 0.009534889832139015,
+          "wire_bytes": 178363
+        },
+        {
+          "after_sequence": 2508,
+          "cpu_seconds": 0.011907499999999516,
+          "limit": 100,
+          "ordinal": 22,
+          "outcome": "returned",
+          "rows": 25,
+          "wall_seconds": 0.061547042801976204,
+          "wire_bytes": 178355
+        },
+        {
+          "after_sequence": 2533,
+          "cpu_seconds": 0.009536666999999,
+          "limit": 100,
+          "ordinal": 23,
+          "outcome": "returned",
+          "rows": 25,
+          "wall_seconds": 0.009536556899547577,
+          "wire_bytes": 178359
+        }
+      ],
+      "max_page_cpu_seconds": 0.02312137400000225,
+      "max_page_wall_seconds": 0.10168020473793149,
+      "query_changed": false,
+      "rows": 575,
+      "wall_seconds": 0.6205141330137849,
+      "wire_bytes": 4102297,
+      "worker_threads": 0
+    },
+    "context": {
+      "artifact_reads": {
+        "active": null,
+        "attempts": 23,
+        "completed": 23,
+        "cpu_seconds": 0.2776718740000135,
+        "failed": 0,
+        "inserted_yields": 0,
+        "max_page_cpu_seconds": 0.02312137400000225,
+        "max_page_wall_seconds": 0.10168020473793149,
+        "query_changed": false,
+        "rows": 575,
+        "wall_seconds": 0.6205141330137849,
+        "wire_bytes": 4102297,
+        "worker_threads": 0
+      },
+      "initialized": false,
+      "loop_lag": {
+        "interval_seconds": 0.25,
+        "max_lag_seconds": 7.663917520549148,
+        "over_five_seconds": 1,
+        "over_one_second": 1,
+        "samples": 66,
+        "sum_lag_seconds": 12.493119122460485
+      },
+      "recipe_originals": 556,
+      "retained_rolling_marks": 0,
+      "service_phase": "recovering",
+      "verified_entries": 0
+    },
+    "health": {
+      "active_ordinal": null,
+      "anonymous_status_observed": null,
+      "anonymous_status_started": false,
+      "attempts": 5,
+      "last_eight_health_attempts": [
+        {
+          "context_after": {
+            "artifact_reads": {
+              "active": null,
+              "attempts": 1,
+              "completed": 1,
+              "cpu_seconds": 0.015312083000001309,
+              "failed": 0,
+              "inserted_yields": 0,
+              "max_page_cpu_seconds": 0.015312083000001309,
+              "max_page_wall_seconds": 0.06492843991145492,
+              "query_changed": false,
+              "rows": 25,
+              "wall_seconds": 0.06492843991145492,
+              "wire_bytes": 178367,
+              "worker_threads": 0
+            },
+            "initialized": false,
+            "loop_lag": {
+              "interval_seconds": 0.25,
+              "max_lag_seconds": 7.663917520549148,
+              "over_five_seconds": 1,
+              "over_one_second": 1,
+              "samples": 4,
+              "sum_lag_seconds": 8.08660487877205
+            },
+            "recipe_originals": 22,
+            "retained_rolling_marks": 0,
+            "service_phase": "recovering",
+            "verified_entries": 0
+          },
+          "context_before": {
+            "artifact_reads": {
+              "active": null,
+              "attempts": 1,
+              "completed": 1,
+              "cpu_seconds": 0.015312083000001309,
+              "failed": 0,
+              "inserted_yields": 0,
+              "max_page_cpu_seconds": 0.015312083000001309,
+              "max_page_wall_seconds": 0.06492843991145492,
+              "query_changed": false,
+              "rows": 25,
+              "wall_seconds": 0.06492843991145492,
+              "wire_bytes": 178367,
+              "worker_threads": 0
+            },
+            "initialized": false,
+            "loop_lag": {
+              "interval_seconds": 0.25,
+              "max_lag_seconds": 7.663917520549148,
+              "over_five_seconds": 1,
+              "over_one_second": 1,
+              "samples": 1,
+              "sum_lag_seconds": 7.663917520549148
+            },
+            "recipe_originals": 7,
+            "retained_rolling_marks": 0,
+            "service_phase": "recovering",
+            "verified_entries": 0
+          },
+          "kind": "periodic_health",
+          "last_success": null,
+          "observed_begin_elapsed_seconds": 33.30748379416764,
+          "observed_end_elapsed_seconds": 34.31780203431845,
+          "ordinal": 1,
+          "outcome": "validated_success",
+          "request_seconds": 1.00941217597574,
+          "response_bytes": 289,
+          "response_status": 200,
+          "scheduled_pre_request_elapsed_seconds": 33.307414503302425,
+          "successes_before_request": 0
+        },
+        {
+          "context_after": {
+            "artifact_reads": {
+              "active": null,
+              "attempts": 7,
+              "completed": 7,
+              "cpu_seconds": 0.07923824900000298,
+              "failed": 0,
+              "inserted_yields": 0,
+              "max_page_cpu_seconds": 0.015312083000001309,
+              "max_page_wall_seconds": 0.06492843991145492,
+              "query_changed": false,
+              "rows": 175,
+              "wall_seconds": 0.17746431101113558,
+              "wire_bytes": 1248513,
+              "worker_threads": 0
+            },
+            "initialized": false,
+            "loop_lag": {
+              "interval_seconds": 0.25,
+              "max_lag_seconds": 7.663917520549148,
+              "over_five_seconds": 1,
+              "over_one_second": 1,
+              "samples": 19,
+              "sum_lag_seconds": 8.843987337779254
+            },
+            "recipe_originals": 163,
+            "retained_rolling_marks": 0,
+            "service_phase": "recovering",
+            "verified_entries": 0
+          },
+          "context_before": {
+            "artifact_reads": {
+              "active": null,
+              "attempts": 7,
+              "completed": 7,
+              "cpu_seconds": 0.07923824900000298,
+              "failed": 0,
+              "inserted_yields": 0,
+              "max_page_cpu_seconds": 0.015312083000001309,
+              "max_page_wall_seconds": 0.06492843991145492,
+              "query_changed": false,
+              "rows": 175,
+              "wall_seconds": 0.17746431101113558,
+              "wire_bytes": 1248513,
+              "worker_threads": 0
+            },
+            "initialized": false,
+            "loop_lag": {
+              "interval_seconds": 0.25,
+              "max_lag_seconds": 7.663917520549148,
+              "over_five_seconds": 1,
+              "over_one_second": 1,
+              "samples": 18,
+              "sum_lag_seconds": 8.80852086469531
+            },
+            "recipe_originals": 153,
+            "retained_rolling_marks": 0,
+            "service_phase": "recovering",
+            "verified_entries": 0
+          },
+          "kind": "periodic_health",
+          "last_success": {
+            "observed_end_elapsed_seconds": 34.31780203431845,
+            "ordinal": 1
+          },
+          "observed_begin_elapsed_seconds": 38.48949186690152,
+          "observed_end_elapsed_seconds": 38.80355816800147,
+          "ordinal": 2,
+          "outcome": "validated_success",
+          "request_seconds": 0.31348222959786654,
+          "response_bytes": 289,
+          "response_status": 200,
+          "scheduled_pre_request_elapsed_seconds": 38.4894255772233,
+          "successes_before_request": 1
+        },
+        {
+          "context_after": {
+            "artifact_reads": {
+              "active": null,
+              "attempts": 13,
+              "completed": 13,
+              "cpu_seconds": 0.151220040000009,
+              "failed": 0,
+              "inserted_yields": 0,
+              "max_page_cpu_seconds": 0.02312137400000225,
+              "max_page_wall_seconds": 0.10168020473793149,
+              "query_changed": false,
+              "rows": 325,
+              "wall_seconds": 0.32803900772705674,
+              "wire_bytes": 2318675,
+              "worker_threads": 0
+            },
+            "initialized": false,
+            "loop_lag": {
+              "interval_seconds": 0.25,
+              "max_lag_seconds": 7.663917520549148,
+              "over_five_seconds": 1,
+              "over_one_second": 1,
+              "samples": 39,
+              "sum_lag_seconds": 10.728743079584092
+            },
+            "recipe_originals": 312,
+            "retained_rolling_marks": 0,
+            "service_phase": "recovering",
+            "verified_entries": 0
+          },
+          "context_before": {
+            "artifact_reads": {
+              "active": null,
+              "attempts": 12,
+              "completed": 12,
+              "cpu_seconds": 0.12809866600000674,
+              "failed": 0,
+              "inserted_yields": 0,
+              "max_page_cpu_seconds": 0.015312083000001309,
+              "max_page_wall_seconds": 0.06492843991145492,
+              "query_changed": false,
+              "rows": 300,
+              "wall_seconds": 0.22635880298912525,
+              "wire_bytes": 2140320,
+              "worker_threads": 0
+            },
+            "initialized": false,
+            "loop_lag": {
+              "interval_seconds": 0.25,
+              "max_lag_seconds": 7.663917520549148,
+              "over_five_seconds": 1,
+              "over_one_second": 1,
+              "samples": 35,
+              "sum_lag_seconds": 10.036594943609089
+            },
+            "recipe_originals": 296,
+            "retained_rolling_marks": 0,
+            "service_phase": "recovering",
+            "verified_entries": 0
+          },
+          "kind": "periodic_health",
+          "last_success": {
+            "observed_end_elapsed_seconds": 38.80355816800147,
+            "ordinal": 2
+          },
+          "observed_begin_elapsed_seconds": 43.8888530312106,
+          "observed_end_elapsed_seconds": 45.69402556028217,
+          "ordinal": 3,
+          "outcome": "validated_success",
+          "request_seconds": 1.8042353806085885,
+          "response_bytes": 289,
+          "response_status": 200,
+          "scheduled_pre_request_elapsed_seconds": 43.88877544924617,
+          "successes_before_request": 2
+        },
+        {
+          "context_after": {
+            "artifact_reads": {
+              "active": null,
+              "attempts": 16,
+              "completed": 16,
+              "cpu_seconds": 0.19748137400001298,
+              "failed": 0,
+              "inserted_yields": 0,
+              "max_page_cpu_seconds": 0.02312137400000225,
+              "max_page_wall_seconds": 0.10168020473793149,
+              "query_changed": false,
+              "rows": 400,
+              "wall_seconds": 0.44004896795377135,
+              "wire_bytes": 2853760,
+              "worker_threads": 0
+            },
+            "initialized": false,
+            "loop_lag": {
+              "interval_seconds": 0.25,
+              "max_lag_seconds": 7.663917520549148,
+              "over_five_seconds": 1,
+              "over_one_second": 1,
+              "samples": 50,
+              "sum_lag_seconds": 11.683908994309604
+            },
+            "recipe_originals": 393,
+            "retained_rolling_marks": 0,
+            "service_phase": "recovering",
+            "verified_entries": 0
+          },
+          "context_before": {
+            "artifact_reads": {
+              "active": null,
+              "attempts": 16,
+              "completed": 16,
+              "cpu_seconds": 0.19748137400001298,
+              "failed": 0,
+              "inserted_yields": 0,
+              "max_page_cpu_seconds": 0.02312137400000225,
+              "max_page_wall_seconds": 0.10168020473793149,
+              "query_changed": false,
+              "rows": 400,
+              "wall_seconds": 0.44004896795377135,
+              "wire_bytes": 2853760,
+              "worker_threads": 0
+            },
+            "initialized": false,
+            "loop_lag": {
+              "interval_seconds": 0.25,
+              "max_lag_seconds": 7.663917520549148,
+              "over_five_seconds": 1,
+              "over_one_second": 1,
+              "samples": 49,
+              "sum_lag_seconds": 11.647023260593414
+            },
+            "recipe_originals": 383,
+            "retained_rolling_marks": 0,
+            "service_phase": "recovering",
+            "verified_entries": 0
+          },
+          "kind": "periodic_health",
+          "last_success": {
+            "observed_end_elapsed_seconds": 45.69402556028217,
+            "ordinal": 3
+          },
+          "observed_begin_elapsed_seconds": 48.99978387914598,
+          "observed_end_elapsed_seconds": 49.37288306327537,
+          "ordinal": 4,
+          "outcome": "validated_success",
+          "request_seconds": 0.3725743191316724,
+          "response_bytes": 289,
+          "response_status": 200,
+          "scheduled_pre_request_elapsed_seconds": 48.99974621320143,
+          "successes_before_request": 3
+        },
+        {
+          "context_after": {
+            "artifact_reads": {
+              "active": null,
+              "attempts": 23,
+              "completed": 23,
+              "cpu_seconds": 0.2776718740000135,
+              "failed": 0,
+              "inserted_yields": 0,
+              "max_page_cpu_seconds": 0.02312137400000225,
+              "max_page_wall_seconds": 0.10168020473793149,
+              "query_changed": false,
+              "rows": 575,
+              "wall_seconds": 0.6205141330137849,
+              "wire_bytes": 4102297,
+              "worker_threads": 0
+            },
+            "initialized": false,
+            "loop_lag": {
+              "interval_seconds": 0.25,
+              "max_lag_seconds": 7.663917520549148,
+              "over_five_seconds": 1,
+              "over_one_second": 1,
+              "samples": 66,
+              "sum_lag_seconds": 12.493119122460485
+            },
+            "recipe_originals": 556,
+            "retained_rolling_marks": 0,
+            "service_phase": "recovering",
+            "verified_entries": 0
+          },
+          "context_before": {
+            "artifact_reads": {
+              "active": null,
+              "attempts": 22,
+              "completed": 22,
+              "cpu_seconds": 0.2681352070000145,
+              "failed": 0,
+              "inserted_yields": 0,
+              "max_page_cpu_seconds": 0.02312137400000225,
+              "max_page_wall_seconds": 0.10168020473793149,
+              "query_changed": false,
+              "rows": 550,
+              "wall_seconds": 0.6109775761142373,
+              "wire_bytes": 3923938,
+              "worker_threads": 0
+            },
+            "initialized": false,
+            "loop_lag": {
+              "interval_seconds": 0.25,
+              "max_lag_seconds": 7.663917520549148,
+              "over_five_seconds": 1,
+              "over_one_second": 1,
+              "samples": 66,
+              "sum_lag_seconds": 12.493119122460485
+            },
+            "recipe_originals": 550,
+            "retained_rolling_marks": 0,
+            "service_phase": "recovering",
+            "verified_entries": 0
+          },
+          "exception_type": "ReadError",
+          "kind": "periodic_health",
+          "last_success": {
+            "observed_end_elapsed_seconds": 49.37288306327537,
+            "ordinal": 4
+          },
+          "observed_begin_elapsed_seconds": 54.19988100603223,
+          "observed_failure_elapsed_seconds": 54.40633486490697,
+          "ordinal": 5,
+          "outcome": "error",
+          "response_bytes": null,
+          "response_status": null,
+          "scheduled_pre_request_elapsed_seconds": 54.1998359663412,
+          "successes_before_request": 4
+        }
+      ],
+      "last_success": {
+        "observed_end_elapsed_seconds": 49.37288306327537,
+        "ordinal": 4
+      },
+      "responses": 4,
+      "validated_successes": 4
+    },
+    "parent_trial_sha256": "c52c11fb005591610a5d8d1f651ebfcf4bc8f43d6462f8da22914476a7bc86cb",
+    "scope": "diagnostic bookkeeping; no query/yield/policy/retry repair"
+  },
+  "operator_sha256": "d26ff0c2bd97b9c2da37f96caeb783d60eabcc6e120df1bd2500668383633151",
+  "prior_negative_receipt_sha256": "10765ea8e93f33790baef4ebf69a94d81510d804b5a1c9d5fa812c7f0752e55d",
+  "private_receipt_sha256": {
+    "attempt-original.json": "be0c1869a5dfb39164ab362314cea1a5057a29938f44cf3da69e6517130c0ed1",
+    "cgroup-samples-original.json": "25671a6334f789464eb336d9409b0ae9be5ee658a1bf23de4364b6f54e92d5be",
+    "cleanup-original.json": "4405dfbdf3bd3da0945faf0fdca3a736f14810a5bd5922678c555580e5d4b6f5",
+    "events-original.json": "3a801425eb02d636cea9a4e7aef29f2082634983e138affda87e6a07188e0f1c",
+    "process-original.json": "14e633ebb9d562f7d4d5eef08c2606c2b1684b07ee4c404e26c5630d1eaa21b7"
+  },
+  "process": {
+    "exit_code": 1,
+    "host_seconds": 67.3273326670751,
+    "oom_killed": false,
+    "stderr_bytes": 0,
+    "stdout_bytes": 27817
+  },
+  "quota": {
+    "cpu": 0.5,
+    "effective_memory_bytes": 499998720,
+    "requested_memory_bytes": 500000000,
+    "swap_bytes": 0
+  },
+  "reads": {
+    "calls": {
+      "artifact_inventory": 23,
+      "binding_selection": 1,
+      "config_selection": 1,
+      "get": 1,
+      "get_closing": 1,
+      "head": 1,
+      "inventory_metadata": 3
+    },
+    "elapsed_seconds": 54.41241015819833,
+    "integrity_file_bytes": 105538985,
+    "metadata_bytes": 1909390,
+    "mutation_attempts": 0,
+    "pages": 31,
+    "provider_attempts": 0,
+    "terminal_gets": 1,
+    "total_bytes": 6982166,
+    "wire_bytes": 5072776
+  },
+  "resource_after": {
+    "cpu_period_us": 100000,
+    "cpu_quota_us": 50000,
+    "cpu_stat": {
+      "burst_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nr_bursts": 0,
+      "nr_periods": 656,
+      "nr_throttled": 655,
+      "system_usec": 480057,
+      "throttled_usec": 47796627,
+      "usage_usec": 32807556,
+      "user_usec": 32327499
+    },
+    "memory_current": 184950784,
+    "memory_events": {
+      "high": 0,
+      "low": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_group_kill": 0,
+      "oom_kill": 0
+    },
+    "memory_max": 499998720,
+    "memory_peak": 220688384,
+    "memory_requested": 500000000,
+    "memory_rounding_delta": -1280,
+    "memory_stat": {
+      "active_file": 0,
+      "anon": 144281600,
+      "file": 37412864,
+      "file_mapped": 0,
+      "inactive_file": 37416960,
+      "kernel": 3194880,
+      "shmem": 0,
+      "slab": 2549640
+    },
+    "process_peak_rss_bytes": 173088768,
+    "swap_max": 0
+  },
+  "safe_exception_chain": [
+    {
+      "sites": [
+        {
+          "file": "_client.py",
+          "function": "get",
+          "line": 1768
+        },
+        {
+          "file": "_client.py",
+          "function": "request",
+          "line": 1540
+        },
+        {
+          "file": "_client.py",
+          "function": "send",
+          "line": 1629
+        },
+        {
+          "file": "_client.py",
+          "function": "_send_handling_auth",
+          "line": 1657
+        },
+        {
+          "file": "_client.py",
+          "function": "_send_handling_redirects",
+          "line": 1694
+        },
+        {
+          "file": "_client.py",
+          "function": "_send_single_request",
+          "line": 1730
+        },
+        {
+          "file": "default.py",
+          "function": "handle_async_request",
+          "line": 393
+        },
+        {
+          "file": "default.py",
+          "function": "map_httpcore_exceptions",
+          "line": 118
+        }
+      ],
+      "type": "ReadError"
+    },
+    {
+      "sites": [
+        {
+          "file": "connection_pool.py",
+          "function": "handle_async_request",
+          "line": 236
+        },
+        {
+          "file": "connection.py",
+          "function": "handle_async_request",
+          "line": 103
+        },
+        {
+          "file": "http11.py",
+          "function": "handle_async_request",
+          "line": 136
+        },
+        {
+          "file": "http11.py",
+          "function": "handle_async_request",
+          "line": 106
+        },
+        {
+          "file": "http11.py",
+          "function": "_receive_response_headers",
+          "line": 177
+        },
+        {
+          "file": "http11.py",
+          "function": "_receive_event",
+          "line": 217
+        },
+        {
+          "file": "anyio.py",
+          "function": "read",
+          "line": 32
+        },
+        {
+          "file": "_exceptions.py",
+          "function": "map_exceptions",
+          "line": 14
+        }
+      ],
+      "type": "ReadError"
+    },
+    {
+      "sites": [
+        {
+          "file": "_exceptions.py",
+          "function": "map_exceptions",
+          "line": 10
+        },
+        {
+          "file": "anyio.py",
+          "function": "read",
+          "line": 35
+        },
+        {
+          "file": "_asyncio.py",
+          "function": "receive",
+          "line": 1418
+        }
+      ],
+      "type": "BrokenResourceError"
+    },
+    {
+      "errno": 104,
+      "sites": [],
+      "type": "ConnectionResetError"
+    }
+  ],
+  "scope": "instrumented full-profile attempt; interrupted at health poll before economic replay",
+  "service_last_failure": null,
+  "stage": "service_recovery",
+  "verified_counts": {
+    "verified_entries": 0
+  }
+}

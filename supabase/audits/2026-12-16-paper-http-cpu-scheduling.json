@@ -1,0 +1,142 @@
+{
+  "accepted": true,
+  "actual_restore_equivalence_proven": false,
+  "audit_counts": {
+    "socket.bind": 2
+  },
+  "cleanup": {
+    "exit_code": 0,
+    "inspect_absence": true,
+    "label_inventory_empty": true,
+    "oom_killed": false
+  },
+  "client": {
+    "connection_reused": false,
+    "load_active_at_response": true,
+    "load_turns_during_request": 16,
+    "ok": true,
+    "request_ordinal": 1,
+    "request_seconds": 1.1844756337814033,
+    "response_bytes": 289,
+    "status": 200
+  },
+  "client_mode": "same-loop",
+  "dataset_replayed": false,
+  "date_local": "2026-12-16",
+  "diagnostic_seconds": 12.488070747815073,
+  "diagnostic_sha256": "e66ec07b9ca0a68eccbd7f86b70579c245baa077b93c98dfc667adbe3ece2cf1",
+  "external_client_arm_executed": false,
+  "format": "dashboard-paper18-public-http-cpu-scheduling-v1",
+  "image": "sha256:ff65dcc9a8d56f61b82aadc49f1d1b2fb354c7d7579cc16e9fe3d10dd9d15f33",
+  "loop_errors": {},
+  "operator_sha256": "dbaf2cb599a683557495486a17dfc0021197e7a38bed29334511d2d1c3daa3cc",
+  "private_inputs_mounted": false,
+  "private_receipt_sha256": {
+    "attempt-original.json": "24e404cab46562e43f479d6f715600b17fe48abedd974fee9bbf462d37501aff",
+    "cleanup-original.json": "d60cce970ddb5819a00437e50260c14b29a568f4e640d75975f87a0960cc5884",
+    "events-original.json": "649b9de9fc6793e8d3790fe94ebe670450671f843e1c20dc04a5e856bdd290b3",
+    "process-original.json": "d3fbcc20e230740106027bb82cec12abbbefc94d67c6b72a5a47a06f049d16af"
+  },
+  "production_changes": 0,
+  "public_parser_load": {
+    "equivalent_to_retained_restore": false,
+    "max_load_wall_seconds": 30,
+    "max_turns": 10000,
+    "method": "three canonical read_json passes then asyncio.sleep(0)",
+    "parse_calls": 663,
+    "parser_policy_sha256": "912fd28c718311f9b6f72cf0327a7c6b5f4ec7cc4033744d3306064ed869ac89",
+    "passes_per_turn": 3,
+    "payload_bytes": 7094,
+    "payload_sha256": "a26ea1c26db3090095fca5146e1abea09944aeb83a9b218bd13a1ce2f151daa2",
+    "private_or_market_payload": false,
+    "stopped_after_probe": true,
+    "synchronous_turn_cpu_seconds": 2.6786566530000018,
+    "turns": 221,
+    "wall_seconds": 6.193830740638077
+  },
+  "resources_after": {
+    "cpu_period_us": 100000,
+    "cpu_quota_us": 50000,
+    "cpu_stat": {
+      "burst_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nr_bursts": 0,
+      "nr_periods": 164,
+      "nr_throttled": 162,
+      "system_usec": 96065,
+      "throttled_usec": 8009897,
+      "usage_usec": 8138807,
+      "user_usec": 8042742
+    },
+    "memory_current": 114184192,
+    "memory_events": {
+      "high": 0,
+      "low": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_group_kill": 0,
+      "oom_kill": 0
+    },
+    "memory_max": 499998720,
+    "memory_peak": 114184192,
+    "memory_requested": 500000000,
+    "memory_rounding_delta": -1280,
+    "memory_stat": {
+      "active_file": 0,
+      "anon": 111267840,
+      "file": 98304,
+      "file_mapped": 0,
+      "inactive_file": 110592,
+      "kernel": 2584576,
+      "shmem": 0,
+      "slab": 2077072
+    },
+    "process_peak_rss_bytes": 134561792,
+    "swap_max": 0
+  },
+  "resources_before": {
+    "cpu_period_us": 100000,
+    "cpu_quota_us": 50000,
+    "cpu_stat": {
+      "burst_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nr_bursts": 0,
+      "nr_periods": 97,
+      "nr_throttled": 97,
+      "system_usec": 81190,
+      "throttled_usec": 4802685,
+      "usage_usec": 4900145,
+      "user_usec": 4818955
+    },
+    "memory_current": 102572032,
+    "memory_events": {
+      "high": 0,
+      "low": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_group_kill": 0,
+      "oom_kill": 0
+    },
+    "memory_max": 499998720,
+    "memory_peak": 102572032,
+    "memory_requested": 500000000,
+    "memory_rounding_delta": -1280,
+    "memory_stat": {
+      "active_file": 0,
+      "anon": 100126720,
+      "file": 98304,
+      "file_mapped": 0,
+      "inactive_file": 102400,
+      "kernel": 2158592,
+      "shmem": 0,
+      "slab": 1765256
+    },
+    "process_peak_rss_bytes": 122855424,
+    "swap_max": 0
+  },
+  "retry": false,
+  "scope": "first same-loop HTTP request during explicitly synthetic parser CPU work; empty service, no retained data",
+  "server_errors": {},
+  "source_sha256": "50f01a120c822c1d84cad9b21588232a254794ca2c37492dae20498f16161ddb",
+  "whole_service_recovery_accepted": false
+}

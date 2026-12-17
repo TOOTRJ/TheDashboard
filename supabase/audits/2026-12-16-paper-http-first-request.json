@@ -1,0 +1,119 @@
+{
+  "accepted": true,
+  "audit_counts": {
+    "socket.bind": 2
+  },
+  "cleanup": {
+    "exit_code": 0,
+    "inspect_absence": true,
+    "label_inventory_empty": true,
+    "oom_killed": false
+  },
+  "connection_reused": false,
+  "dataset_replayed": false,
+  "date_local": "2026-12-16",
+  "diagnostic_seconds": 16.039185144007206,
+  "diagnostic_sha256": "2b264c47e3331004b528559cab6c9017ba052197afe619d7ed1df8851e29f3f1",
+  "format": "dashboard-paper18-public-http-first-request-v1",
+  "http_protocol": "HttpToolsProtocol",
+  "image": "sha256:ff65dcc9a8d56f61b82aadc49f1d1b2fb354c7d7579cc16e9fe3d10dd9d15f33",
+  "loop_errors": {},
+  "operator_sha256": "8e8bfe6402412b16b3360c89333c8c8d27e5e214390612fe68a2b420b0651b16",
+  "private_input_mounted": false,
+  "private_receipt_sha256": {
+    "attempt-original.json": "d4eaed207eeb8a0ad8dcca78e1f5fca4181d2264fce15ba0e342a063acc19e29",
+    "cleanup-original.json": "c69711f40d3baf94e6338bd16dae5a95bcbbfc2ea50561e9c240601da1d96bd3",
+    "events-original.json": "43ae9df67b69a7ebb56ee5895d84e4f1dadef3db57bb50dddd65c2f0c8104eb7",
+    "process-original.json": "3b9e841810d214e5a0ad41007c17b9931d8cd3d9ef0103ddec8f361dcc234e8d"
+  },
+  "production_changes": 0,
+  "request_ordinal": 1,
+  "request_seconds": 1.1152961617335677,
+  "resources_after": {
+    "cpu_period_us": 100000,
+    "cpu_quota_us": 50000,
+    "cpu_stat": {
+      "burst_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nr_bursts": 0,
+      "nr_periods": 217,
+      "nr_throttled": 169,
+      "system_usec": 364523,
+      "throttled_usec": 8259392,
+      "usage_usec": 8596998,
+      "user_usec": 8232475
+    },
+    "memory_current": 118235136,
+    "memory_events": {
+      "high": 0,
+      "low": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_group_kill": 0,
+      "oom_kill": 0
+    },
+    "memory_max": 499998720,
+    "memory_peak": 118235136,
+    "memory_requested": 500000000,
+    "memory_rounding_delta": -1280,
+    "memory_stat": {
+      "active_file": 196608,
+      "anon": 111013888,
+      "file": 4550656,
+      "file_mapped": 0,
+      "inactive_file": 4366336,
+      "kernel": 2584576,
+      "shmem": 0,
+      "slab": 2079952
+    },
+    "process_peak_rss_bytes": 134221824,
+    "swap_max": 0
+  },
+  "resources_before": {
+    "cpu_period_us": 100000,
+    "cpu_quota_us": 50000,
+    "cpu_stat": {
+      "burst_usec": 0,
+      "core_sched.force_idle_usec": 0,
+      "nr_bursts": 0,
+      "nr_periods": 155,
+      "nr_throttled": 154,
+      "system_usec": 309847,
+      "throttled_usec": 7557751,
+      "usage_usec": 7751148,
+      "user_usec": 7441300
+    },
+    "memory_current": 106827776,
+    "memory_events": {
+      "high": 0,
+      "low": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_group_kill": 0,
+      "oom_kill": 0
+    },
+    "memory_max": 499998720,
+    "memory_peak": 106831872,
+    "memory_requested": 500000000,
+    "memory_rounding_delta": -1280,
+    "memory_stat": {
+      "active_file": 196608,
+      "anon": 100122624,
+      "file": 4485120,
+      "file_mapped": 0,
+      "inactive_file": 4292608,
+      "kernel": 2162688,
+      "shmem": 0,
+      "slab": 1768920
+    },
+    "process_peak_rss_bytes": 122650624,
+    "swap_max": 0
+  },
+  "retry": false,
+  "scope": "same-image empty-service first HTTP request; no recovery or dataset",
+  "server_errors": {},
+  "source_sha256": "50f01a120c822c1d84cad9b21588232a254794ca2c37492dae20498f16161ddb",
+  "status": 200,
+  "under_recovery_scheduling_proven": false,
+  "whole_service_recovery_accepted": false
+}

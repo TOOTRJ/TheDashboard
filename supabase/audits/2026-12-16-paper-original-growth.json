@@ -1,0 +1,171 @@
+{
+  "categories": {
+    "artifacts": {
+      "rows": 2178,
+      "wire_bytes": 15583492,
+      "wire_max_bytes": 123461,
+      "wire_min_bytes": 238,
+      "wire_plus_512B_per_row_lower_bound": 16698628
+    },
+    "entries": {
+      "native_acceptance": {
+        "adjacent_deltas_above_60s": 0,
+        "adjacent_max_delta_us": 54690766,
+        "adjacent_min_delta_us": 5067017,
+        "max_us": 1796314728857009,
+        "min_us": 1796308291998097,
+        "negative_adjacent_deltas": 0,
+        "span_us": 6436858912
+      },
+      "rows": 423,
+      "wire_bytes": 68408229,
+      "wire_max_bytes": 268352,
+      "wire_min_bytes": 95458,
+      "wire_plus_512B_per_row_lower_bound": 68624805
+    },
+    "sources": {
+      "native_acceptance": {
+        "adjacent_deltas_above_60s": 2,
+        "adjacent_max_delta_us": 64003491081,
+        "adjacent_min_delta_us": 8706878,
+        "max_us": 1796314704812259,
+        "min_us": 1796184714354379,
+        "negative_adjacent_deltas": 0,
+        "span_us": 129990457880
+      },
+      "rows": 2207,
+      "wire_bytes": 16018825,
+      "wire_max_bytes": 7287,
+      "wire_min_bytes": 180,
+      "wire_plus_512B_per_row_lower_bound": 17148809
+    }
+  },
+  "database_mutations": 0,
+  "economic_sequence_intervals": {
+    "1_1": {
+      "native_acceptance": {
+        "adjacent_deltas_above_60s": 0,
+        "adjacent_max_delta_us": 0,
+        "adjacent_min_delta_us": 0,
+        "max_us": 1796308291998097,
+        "min_us": 1796308291998097,
+        "negative_adjacent_deltas": 0,
+        "span_us": 0
+      },
+      "rows": 1,
+      "wire_bytes": 95458,
+      "wire_max_bytes": 95458,
+      "wire_min_bytes": 95458,
+      "wire_plus_512B_per_row_lower_bound": 95970
+    },
+    "240_240": {
+      "native_acceptance": {
+        "adjacent_deltas_above_60s": 0,
+        "adjacent_max_delta_us": 0,
+        "adjacent_min_delta_us": 0,
+        "max_us": 1796311943204804,
+        "min_us": 1796311943204804,
+        "negative_adjacent_deltas": 0,
+        "span_us": 0
+      },
+      "rows": 1,
+      "wire_bytes": 268352,
+      "wire_max_bytes": 268352,
+      "wire_min_bytes": 268352,
+      "wire_plus_512B_per_row_lower_bound": 268864
+    },
+    "241_241": {
+      "native_acceptance": {
+        "adjacent_deltas_above_60s": 0,
+        "adjacent_max_delta_us": 0,
+        "adjacent_min_delta_us": 0,
+        "max_us": 1796311965229625,
+        "min_us": 1796311965229625,
+        "negative_adjacent_deltas": 0,
+        "span_us": 0
+      },
+      "rows": 1,
+      "wire_bytes": 162880,
+      "wire_max_bytes": 162880,
+      "wire_min_bytes": 162880,
+      "wire_plus_512B_per_row_lower_bound": 163392
+    },
+    "242_422": {
+      "native_acceptance": {
+        "adjacent_deltas_above_60s": 0,
+        "adjacent_max_delta_us": 34247490,
+        "adjacent_min_delta_us": 5067017,
+        "max_us": 1796314716763303,
+        "min_us": 1796311971459781,
+        "negative_adjacent_deltas": 0,
+        "span_us": 2745303522
+      },
+      "rows": 181,
+      "wire_bytes": 29517096,
+      "wire_max_bytes": 167415,
+      "wire_min_bytes": 162860,
+      "wire_plus_512B_per_row_lower_bound": 29609768
+    },
+    "2_239": {
+      "native_acceptance": {
+        "adjacent_deltas_above_60s": 0,
+        "adjacent_max_delta_us": 54690766,
+        "adjacent_min_delta_us": 5295880,
+        "max_us": 1796311935609597,
+        "min_us": 1796308309725604,
+        "negative_adjacent_deltas": 0,
+        "span_us": 3625883993
+      },
+      "rows": 238,
+      "wire_bytes": 38127967,
+      "wire_max_bytes": 165275,
+      "wire_min_bytes": 151330,
+      "wire_plus_512B_per_row_lower_bound": 38249823
+    },
+    "423_423": {
+      "native_acceptance": {
+        "adjacent_deltas_above_60s": 0,
+        "adjacent_max_delta_us": 0,
+        "adjacent_min_delta_us": 0,
+        "max_us": 1796314728857009,
+        "min_us": 1796314728857009,
+        "negative_adjacent_deltas": 0,
+        "span_us": 0
+      },
+      "rows": 1,
+      "wire_bytes": 236476,
+      "wire_max_bytes": 236476,
+      "wire_min_bytes": 236476,
+      "wire_plus_512B_per_row_lower_bound": 236988
+    }
+  },
+  "format": "dashboard-paper18-metadata-growth-v1",
+  "input_manifest_sha256": "e78143b787fdcf2f7e101d62563bd307147b10f57696b9a50bc7300052fe8293",
+  "limitations": {
+    "artifact_acceptance_clock_available": false,
+    "database_content_hash_revalidated": false,
+    "metadata_only": true,
+    "native_ingest_not_market_time": true,
+    "physical_table_index_toast_wal_measured": false,
+    "rate_or_duration_extrapolation": false,
+    "raw_wires_validated": false,
+    "source_span_includes_gaps_and_canary": true
+  },
+  "provider_requests": 0,
+  "source_sha256": "1f44235623dd7ef63f673c393876afbc257ded7c60352047684e4b414feb81a4",
+  "static_policy_bytes": {
+    "collection_cutoff": 102232064,
+    "final_accounted_above_collection_cutoff": 796891,
+    "final_accounted_to_recovery_limit": 31188773,
+    "final_native_accounted": 103028955,
+    "final_raw_wire_to_recovery_limit": 34207182,
+    "full_recovery_limit": 134217728,
+    "native_run_limit": 1073741824,
+    "terminal_reserve": 3145728
+  },
+  "totals": {
+    "rows": 4808,
+    "wire_bytes": 100010546,
+    "wire_plus_512B_per_row_lower_bound": 102472242
+  }
+}

@@ -1,5 +1,36 @@
 # Dashboard configuration and access preflight
 
+## December16: exact targets verified; local resource gate failed
+
+Fresh read-only verification matches GitHub TOOTRJ/TheDashboard1141090963 and
+biggrizzly11, Vercel the-dashboard/prj_wFUe9k9USVreOQcmQKNWRAVsx5fH in the exact
+team, Supabase The Dashboard/fxpxsciltakyypunglzr in cqfnnaunmupdyobkyqfo, and the
+pinned Railway project/workspace/environment/service. Dedicated Vercel62.0.0/
+auth0.3.9 file storage and Keychain guard remain valid; no login is needed.
+Railway deployment60748965-98e6-45c2-80b0-d87f3718b8ba,0.5CPU/500,000,000B,
+NEVER restart and the expired terminal run remain unchanged. No cloud mutation,
+provider call, worker restart, owner control or credential change occurred.
+
+The reviewed selector curated all4808 records/100,010,546 wire bytes into an
+unchanged-original five-file handoff. A cross-UID dummy probe passed. Only copied
+read-only leaves beneath an owned0700 ignoredssl directory were mounted;
+originals stayed0600 and no credential/environment folder entered the container.
+Earlier Colima bind-path refusals remain retained without changing shared config.
+
+Two full cases failed HTTP reads. After the six-request sampler proof, the final
+full case completed114 health replies but failed900s recovery at975.105s before
+economic replay. Max loop delay155.995s and late
+observation of the outer900s deadline expose ineffective cooperative wall bounds
+under this load. A140.125s successful HTTP request used60s phase/inactivity
+limits, not a total-request deadline. Partial cgroup
+peak311,484,416B and no OOM are not full resource acceptance. All three cases
+had zero provider/write attempts and verified exact cleanup. No quota increase,
+automatic retry or production activation follows. Source-restoration
+responsiveness/cancellation is the next implementation gate; the dedicated
+protocol18 hosted plan is prepared for after applicable local acceptance.
+No user account setup is currently needed.
+[Investigation, receipt and ordered gates](PAPER-WORKER-RESOURCE-TRIAL-2026-12-16.md).
+
 ## December 14: PR127 verified production owner archive
 
 PR127 is merged as `a623f62a81a465b4ae27678ec4c61fabf9cb71fc`, with a tree identical

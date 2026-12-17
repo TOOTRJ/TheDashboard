@@ -1,0 +1,990 @@
+{
+  "accepted": false,
+  "cgroup_sampling": {
+    "available_samples": 36,
+    "baseline_subtracted": false,
+    "helpers_in_trial_cgroup": true,
+    "max_observed_memory_peak_bytes": 311484416,
+    "max_sampled_memory_peak_bytes": 311484416,
+    "observed_peak_scope": "maximum reported driver and host-sampler direct cgroup readings; an unsampled shutdown tail is not claimed",
+    "samples": 36
+  },
+  "claims": {
+    "automatic_retry": false,
+    "baseline_subtracted": false,
+    "cold_cache_proven": false,
+    "exclusive_reset_cause_proven": false,
+    "fresh_native_authentication": false,
+    "hosted_acceptance": false,
+    "open_run_restart_acceptance": false,
+    "outside_emulation_overhead_included": false,
+    "outside_vm_filesystem_cache_included": false,
+    "production_changes": false,
+    "profitability": false,
+    "unattended_continuity": false
+  },
+  "cleanup": {
+    "exit_code": 1,
+    "inspect_absence": true,
+    "label_inventory_empty": true,
+    "oom_killed": false,
+    "owned_label_verified": true,
+    "running_before_cleanup": false,
+    "stopped_before_removal": true
+  },
+  "date_local": "2026-12-16",
+  "elapsed_seconds": 975.1052503064275,
+  "exception_type": "TimeoutError",
+  "failure_reason": "whole_recovery_deadline",
+  "format": "dashboard-paper18-worker-recovery-fresh-probe-v1",
+  "full_prefix_recovery_accepted": false,
+  "health_connection_policy": {
+    "keepalive_expiry": 5.0,
+    "max_connections": 100,
+    "max_keepalive_connections": 0
+  },
+  "http": {
+    "health_samples": 114,
+    "max_health_seconds": 140.1250987215899
+  },
+  "image_id": "sha256:ff65dcc9a8d56f61b82aadc49f1d1b2fb354c7d7579cc16e9fe3d10dd9d15f33",
+  "input_manifest_sha256": "e78143b787fdcf2f7e101d62563bd307147b10f57696b9a50bc7300052fe8293",
+  "limits": {
+    "bytes": 134217728,
+    "economic_entries": 1024,
+    "first_input_open_through_settled_seconds": 900,
+    "host_seconds": 1050,
+    "pages": 4096
+  },
+  "lock_sha256": "35ff125f03568ce2f940890110ef6eafa88c76d20f964fac552d773e01bf066b",
+  "native_protocol": 18,
+  "native_rpc_body_sha256": "68b4e05da3ca906562687318578978d167af8c7ba24df6dff1f9c80156e9d60a",
+  "observation": {
+    "artifact_reads": {
+      "active": null,
+      "attempts": 92,
+      "completed": 92,
+      "cpu_seconds": 0.8743297950000066,
+      "failed": 0,
+      "inserted_yields": 0,
+      "last_eight_pages": [
+        {
+          "after_sequence": 4083,
+          "cpu_seconds": 0.015219917000003136,
+          "limit": 100,
+          "ordinal": 85,
+          "outcome": "returned",
+          "rows": 25,
+          "wall_seconds": 0.06671125534921885,
+          "wire_bytes": 169173
+        },
+        {
+          "after_sequence": 4108,
+          "cpu_seconds": 0.009679957999999544,
+          "limit": 100,
+          "ordinal": 86,
+          "outcome": "returned",
+          "rows": 25,
+          "wall_seconds": 0.009679806884378195,
+          "wire_bytes": 169240
+        },
+        {
+          "after_sequence": 4133,
+          "cpu_seconds": 0.009273666000005676,
+          "limit": 100,
+          "ordinal": 87,
+          "outcome": "returned",
+          "rows": 25,
+          "wall_seconds": 0.00927479611709714,
+          "wire_bytes": 169260
+        },
+        {
+          "after_sequence": 4158,
+          "cpu_seconds": 0.0020844169999989504,
+          "limit": 100,
+          "ordinal": 88,
+          "outcome": "returned",
+          "rows": 3,
+          "wall_seconds": 0.0020849318243563175,
+          "wire_bytes": 21401
+        },
+        {
+          "after_sequence": 4161,
+          "cpu_seconds": 0.0006449159999988296,
+          "limit": 100,
+          "ordinal": 89,
+          "outcome": "returned",
+          "rows": 0,
+          "wall_seconds": 0.000643101055175066,
+          "wire_bytes": 0
+        },
+        {
+          "after_sequence": 4161,
+          "cpu_seconds": 0.0004752920000044014,
+          "limit": 100,
+          "ordinal": 90,
+          "outcome": "returned",
+          "rows": 0,
+          "wall_seconds": 0.0004731789231300354,
+          "wire_bytes": 0
+        },
+        {
+          "after_sequence": 4161,
+          "cpu_seconds": 0.0006139999999987822,
+          "limit": 100,
+          "ordinal": 91,
+          "outcome": "returned",
+          "rows": 0,
+          "wall_seconds": 0.0006165560334920883,
+          "wire_bytes": 0
+        },
+        {
+          "after_sequence": 4161,
+          "cpu_seconds": 0.0005091249999935599,
+          "limit": 100,
+          "ordinal": 92,
+          "outcome": "returned",
+          "rows": 0,
+          "wall_seconds": 0.0005118860863149166,
+          "wire_bytes": 0
+        }
+      ],
+      "max_page_cpu_seconds": 0.02599016700000334,
+      "max_page_wall_seconds": 0.09818855207413435,
+      "query_changed": false,
+      "rows": 2178,
+      "wall_seconds": 1.7040662574581802,
+      "wire_bytes": 15583492,
+      "worker_threads": 0
+    },
+    "context": {
+      "artifact_reads": {
+        "active": null,
+        "attempts": 92,
+        "completed": 92,
+        "cpu_seconds": 0.8743297950000066,
+        "failed": 0,
+        "inserted_yields": 0,
+        "max_page_cpu_seconds": 0.02599016700000334,
+        "max_page_wall_seconds": 0.09818855207413435,
+        "query_changed": false,
+        "rows": 2178,
+        "wall_seconds": 1.7040662574581802,
+        "wire_bytes": 15583492,
+        "worker_threads": 0
+      },
+      "initialized": false,
+      "loop_lag": {
+        "interval_seconds": 0.25,
+        "max_lag_seconds": 155.99465774698183,
+        "over_five_seconds": 5,
+        "over_one_second": 52,
+        "samples": 1204,
+        "sum_lag_seconds": 596.1054891902022
+      },
+      "recipe_originals": 2178,
+      "retained_rolling_marks": 0,
+      "service_phase": "pending",
+      "verified_entries": 0
+    },
+    "health": {
+      "active_ordinal": null,
+      "anonymous_status_observed": null,
+      "anonymous_status_started": false,
+      "attempts": 115,
+      "last_eight_health_attempts": [
+        {
+          "context_after": {
+            "artifact_reads": {
+              "active": null,
+              "attempts": 92,
+              "completed": 92,
+              "cpu_seconds": 0.8743297950000066,
+              "failed": 0,
+              "inserted_yields": 0,
+              "max_page_cpu_seconds": 0.02599016700000334,
+              "max_page_wall_seconds": 0.09818855207413435,
+              "query_changed": false,
+              "rows": 2178,
+              "wall_seconds": 1.7040662574581802,
+              "wire_bytes": 15583492,
+              "worker_threads": 0
+            },
+            "initialized": false,
+            "loop_lag": {
+              "interval_seconds": 0.25,
+              "max_lag_seconds": 10.559910039883107,
+              "over_five_seconds": 1,
+              "over_one_second": 45,
+              "samples": 1145,
+              "sum_lag_seconds": 330.56081861956045
+            },
+            "recipe_originals": 2178,
+            "retained_rolling_marks": 0,
+            "service_phase": "recovering",
+            "verified_entries": 0
+          },
+          "context_before": {
+            "artifact_reads": {
+              "active": null,
+              "attempts": 92,
+              "completed": 92,
+              "cpu_seconds": 0.8743297950000066,
+              "failed": 0,
+              "inserted_yields": 0,
+              "max_page_cpu_seconds": 0.02599016700000334,
+              "max_page_wall_seconds": 0.09818855207413435,
+              "query_changed": false,
+              "rows": 2178,
+              "wall_seconds": 1.7040662574581802,
+              "wire_bytes": 15583492,
+              "worker_threads": 0
+            },
+            "initialized": false,
+            "loop_lag": {
+              "interval_seconds": 0.25,
+              "max_lag_seconds": 10.559910039883107,
+              "over_five_seconds": 1,
+              "over_one_second": 45,
+              "samples": 1139,
+              "sum_lag_seconds": 328.8402118580416
+            },
+            "recipe_originals": 2178,
+            "retained_rolling_marks": 0,
+            "service_phase": "recovering",
+            "verified_entries": 0
+          },
+          "kind": "periodic_health",
+          "last_success": {
+            "observed_end_elapsed_seconds": 624.8802000023425,
+            "ordinal": 107
+          },
+          "observed_begin_elapsed_seconds": 627.0048203351907,
+          "observed_end_elapsed_seconds": 629.8940190779977,
+          "observed_idle_from_previous_success_seconds": 2.1246203328482807,
+          "ordinal": 108,
+          "outcome": "validated_success",
+          "request_seconds": 2.888921575155109,
+          "response_bytes": 289,
+          "response_status": 200,
+          "scheduled_pre_request_elapsed_seconds": 627.0048040850088,
+          "successes_before_request": 107
+        },
+        {
+          "context_after": {
+            "artifact_reads": {
+              "active": null,
+              "attempts": 92,
+              "completed": 92,
+              "cpu_seconds": 0.8743297950000066,
+              "failed": 0,
+              "inserted_yields": 0,
+              "max_page_cpu_seconds": 0.02599016700000334,
+              "max_page_wall_seconds": 0.09818855207413435,
+              "query_changed": false,
+              "rows": 2178,
+              "wall_seconds": 1.7040662574581802,
+              "wire_bytes": 15583492,
+              "worker_threads": 0
+            },
+            "initialized": false,
+            "loop_lag": {
+              "interval_seconds": 0.25,
+              "max_lag_seconds": 10.559910039883107,
+              "over_five_seconds": 1,
+              "over_one_second": 45,
+              "samples": 1154,
+              "sum_lag_seconds": 333.19695701729506
+            },
+            "recipe_originals": 2178,
+            "retained_rolling_marks": 0,
+            "service_phase": "recovering",
+            "verified_entries": 0
+          },
+          "context_before": {
+            "artifact_reads": {
+              "active": null,
+              "attempts": 92,
+              "completed": 92,
+              "cpu_seconds": 0.8743297950000066,
+              "failed": 0,
+              "inserted_yields": 0,
+              "max_page_cpu_seconds": 0.02599016700000334,
+              "max_page_wall_seconds": 0.09818855207413435,
+              "query_changed": false,
+              "rows": 2178,
+              "wall_seconds": 1.7040662574581802,
+              "wire_bytes": 15583492,
+              "worker_threads": 0
+            },
+            "initialized": false,
+            "loop_lag": {
+              "interval_seconds": 0.25,
+              "max_lag_seconds": 10.559910039883107,
+              "over_five_seconds": 1,
+              "over_one_second": 45,
+              "samples": 1149,
+              "sum_lag_seconds": 331.7418303573504
+            },
+            "recipe_originals": 2178,
+            "retained_rolling_marks": 0,
+            "service_phase": "recovering",
+            "verified_entries": 0
+          },
+          "kind": "periodic_health",
+          "last_success": {
+            "observed_end_elapsed_seconds": 629.8940190779977,
+            "ordinal": 108
+          },
+          "observed_begin_elapsed_seconds": 632.0694455672055,
+          "observed_end_elapsed_seconds": 634.9661528230645,
+          "observed_idle_from_previous_success_seconds": 2.1754264892078936,
+          "ordinal": 109,
+          "outcome": "validated_success",
+          "request_seconds": 2.8964052125811577,
+          "response_bytes": 289,
+          "response_status": 200,
+          "scheduled_pre_request_elapsed_seconds": 632.0694256080315,
+          "successes_before_request": 108
+        },
+        {
+          "context_after": {
+            "artifact_reads": {
+              "active": null,
+              "attempts": 92,
+              "completed": 92,
+              "cpu_seconds": 0.8743297950000066,
+              "failed": 0,
+              "inserted_yields": 0,
+              "max_page_cpu_seconds": 0.02599016700000334,
+              "max_page_wall_seconds": 0.09818855207413435,
+              "query_changed": false,
+              "rows": 2178,
+              "wall_seconds": 1.7040662574581802,
+              "wire_bytes": 15583492,
+              "worker_threads": 0
+            },
+            "initialized": false,
+            "loop_lag": {
+              "interval_seconds": 0.25,
+              "max_lag_seconds": 10.559910039883107,
+              "over_five_seconds": 1,
+              "over_one_second": 45,
+              "samples": 1163,
+              "sum_lag_seconds": 335.8206523610279
+            },
+            "recipe_originals": 2178,
+            "retained_rolling_marks": 0,
+            "service_phase": "recovering",
+            "verified_entries": 0
+          },
+          "context_before": {
+            "artifact_reads": {
+              "active": null,
+              "attempts": 92,
+              "completed": 92,
+              "cpu_seconds": 0.8743297950000066,
+              "failed": 0,
+              "inserted_yields": 0,
+              "max_page_cpu_seconds": 0.02599016700000334,
+              "max_page_wall_seconds": 0.09818855207413435,
+              "query_changed": false,
+              "rows": 2178,
+              "wall_seconds": 1.7040662574581802,
+              "wire_bytes": 15583492,
+              "worker_threads": 0
+            },
+            "initialized": false,
+            "loop_lag": {
+              "interval_seconds": 0.25,
+              "max_lag_seconds": 10.559910039883107,
+              "over_five_seconds": 1,
+              "over_one_second": 45,
+              "samples": 1158,
+              "sum_lag_seconds": 334.36921921977773
+            },
+            "recipe_originals": 2178,
+            "retained_rolling_marks": 0,
+            "service_phase": "recovering",
+            "verified_entries": 0
+          },
+          "kind": "periodic_health",
+          "last_success": {
+            "observed_end_elapsed_seconds": 634.9661528230645,
+            "ordinal": 109
+          },
+          "observed_begin_elapsed_seconds": 637.0928654042073,
+          "observed_end_elapsed_seconds": 639.982305967249,
+          "observed_idle_from_previous_success_seconds": 2.126712581142783,
+          "ordinal": 110,
+          "outcome": "validated_success",
+          "request_seconds": 2.8891488942317665,
+          "response_bytes": 289,
+          "response_status": 200,
+          "scheduled_pre_request_elapsed_seconds": 637.0928449882194,
+          "successes_before_request": 109
+        },
+        {
+          "context_after": {
+            "artifact_reads": {
+              "active": null,
+              "attempts": 92,
+              "completed": 92,
+              "cpu_seconds": 0.8743297950000066,
+              "failed": 0,
+              "inserted_yields": 0,
+              "max_page_cpu_seconds": 0.02599016700000334,
+              "max_page_wall_seconds": 0.09818855207413435,
+              "query_changed": false,
+              "rows": 2178,
+              "wall_seconds": 1.7040662574581802,
+              "wire_bytes": 15583492,
+              "worker_threads": 0
+            },
+            "initialized": false,
+            "loop_lag": {
+              "interval_seconds": 0.25,
+              "max_lag_seconds": 10.559910039883107,
+              "over_five_seconds": 1,
+              "over_one_second": 48,
+              "samples": 1174,
+              "sum_lag_seconds": 344.9848525808193
+            },
+            "recipe_originals": 2178,
+            "retained_rolling_marks": 0,
+            "service_phase": "recovering",
+            "verified_entries": 0
+          },
+          "context_before": {
+            "artifact_reads": {
+              "active": null,
+              "attempts": 92,
+              "completed": 92,
+              "cpu_seconds": 0.8743297950000066,
+              "failed": 0,
+              "inserted_yields": 0,
+              "max_page_cpu_seconds": 0.02599016700000334,
+              "max_page_wall_seconds": 0.09818855207413435,
+              "query_changed": false,
+              "rows": 2178,
+              "wall_seconds": 1.7040662574581802,
+              "wire_bytes": 15583492,
+              "worker_threads": 0
+            },
+            "initialized": false,
+            "loop_lag": {
+              "interval_seconds": 0.25,
+              "max_lag_seconds": 10.559910039883107,
+              "over_five_seconds": 1,
+              "over_one_second": 45,
+              "samples": 1167,
+              "sum_lag_seconds": 336.9513790891506
+            },
+            "recipe_originals": 2178,
+            "retained_rolling_marks": 0,
+            "service_phase": "recovering",
+            "verified_entries": 0
+          },
+          "kind": "periodic_health",
+          "last_success": {
+            "observed_end_elapsed_seconds": 639.982305967249,
+            "ordinal": 110
+          },
+          "observed_begin_elapsed_seconds": 642.1081131864339,
+          "observed_end_elapsed_seconds": 651.561754333321,
+          "observed_idle_from_previous_success_seconds": 2.125807219184935,
+          "ordinal": 111,
+          "outcome": "validated_success",
+          "request_seconds": 9.453344769775867,
+          "response_bytes": 289,
+          "response_status": 200,
+          "scheduled_pre_request_elapsed_seconds": 642.1080961441621,
+          "successes_before_request": 110
+        },
+        {
+          "context_after": {
+            "artifact_reads": {
+              "active": null,
+              "attempts": 92,
+              "completed": 92,
+              "cpu_seconds": 0.8743297950000066,
+              "failed": 0,
+              "inserted_yields": 0,
+              "max_page_cpu_seconds": 0.02599016700000334,
+              "max_page_wall_seconds": 0.09818855207413435,
+              "query_changed": false,
+              "rows": 2178,
+              "wall_seconds": 1.7040662574581802,
+              "wire_bytes": 15583492,
+              "worker_threads": 0
+            },
+            "initialized": false,
+            "loop_lag": {
+              "interval_seconds": 0.25,
+              "max_lag_seconds": 10.559910039883107,
+              "over_five_seconds": 1,
+              "over_one_second": 48,
+              "samples": 1180,
+              "sum_lag_seconds": 346.7021448370069
+            },
+            "recipe_originals": 2178,
+            "retained_rolling_marks": 0,
+            "service_phase": "recovering",
+            "verified_entries": 0
+          },
+          "context_before": {
+            "artifact_reads": {
+              "active": null,
+              "attempts": 92,
+              "completed": 92,
+              "cpu_seconds": 0.8743297950000066,
+              "failed": 0,
+              "inserted_yields": 0,
+              "max_page_cpu_seconds": 0.02599016700000334,
+              "max_page_wall_seconds": 0.09818855207413435,
+              "query_changed": false,
+              "rows": 2178,
+              "wall_seconds": 1.7040662574581802,
+              "wire_bytes": 15583492,
+              "worker_threads": 0
+            },
+            "initialized": false,
+            "loop_lag": {
+              "interval_seconds": 0.25,
+              "max_lag_seconds": 10.559910039883107,
+              "over_five_seconds": 1,
+              "over_one_second": 48,
+              "samples": 1175,
+              "sum_lag_seconds": 345.2506616958417
+            },
+            "recipe_originals": 2178,
+            "retained_rolling_marks": 0,
+            "service_phase": "recovering",
+            "verified_entries": 0
+          },
+          "kind": "periodic_health",
+          "last_success": {
+            "observed_end_elapsed_seconds": 651.561754333321,
+            "ordinal": 111
+          },
+          "observed_begin_elapsed_seconds": 652.0785987032577,
+          "observed_end_elapsed_seconds": 654.9732994921505,
+          "observed_idle_from_previous_success_seconds": 0.5168443699367344,
+          "ordinal": 112,
+          "outcome": "validated_success",
+          "request_seconds": 2.894410496111959,
+          "response_bytes": 289,
+          "response_status": 200,
+          "scheduled_pre_request_elapsed_seconds": 652.078581077978,
+          "successes_before_request": 111
+        },
+        {
+          "context_after": {
+            "artifact_reads": {
+              "active": null,
+              "attempts": 92,
+              "completed": 92,
+              "cpu_seconds": 0.8743297950000066,
+              "failed": 0,
+              "inserted_yields": 0,
+              "max_page_cpu_seconds": 0.02599016700000334,
+              "max_page_wall_seconds": 0.09818855207413435,
+              "query_changed": false,
+              "rows": 2178,
+              "wall_seconds": 1.7040662574581802,
+              "wire_bytes": 15583492,
+              "worker_threads": 0
+            },
+            "initialized": false,
+            "loop_lag": {
+              "interval_seconds": 0.25,
+              "max_lag_seconds": 10.559910039883107,
+              "over_five_seconds": 1,
+              "over_one_second": 48,
+              "samples": 1189,
+              "sum_lag_seconds": 349.35173653112724
+            },
+            "recipe_originals": 2178,
+            "retained_rolling_marks": 0,
+            "service_phase": "recovering",
+            "verified_entries": 0
+          },
+          "context_before": {
+            "artifact_reads": {
+              "active": null,
+              "attempts": 92,
+              "completed": 92,
+              "cpu_seconds": 0.8743297950000066,
+              "failed": 0,
+              "inserted_yields": 0,
+              "max_page_cpu_seconds": 0.02599016700000334,
+              "max_page_wall_seconds": 0.09818855207413435,
+              "query_changed": false,
+              "rows": 2178,
+              "wall_seconds": 1.7040662574581802,
+              "wire_bytes": 15583492,
+              "worker_threads": 0
+            },
+            "initialized": false,
+            "loop_lag": {
+              "interval_seconds": 0.25,
+              "max_lag_seconds": 10.559910039883107,
+              "over_five_seconds": 1,
+              "over_one_second": 48,
+              "samples": 1184,
+              "sum_lag_seconds": 347.8756269062869
+            },
+            "recipe_originals": 2178,
+            "retained_rolling_marks": 0,
+            "service_phase": "recovering",
+            "verified_entries": 0
+          },
+          "kind": "periodic_health",
+          "last_success": {
+            "observed_end_elapsed_seconds": 654.9732994921505,
+            "ordinal": 112
+          },
+          "observed_begin_elapsed_seconds": 657.1011005430482,
+          "observed_end_elapsed_seconds": 660.0649691540748,
+          "observed_idle_from_previous_success_seconds": 2.1278010508976877,
+          "ordinal": 113,
+          "outcome": "validated_success",
+          "request_seconds": 2.963573317974806,
+          "response_bytes": 289,
+          "response_status": 200,
+          "scheduled_pre_request_elapsed_seconds": 657.1010840432718,
+          "successes_before_request": 112
+        },
+        {
+          "context_after": {
+            "artifact_reads": {
+              "active": null,
+              "attempts": 92,
+              "completed": 92,
+              "cpu_seconds": 0.8743297950000066,
+              "failed": 0,
+              "inserted_yields": 0,
+              "max_page_cpu_seconds": 0.02599016700000334,
+              "max_page_wall_seconds": 0.09818855207413435,
+              "query_changed": false,
+              "rows": 2178,
+              "wall_seconds": 1.7040662574581802,
+              "wire_bytes": 15583492,
+              "worker_threads": 0
+            },
+            "initialized": false,
+            "loop_lag": {
+              "interval_seconds": 0.25,
+              "max_lag_seconds": 10.559910039883107,
+              "over_five_seconds": 1,
+              "over_one_second": 48,
+              "samples": 1200,
+              "sum_lag_seconds": 352.47071287781
+            },
+            "recipe_originals": 2178,
+            "retained_rolling_marks": 0,
+            "service_phase": "recovering",
+            "verified_entries": 0
+          },
+          "context_before": {
+            "artifact_reads": {
+              "active": null,
+              "attempts": 92,
+              "completed": 92,
+              "cpu_seconds": 0.8743297950000066,
+              "failed": 0,
+              "inserted_yields": 0,
+              "max_page_cpu_seconds": 0.02599016700000334,
+              "max_page_wall_seconds": 0.09818855207413435,
+              "query_changed": false,
+              "rows": 2178,
+              "wall_seconds": 1.7040662574581802,
+              "wire_bytes": 15583492,
+              "worker_threads": 0
+            },
+            "initialized": false,
+            "loop_lag": {
+              "interval_seconds": 0.25,
+              "max_lag_seconds": 10.559910039883107,
+              "over_five_seconds": 1,
+              "over_one_second": 48,
+              "samples": 1194,
+              "sum_lag_seconds": 350.71066544624045
+            },
+            "recipe_originals": 2178,
+            "retained_rolling_marks": 0,
+            "service_phase": "recovering",
+            "verified_entries": 0
+          },
+          "kind": "periodic_health",
+          "last_success": {
+            "observed_end_elapsed_seconds": 660.0649691540748,
+            "ordinal": 113
+          },
+          "observed_begin_elapsed_seconds": 662.6670321272686,
+          "observed_end_elapsed_seconds": 802.7925806003623,
+          "observed_idle_from_previous_success_seconds": 2.6020629731938243,
+          "ordinal": 114,
+          "outcome": "validated_success",
+          "request_seconds": 140.1250987215899,
+          "response_bytes": 289,
+          "response_status": 200,
+          "scheduled_pre_request_elapsed_seconds": 662.667012210004,
+          "successes_before_request": 113
+        },
+        {
+          "context_after": {
+            "artifact_reads": {
+              "active": null,
+              "attempts": 92,
+              "completed": 92,
+              "cpu_seconds": 0.8743297950000066,
+              "failed": 0,
+              "inserted_yields": 0,
+              "max_page_cpu_seconds": 0.02599016700000334,
+              "max_page_wall_seconds": 0.09818855207413435,
+              "query_changed": false,
+              "rows": 2178,
+              "wall_seconds": 1.7040662574581802,
+              "wire_bytes": 15583492,
+              "worker_threads": 0
+            },
+            "initialized": false,
+            "loop_lag": {
+              "interval_seconds": 0.25,
+              "max_lag_seconds": 155.99465774698183,
+              "over_five_seconds": 5,
+              "over_one_second": 52,
+              "samples": 1204,
+              "sum_lag_seconds": 596.1054891902022
+            },
+            "recipe_originals": 2178,
+            "retained_rolling_marks": 0,
+            "service_phase": "pending",
+            "verified_entries": 0
+          },
+          "context_before": {
+            "artifact_reads": {
+              "active": null,
+              "attempts": 92,
+              "completed": 92,
+              "cpu_seconds": 0.8743297950000066,
+              "failed": 0,
+              "inserted_yields": 0,
+              "max_page_cpu_seconds": 0.02599016700000334,
+              "max_page_wall_seconds": 0.09818855207413435,
+              "query_changed": false,
+              "rows": 2178,
+              "wall_seconds": 1.7040662574581802,
+              "wire_bytes": 15583492,
+              "worker_threads": 0
+            },
+            "initialized": false,
+            "loop_lag": {
+              "interval_seconds": 0.25,
+              "max_lag_seconds": 155.99465774698183,
+              "over_five_seconds": 2,
+              "over_one_second": 49,
+              "samples": 1201,
+              "sum_lag_seconds": 508.46537062479183
+            },
+            "recipe_originals": 2178,
+            "retained_rolling_marks": 0,
+            "service_phase": "recovering",
+            "verified_entries": 0
+          },
+          "exception_type": "TimeoutError",
+          "kind": "periodic_health",
+          "last_success": {
+            "observed_end_elapsed_seconds": 802.7925806003623,
+            "ordinal": 114
+          },
+          "observed_begin_elapsed_seconds": 833.6847167643718,
+          "observed_failure_elapsed_seconds": 975.1011360962875,
+          "observed_idle_from_previous_success_seconds": 30.89213616400957,
+          "ordinal": 115,
+          "outcome": "error",
+          "response_bytes": null,
+          "response_status": null,
+          "scheduled_pre_request_elapsed_seconds": 833.6846775561571,
+          "successes_before_request": 114
+        }
+      ],
+      "last_success": {
+        "observed_end_elapsed_seconds": 802.7925806003623,
+        "ordinal": 114
+      },
+      "responses": 114,
+      "validated_successes": 114
+    },
+    "health_connection_policy": {
+      "keepalive_expiry": 5.0,
+      "max_connections": 100,
+      "max_keepalive_connections": 0
+    }
+  },
+  "operator_failure_record_present": true,
+  "operator_sha256": "8de48d312ea03a412c965a401ace6585caf086a97ab9f93cbf55f704b6ea3872",
+  "owner_id": "51406818-2224-4300-91ff-83fe73af40bd",
+  "partial_peak_is_full_recovery_peak": false,
+  "private_receipt_sha256": {
+    "attempt": "c314d1bca969da4749aa83288e463bbc9bf276d523d49879bf8c3871c042e8fe",
+    "cleanup": "0d627c78f7f9ec7a4114f184bb4c1aaad0fc00808f946520b35b57b247ee729c",
+    "container": "5ad63b633cb97e73907c330d8eb8b4c154590dbf7d27e2e351a2c735d0d049e2",
+    "events": "bda0a908f1bf388fcad7619a12458e1be3fba8495255dd68788f0b2e4a0d67b3",
+    "operator_failure": "ae76d7f1fe3a49ebc5053fbda29b81f99e04e71b71d17e3895135d508f1de714",
+    "process": "2bd10fac69b20a551c71931d3a37457255844a13bfbb5234415a00c337408d17",
+    "samples": "f56e3a3418606456c744a31a9ae80d37c759159c21cafb8233610073ce5b6640"
+  },
+  "process": {
+    "exit_code": 1,
+    "host_seconds": 988.7900542505085,
+    "oom_killed": false,
+    "stderr_bytes": 0,
+    "stdout_bytes": 215027
+  },
+  "proof": {
+    "basis": "acceptance requires the pinned driver success branch; original/state bodies are not published",
+    "checkpoint_import": false,
+    "eight_aborted_unscored_assessments": false,
+    "eight_accounts_two_held_positions": false,
+    "full_423_entry_replay": false,
+    "native_head_and_original_after_state_equal": false,
+    "no_database_or_provider_write": false,
+    "terminal_model_revision_424": false
+  },
+  "quota": {
+    "cpu": 0.5,
+    "effective_memory_bytes": 499998720,
+    "requested_memory_bytes": 500000000,
+    "swap_bytes": 0
+  },
+  "reads": {
+    "calls": {
+      "artifact_inventory": 92,
+      "binding_selection": 1,
+      "config_selection": 1,
+      "get": 1,
+      "get_closing": 1,
+      "head": 1,
+      "inventory_metadata": 3,
+      "source_inventory": 90
+    },
+    "elapsed_seconds": 975.1052370150574,
+    "integrity_file_bytes": 105538985,
+    "metadata_bytes": 3337351,
+    "mutation_attempts": 0,
+    "pages": 190,
+    "provider_attempts": 0,
+    "terminal_gets": 1,
+    "total_bytes": 35910147,
+    "wire_bytes": 32572796
+  },
+  "recovery": null,
+  "resource_after": {
+    "cpu_period_us": 100000,
+    "cpu_quota_us": 50000,
+    "cpu_stat": {
+      "burst_usec": 0,
+      "nr_bursts": 0,
+      "nr_periods": 9860,
+      "nr_throttled": 9860,
+      "system_usec": 1502059,
+      "throttled_usec": 708083889,
+      "usage_usec": 493048929,
+      "user_usec": 491546870
+    },
+    "memory_current": 271695872,
+    "memory_events": {
+      "high": 0,
+      "low": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_group_kill": 0,
+      "oom_kill": 0
+    },
+    "memory_max": 499998720,
+    "memory_peak": 311484416,
+    "memory_requested": 500000000,
+    "memory_rounding_delta": -1280,
+    "memory_stat": {
+      "active_file": 24576,
+      "anon": 244867072,
+      "file": 23166976,
+      "file_mapped": 8192,
+      "inactive_file": 23146496,
+      "kernel": 3469312,
+      "shmem": 0,
+      "slab": 2561664
+    },
+    "process_peak_rss_bytes": 279703552,
+    "swap_max": 0
+  },
+  "resource_before": null,
+  "run_id": "730bbbdb-9af1-4e94-a9cd-d3d5c6b6ebc5",
+  "runtime_source_sha256": "50f01a120c822c1d84cad9b21588232a254794ca2c37492dae20498f16161ddb",
+  "safe_exception_chain": [
+    {
+      "sites": [
+        {
+          "file": "trial_fresh_probe.py",
+          "function": "run_recovery",
+          "line": 342
+        }
+      ],
+      "type": "TimeoutError"
+    },
+    {
+      "sites": [
+        {
+          "file": "connection.py",
+          "function": "handle_async_request",
+          "line": 101
+        },
+        {
+          "file": "connection.py",
+          "function": "handle_async_request",
+          "line": 78
+        },
+        {
+          "file": "connection.py",
+          "function": "_connect",
+          "line": 124
+        },
+        {
+          "file": "anyio.py",
+          "function": "connect_tcp",
+          "line": 115
+        },
+        {
+          "file": "_sockets.py",
+          "function": "connect_tcp",
+          "line": 252
+        },
+        {
+          "file": "_asyncio.py",
+          "function": "__aexit__",
+          "line": 851
+        },
+        {
+          "file": "_asyncio.py",
+          "function": "__aexit__",
+          "line": 820
+        }
+      ],
+      "type": "CancelledError"
+    }
+  ],
+  "scope": "local Linux retained stopped-run full-service recovery using a read-only forensic adapter",
+  "service_last_failure": "recovery_closing_intent_unresolved",
+  "source_sha256": {
+    "adapter.py": "905eb5137b79c34db558ceb5e4757bb87174e5f2b009e3de012be7716d13d5d0",
+    "runtime-manifest.json": "8156895121d63c140e457b6b2b640522ad29cd9959a097416d7030093c2efbb8",
+    "trial_fresh_probe.py": "9e69d0924ed3b543e9d19f1c31a7592784a5978d9ee1ef7443d0f578d3b54a9e"
+  },
+  "stage": "service_recovery",
+  "timezone": "America/Denver",
+  "verified_counts": {
+    "verified_entries": 0
+  }
+}
