@@ -199,11 +199,16 @@ class ProspectivePaperService:
         empty_ahead = None
         while True:
             budget.check()
-            rows = await self._journal.scan(after_sequence=following.sequence, limit=25)
-            budget.check(pages=1, bytes=sum(len(entry.wire) for entry in rows))
+            if hasattr(self._journal, 'scan_cooperative'):
+                rows = await self._journal.scan_cooperative(
+                    after_sequence=following.sequence, limit=25,
+                    check=budget.check, charge=budget.check)
+            else:
+                rows = await self._journal.scan(after_sequence=following.sequence, limit=25)
+                budget.check(pages=1, bytes=sum(len(entry.wire) for entry in rows))
             for entry in rows:
                 budget.check(entries=1)
-                following.restore_page((entry,))
+                await following.restore_page_async((entry,), check=budget.check)
                 budget.check()
                 await asyncio.sleep(0)
             if self._closing:

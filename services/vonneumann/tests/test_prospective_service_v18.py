@@ -368,7 +368,8 @@ class V18SeededServiceTests(unittest.IsolatedAsyncioTestCase):
         # absent in the next required thirty-minute overlap window.
         gap = SimpleNamespace(_history=history,
             _marks=[mark(index) for index in range(first, first+30) if index != first+20],
-            _history_gap=False, _mark_clocks={})
+            _history_gap=False, _mark_clocks={}, _recovery_budget=None)
+        gap._restore_check = lambda **charge: ProspectiveSourceFeed._restore_check(gap, **charge)
         gap._mark_clock = lambda item: ProspectiveSourceFeed._mark_clock(gap, item)
         self.assertEqual(await ProspectiveSourceFeed._history_update(gap,
             end*1_000_000 + source.COMPLETION_MARGIN_US), (None, None))

@@ -288,7 +288,7 @@ class ProspectiveSourceFeedTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(feed.status()['source_process_samples_unavailable'], 0)
         # Even a later typed pure error cannot abandon an earlier uncertain
         # recipe attempt. This is a fault injection, not rewritten parser data.
-        with patch('vonneumann.server.prospective_source_feed.mark_recipe',
+        with patch('vonneumann.server.prospective_source_feed.mark_recipe_steps',
                 side_effect=acquisition.SampleUnavailable('provider_receipt_expired')):
             with self.assertRaises(SourceFeedRefused):
                 await feed.next_observation()

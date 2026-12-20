@@ -235,8 +235,41 @@ class ProspectiveSQLJournal:
         return self._paired_entry(value,rescue_sha256)
 
     async def scan(self, after_sequence=0, limit=25):
+        return await self.scan_cooperative(after_sequence=after_sequence, limit=limit)
+
+    async def scan_cooperative(self, after_sequence=0, limit=25, *, check=None, charge=None):
+        """Parse one returned page cooperatively after its owned SQL cleanup.
+
+        When supplied, ``charge`` owns this page's accounting, including a
+        cancellation or expired time budget before parsing finishes. Charge
+        the complete page before the first scheduling point, then use ``check``
+        for the same cumulative budget inside the parser. A malformed returned
+        page is conservatively charged the transport's maximum reply size;
+        its decoded wire length cannot be proved. Neither callback dispatches
+        another RPC.
+        """
         values = await self._rpc('scan',{'after_sequence':after_sequence,'limit':min(limit,25)})
-        return [JournalEntry(_raw(row['wire'])) for row in values]
+        # Pin the immutable returned base64 strings before the first parser
+        # scheduling point. Decode one at a time so a complete extra page of
+        # raw copies does not coexist with the growing result page. The size
+        # pass uses bounded C base64 decoding and discards each temporary raw
+        # buffer. A combined charge records bytes even when it raises for an
+        # already-expired clock; charging a page first would lose those bytes.
+        try:
+            originals = tuple(row['wire'] for row in values)
+            wire_bytes = sum(len(_raw(original)) for original in originals) if charge is not None else 0
+        except Exception:
+            if charge is not None:
+                charge(pages=1, bytes=MAX_REPLY)
+            raise
+        if charge is not None:
+            charge(pages=1, bytes=wire_bytes)
+        if check is not None:
+            check()
+        result = []
+        for original in originals:
+            result.append(await JournalEntry.from_wire_async(_raw(original), check=check))
+        return result
 
     async def put_artifact(self, kind, sha256, wire):
         value = await self._rpc('put_artifact',{'kind':kind,'sha256':sha256,'wire':base64.b64encode(wire).decode('ascii')})

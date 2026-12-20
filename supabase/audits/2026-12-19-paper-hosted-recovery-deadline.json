@@ -1,0 +1,86 @@
+{
+  "format": "dashboard-paper18-hosted-resource-summary-v2",
+  "status": "failed_child_deadline",
+  "resource_recovery_qualified": false,
+  "memory_exhaustion_established": false,
+  "strategy_failure_established": false,
+  "mvp_ready": false,
+  "automatic_retry": false,
+  "attempt": 2,
+  "target": {
+    "project": "38facb49-4de9-4d66-85aa-2861e0306dcf",
+    "environment": "9bbe52c6-2305-467a-bf39-8d5e1a98e4e4",
+    "service": "8e78ad4b-1d8f-43e7-898a-3882ac5053d7",
+    "deployment": "6de5c84c-e346-4fd8-bbc4-9cb766cc166e"
+  },
+  "runtime_source_sha256": "50f01a120c822c1d84cad9b21588232a254794ca2c37492dae20498f16161ddb",
+  "operator_sha256": "fa3d8972dcdb80a5980baf3d3ec31b30ab978e02a91623fbc5832ec9a4ace670",
+  "limits": {
+    "child_seconds": 900,
+    "whole_seconds": 1050,
+    "cpu_quota_us": 50000,
+    "cpu_period_us": 100000,
+    "memory_bytes": 499998720,
+    "swap_bytes": 0
+  },
+  "verdict": {
+    "durable_parent_verified": true,
+    "reason": "child_deadline",
+    "parent_seconds": 900.1624167691916,
+    "process_seconds": 900.0674215834588,
+    "maximum_validated_entries": 352,
+    "required_entries": 423,
+    "complete_result_events": 0,
+    "events": 101,
+    "stderr_bytes": 0,
+    "child_reaped": true,
+    "owned_group_absent": true,
+    "forced_kill": true,
+    "returncode": -9
+  },
+  "partial_diagnostics": {
+    "health_requests_begun": 38,
+    "health_responses_validated_200": 38,
+    "maximum_health_seconds": 95.445035,
+    "last_health_seconds": 36.825829,
+    "maximum_loop_lag_seconds": 71.129418,
+    "loop_lag_samples": 484,
+    "loop_lag_over_one_second": 179,
+    "loop_lag_over_five_seconds": 20,
+    "artifact_page_calls_completed": 92,
+    "artifact_page_failures": 0,
+    "artifact_rows": 2178,
+    "artifact_wire_bytes": 15583492,
+    "artifact_query_wall_seconds": 0.441584,
+    "memory_samples": 45,
+    "maximum_sampled_current_bytes": 466415616,
+    "maximum_recorded_peak_bytes": 470597632,
+    "sampled_oom_kill_delta": 0,
+    "final_child_resource_snapshot_available": false
+  },
+  "separate_post_trial_observation": {
+    "all_eight_remote_metadata_stable": true,
+    "downloads_match_remote": true,
+    "inventory_sha256": "23c1e0d40d13e6f8898b3b368071338baa222fad3e44c433aa34f73b5fa46f00",
+    "memory_current_bytes": 302731264,
+    "memory_peak_bytes": 470597632,
+    "oom_kill_counter": 0,
+    "same_expected_application_identity": true,
+    "pid1_unique_8080_listener_and_cgroup_correlated": true,
+    "limits_unchanged": true
+  },
+  "integrity": {
+    "parent_attests_input_metadata_unchanged": true,
+    "parent_attests_prior_originals_unchanged": true,
+    "prior_inventory_sha256": "468dd332b466b6f63d203ef95583713662e69518d5db2532e3bec0092cbe3828",
+    "all_seven_parent_hash_bindings_verified": true,
+    "parent_verdict_sha256": "b07c8204cb35eedd032b34626fb1c2be291791ed539c6063b2623b6c3972fe6a"
+  },
+  "scope_limits": [
+    "No full-prefix, model424, terminal, account/held-state or final read-budget acceptance follows from partial replay.",
+    "Memory values cover the whole cgroup; no baseline is subtracted and no complete-recovery memory bound is claimed.",
+    "The post-trial counter observation is separate from the 45 in-trial samples. Child RSS and CPU/anonymous/file memory breakdown are unavailable.",
+    "No result event supplies final mutation/provider counters; source guard and closed-runtime provenance remain separate evidence.",
+    "No new authority, collecting deployment, migration, Start, live funding, signing or broadcast occurred."
+  ]
+}

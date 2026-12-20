@@ -1,0 +1,242 @@
+{
+  "format": "dashboard-cooperative-recovery-local-validation-v1",
+  "status": "focused_local_validation_pass_full_ci_pending",
+  "worker_deployed": false,
+  "hosted_recovery_qualified": false,
+  "mvp_ready": false,
+  "native_protocol": 18,
+  "runtime_source_files_sha256": {
+    "services/vonneumann/vonneumann/core/cooperative_work.py": "0af65ccc2de958b655c03a4b556bbd84674484e98cb3cfb85f2ed12ccb5736fe",
+    "services/vonneumann/vonneumann/market/provider_acquisition_v3.py": "4a98da94cba5fa27a90c183383761de156306c5bf9c5b30c0157396d241499c0",
+    "services/vonneumann/vonneumann/research/numeric_wire.py": "47a8a6f9f16851533a8c84a3ce5f8b0a199ca874d48fa05a0735675f55886d09",
+    "services/vonneumann/vonneumann/market/prospective_source_v3.py": "9e8f02a75bba82d3368590bbfc2d2239ef760c40e14200d2800d0e62a204b511",
+    "services/vonneumann/vonneumann/core/prospective_artifacts.py": "08bfedbfe153787f0130424aa333b31dbad89329869e065e910a6cbfbe2d00ff",
+    "services/vonneumann/vonneumann/server/prospective_source_feed.py": "b1a6889af204233802aa426c30abd6ab85500361b7576aeca069fc3cbf003b24",
+    "services/vonneumann/vonneumann/research/prospective_ga_v3_model.py": "f2f9814fc4605f3b9409fde7e37c6d0c37ab86c06bbf063edad09eb3fceb4bdf",
+    "services/vonneumann/vonneumann/core/prospective_runtime.py": "95654d32c626436049d3a2caccc77d4f946122a3df07e443c8d120392e4216b3",
+    "services/vonneumann/vonneumann/db/prospective_journal.py": "8c681c00fe82d002a390a596a708c480f496ee6e716a2d1e7ae2de394ad5050c",
+    "services/vonneumann/vonneumann/server/prospective_service.py": "2568e237f9d173bf39bf57f3b9b911de21e5e8d3dba8b8df2d7eaea8fa55b2b0"
+  },
+  "runtime": "fresh hash-locked native-arm64 CPython 3.12.14",
+  "network": "denied in focused public fixtures",
+  "shared_configuration_changed": false,
+  "budgets_raised": false,
+  "observations": [
+    {
+      "scope": "parser/numeric and existing provider contracts",
+      "tests": 45,
+      "status": "pass",
+      "seconds": 2.23
+    },
+    {
+      "scope": "source/artifacts/feed existing and cooperative cases",
+      "tests": 81,
+      "status": "pass",
+      "seconds": 48.125
+    },
+    {
+      "scope": "new service/journal/driver and existing transport/recovery budget",
+      "tests": 32,
+      "status": "pass",
+      "seconds": 76.578,
+      "outer_seconds": 77.570048709,
+      "parent_limit_seconds": 180,
+      "source_stable": true
+    },
+    {
+      "scope": "final cooperative model/runtime including public released-wire oracle and retain faults",
+      "tests": 10,
+      "status": "pass",
+      "seconds": 100.122,
+      "outer_seconds": 100.582,
+      "parent_limit_seconds": 180,
+      "source_stable": true
+    },
+    {
+      "scope": "existing prospective model",
+      "tests": 20,
+      "status": "pass",
+      "seconds": 96.622,
+      "outer_seconds": 97.004,
+      "parent_limit_seconds": 180,
+      "source_stable": true
+    },
+    {
+      "scope": "existing prospective runtime",
+      "tests": 8,
+      "status": "pass",
+      "seconds": 77.169,
+      "outer_seconds": 77.583317,
+      "parent_limit_seconds": 180,
+      "source_stable": true
+    },
+    {
+      "scope": "existing prospective service after fixture callback correction",
+      "tests": 14,
+      "status": "pass",
+      "seconds": 88.478,
+      "outer_seconds": 89.098505583,
+      "parent_limit_seconds": 180,
+      "source_stable": true
+    },
+    {
+      "scope": "public bootstrap profiler pure guards",
+      "tests": 11,
+      "status": "pass",
+      "seconds": 0.029
+    }
+  ],
+  "remaining": [
+    "all 25 protocol18 service cases in canonical full CI; local 180-second batch remains incomplete",
+    "all eight exact-head CI jobs and normal release checks",
+    "new source-bound complete resource trial with separate one-shot approval",
+    "finite protocol18 hosted/authority/owner acceptance before successor Start"
+  ],
+  "limits": [
+    "These fixtures confer no native authority and are not 423-original Railway recovery.",
+    "Bootstrap-only and synthetic trajectory equivalence do not establish held-prefix target resource acceptance.",
+    "Recovered-entry accounting is attempted entries; immutable economic-head verification is separate.",
+    "C JSON/base64/UTF8/hash/sort, typed state forks and bounded provider derivation remain atomic units.",
+    "No external file-cache coldness, CPU/RAM envelope, strategy edge or profitability is claimed."
+  ],
+  "preserved_negative_validation": [
+    {
+      "scope": "initial existing service regression batch",
+      "tests": 14,
+      "status": "failed_one_error",
+      "seconds": 79.561,
+      "outer_seconds": 80.228099541,
+      "source_stable": true,
+      "timeout": false,
+      "reason": "public SimpleNamespace feed stand-in lacked the real recovery budget callback",
+      "correction": "Bind actual feed budget checker on three existing history/gap stand-ins; preserve all margins, missing-minute inputs and assertions; rerun affected modules."
+    },
+    {
+      "scope": "full existing protocol18 service local batch",
+      "defined_test_methods": 25,
+      "status": "incomplete_local_parent_deadline",
+      "outer_seconds": 180.019992416,
+      "parent_limit_seconds": 180,
+      "exit_code": -9,
+      "child_reaped": true,
+      "source_stable": true,
+      "reported_assertion_failures_before_cutoff": 0,
+      "completed_cases_before_cutoff": 1,
+      "partial_case": "applied-head terminal-original verification with four complete fault/recovery subcases",
+      "meaning": "No complete module pass is claimed. Known genuine fixture/repeated replay costs exceed this local batch envelope; canonical CI still runs every case with its unchanged child deadline."
+    }
+  ],
+  "public_bootstrap_profile": {
+    "completed": true,
+    "source_unchanged": true,
+    "runtime": {
+      "bytes": 2162536,
+      "files": 143,
+      "format": "dashboard-runtime-public-source-v1",
+      "sha256": "a40ff2fefc4e46ba775c675c891df341687ef17f9c26238de024ddfd1707807e"
+    },
+    "total_seconds": 42.719007125124335,
+    "phase_measurements": [
+      {
+        "phase": "setup_reference",
+        "wall_seconds": 8.445761540904641,
+        "cpu_seconds": 8.050538999999999,
+        "heartbeat": null,
+        "counts": {
+          "accounts": 8,
+          "economic_entries": 1,
+          "held_positions": 0,
+          "marks": 915,
+          "packets_and_seals": 916,
+          "reader_cached": 0,
+          "recipes": 917
+        }
+      },
+      {
+        "phase": "source_restore",
+        "wall_seconds": 30.914627749472857,
+        "cpu_seconds": 16.429336,
+        "heartbeat": {
+          "max_gap_seconds": 0.024418500252068043,
+          "max_lag_seconds": 0.014418500252068043,
+          "period_seconds": 0.01,
+          "ticks": 2837
+        },
+        "counts": {
+          "accounts": 8,
+          "economic_entries": 1,
+          "held_positions": 0,
+          "marks": 915,
+          "packets_and_seals": 916,
+          "reader_cached": 917,
+          "recipes": 917
+        }
+      },
+      {
+        "phase": "bootstrap_replay",
+        "wall_seconds": 2.4944556253030896,
+        "cpu_seconds": 1.591508000000001,
+        "heartbeat": {
+          "max_gap_seconds": 0.03371474985033274,
+          "max_lag_seconds": 0.023714749850332735,
+          "period_seconds": 0.01,
+          "ticks": 228
+        },
+        "counts": {
+          "accounts": 8,
+          "economic_entries": 1,
+          "held_positions": 0,
+          "marks": 915,
+          "packets_and_seals": 916,
+          "reader_cached": 2,
+          "recipes": 917
+        }
+      }
+    ],
+    "one_recovery_budget": {
+      "checkpoint_import": false,
+      "elapsed_seconds": 33.41462399996817,
+      "fetched_wire_bytes": 12669812,
+      "limit_reason": null,
+      "max_bytes": 134217728,
+      "max_entries": 1024,
+      "max_pages": 4096,
+      "max_seconds": 900,
+      "method": "full_original_verification_and_replay",
+      "pages": 961,
+      "replayed_entries": 1
+    },
+    "proofs": {
+      "bounded_cache": true,
+      "entry_wire": true,
+      "head": true,
+      "history_wire": true,
+      "shared_reader": true,
+      "source_history": true,
+      "source_series": true,
+      "state_wire": true
+    },
+    "setup_inclusive_child_peak_rss_bytes": 115245056,
+    "cleanup": {
+      "exit_code": 0,
+      "group_absent": true,
+      "kill_sent": false,
+      "reaped": true,
+      "started": true
+    },
+    "claims": {
+      "bootstrap_only": true,
+      "cold_filesystem_cache": false,
+      "full_service_recovery": false,
+      "held_positions_covered": false,
+      "hosted_acceptance": false,
+      "native_authentication": false,
+      "production_writes": false,
+      "profitability": false,
+      "provider_requests": false,
+      "public_synthetic_only": true,
+      "target_quota_acceptance": false
+    },
+    "result_sha256": "35de9f636aa66491b55b62f07a7a270238110600a03f3bf253938d7568c1a76b"
+  }
+}
