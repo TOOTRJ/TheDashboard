@@ -1,5 +1,55 @@
 # Dashboard configuration and access preflight
 
+## December19: finite MVP selected; actual-host trial interrupted
+
+Fresh exact GitHub, dedicated Vercel, Supabase and Railway identity verification
+matches the repository's allowed immutable targets. The existing closed Railway
+deployment remains6de5c84c…; its source/UID/interpreter and effective0.5CPU/
+499,998,720B/swap-zero profile pass the pre-trial checks. The protected user
+migration remains unchanged and no shared CLI/profile/process is modified.
+
+The user selected finite supervised sessions first and specifically approved
+the five retained-copy files and three public test files for the fixed private
+Railway staging directory. Three public files first landed in `/app`; a reviewed
+hash/inode-bound relocation moved only those new files to `code`. The actual
+five private files went directly to `input`, with no environment, key, password
+or CA upload. The eight-file seal passed with10001 ownership, read-only leaves
+and the owned0700 outer directory.
+
+The single recovery attempt is **incomplete**, not a target resource failure.
+An Escape intended to dismiss a file menu closed the Console. Persisted reason
+`operator_interrupted` at293.551s, owned child reaping/group absence and all seven
+stable output originals are verified. Private downloads match the remote
+inventory digest. At most46/423 economic entries were verified; partial cgroup
+peak468,738,048B and zero OOM do not qualify recovery. The expected application
+health identity still responds200. Health alone does not prove closed mode;
+the earlier full closed baseline and unchanged deployment remain distinct
+evidence. No automatic retry, writer, collecting deployment, migration or Start
+followed. A separately reviewed attempt02 operator retains a durable eighth
+parent verdict only after cleanup, all output hashes and input/prior integrity;
+it awaits explicit second-attempt authorization.
+[Selected interrupted evidence](supabase/audits/2026-12-19-paper-hosted-trial-interrupted.json).
+
+The finite operating plan uses the existing seven-day preparation contract and
+requires the exact absolute expiry/effective role-binding deadline and database-
+clock remaining window before Start, with no renewal or extension. The initial
+18-hour proposal is withdrawn as an MVP requirement; it would require additional
+issuance/validation changes. Do not claim seven days from issuance or Start.
+Expiry is an admission fence and can leave terminal reconciliation pending during
+an outage. Continuous checkpoints are deferred if the finite protocol18 contract
+qualifies.
+[Operating contract](PAPER-FINITE-SESSION-PLAN-2026-12-19.md) · [Current order](TODO.md).
+
+PR129 now includes ca637fd's five-file CI repair. Six pure budget cases,
+14 exhaustive sharding guards and both actual native Stop races pass under a
+new private hash-locked CPython3.12.14 environment. All783 native occurrences,
+54 repeated IDs, eight jobs and1500/2400-second deadlines remain. Independent
+source review passes; fresh all-eight CI is still pending. The old incomplete
+temporary Python environments are not repaired or reused. No new main/Vercel
+release or worker deployment has occurred.
+
+The following dated checkpoints retain their historical scope.
+
 ## December16 final: closed maintenance baseline accepted
 
 Exact Railway production deployment `6de5c84c-e346-4fd8-bbc4-9cb766cc166e` is

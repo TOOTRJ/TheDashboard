@@ -1,11 +1,48 @@
 # Prepared native-host stopped-prefix quota driver
 
-**Current outcome:** the separate reviewed closed cutover and stateless closed
-restart are accepted on deployment `6de5c84c-e346-4fd8-bbc4-9cb766cc166e`.
-The unexecuted staging/operator candidates are repinned to that deployment;
-47 hosted pure guards pass. No private upload or hosted recovery replay has run.
-See [actual baseline and recovery](../../../../PAPER-WORKER-CLOSED-BASELINE-2026-12-16.md).
-The initial source-preparation statements below describe the earlier checkpoint.
+**Current outcome — December19:** the separate closed cutover/restart remains
+accepted on deployment `6de5c84c-e346-4fd8-bbc4-9cb766cc166e`. The specifically
+approved five retained copies and three public files were staged and sealed.
+The actual trial was interrupted at293.551s by an operator Console interaction.
+Its owned child was killed/reaped and its group is absent. All seven output
+originals are retained, stable and matched to private downloads. There is no
+complete result:46/423 verified entries and a partial468,738,048B cgroup peak
+with no OOM establish neither qualification nor a resource failure.
+[Selected evidence](../../../../supabase/audits/2026-12-19-paper-hosted-trial-interrupted.json).
+No automatic retry, collecting deployment, writer or Start followed. The full
+public mock guard batch passes72 tests on the fresh locked CPython3.12.14
+environment; these guards do not qualify hosted recovery.
+
+`relocate_public.py` was reviewed/executed once after the generic native file
+uploader placed three public files in `/app`. It moved only those hash/inode-
+verified new files into the fixed `code` directory. All five private files were
+then uploaded with the folder-specific Upload control directly to `input`.
+No environment/key/password/CA directory was transferred. Its three guards
+cover the exact new files, collision refusal and before-mutation pin refusal.
+
+`posttrial_receipt_metadata.py` is a separately reviewed read-only helper. It
+hashes only seven fixed, bounded, owned0600 receipts and publishes selected typed
+cleanup/process/event fields plus one bounded local health identity. It never
+establishes recovery acceptance or infers closed mode from health. The actual
+remote inventory matches the private local receipt copies.
+
+**Prepared, not run:** `hosted_operator_attempt02.py`, SHA256
+`fa3d8972dcdb80a5980baf3d3ec31b30ab978e02a91623fbc5832ec9a4ace670`,
+awaits separate explicit one-shot authorization. It reuses the same sealed
+three code/five input copies and preserves the original operator and seven
+first-attempt receipts. After verifying their exact inventory and interrupted
+cleanup, it exclusively creates `attempt-02`. Its eighth durable parent-verdict
+receipt is written only after owned cleanup, all seven new outputs, unchanged
+input/prior metadata and final interruption/deadline checks. An absent/invalid
+eighth verdict means incomplete; the seven other files cannot substitute for
+it. The original900/1050s/CPU/memory limits and signals are unchanged. Root must
+leave the Console untouched until settlement and must not use Escape to dismiss
+a file menu while a test is running. `ATTEMPT02-COMMAND.txt` is the checksum-bound
+public command; its presence is not launch authorization.
+
+See [actual closed baseline](../../../../PAPER-WORKER-CLOSED-BASELINE-2026-12-16.md)
+and [finite operating choice](../../../../PAPER-FINITE-SESSION-PLAN-2026-12-19.md).
+The source-preparation statements below describe the earlier December16 state.
 
 December16,2026. **Source preparation only. No private input was read/copied,
 no remote command/upload ran, and no profile/service/replay/HTTP execution ran.**

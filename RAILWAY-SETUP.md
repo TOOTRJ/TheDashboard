@@ -3,6 +3,34 @@
 The user approved a **$20/month ceiling for the initial paper pilot** on 2026-10-07.
 It does not authorize account-wide billing changes or edits to other projects.
 
+## December19 current operating choice and trial result
+
+The user chose **finite supervised sessions first**. Full protocol18 recovery
+and its finite hosted acceptance contract precede a successor Start. Joined
+checkpoint adoption and unattended continuous operation remain later work;
+the older checkpoint-first wording below describes its dated preparation.
+Use the existing seven-day preparation contract, with exact native UTC expiry
+and a positive database-clock remaining window no greater than seven days
+verified before Start. No renewal/automatic extension is part of this plan.
+The initial18-hour proposal is withdrawn as a requirement. Expiry can leave
+terminal reconciliation pending; it is not a guaranteed applied Stop or a
+deferred transaction deadline.
+[Finite session contract](PAPER-FINITE-SESSION-PLAN-2026-12-19.md).
+
+The specifically approved five-file private transfer and three public files are
+sealed in the fixed private staging directory. The first actual-host trial was
+interrupted by an operator Console interaction at293.551s. Its owned child was
+killed/reaped, the group is absent, and all seven retained receipts/download
+hashes pass. There is no complete result;46/423 entries and partial468,738,048B
+peak/zero OOM establish neither recovery nor a resource failure. No automatic
+retry has run. A reviewed separate attempt02 with a durable final verdict awaits
+explicit second-attempt authorization; it reuses the sealed inputs and preserves
+the first seven originals. Keep the same closed deployment6de5c84c… and all
+resource/recovery limits. No native authority, migration, collecting deployment
+or Start accompanied the experiment.
+[Interrupted attempt](supabase/audits/2026-12-19-paper-hosted-trial-interrupted.json) ·
+[Authoritative next steps](TODO.md).
+
 ## December16 current service: closed resource-trial baseline
 
 The exact same project/workspace/production/service now runs SUCCESS deployment

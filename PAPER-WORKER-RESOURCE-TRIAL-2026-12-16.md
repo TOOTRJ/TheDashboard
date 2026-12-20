@@ -1,5 +1,47 @@
 # Worker recovery resource investigation — December 16, 2026
 
+## December19 actual-host attempt: interrupted, incomplete
+
+The specifically approved retained copies were staged and sealed on the existing
+closed Railway deployment6de5c84c…. The one-shot test ran at the unchanged
+0.5CPU/effective499,998,720B/swap-zero profile. An Escape intended to dismiss a
+file menu closed the Console at293.551s; its process original records
+`operator_interrupted`. The owned child was killed/reaped, its group is absent,
+and all seven output originals are stable and match the private downloads.
+There is no complete result or final parent verdict. The maximum explicit
+validated economic count is46/423. Partial whole-cgroup peak468,738,048B with no
+OOM establishes neither full recovery nor a target resource failure.
+[Selected evidence](supabase/audits/2026-12-19-paper-hosted-trial-interrupted.json).
+
+The partial native observations are still useful: one completed private8081 diagnostic health request
+took101.692s and the explicit maximum loop lag was75.569s. These measurements
+support investigating long synchronous proof work and preserving an independent
+parent deadline. They are not a total-request-timeout result or a complete
+resource envelope. Artifact-query time and economic recovery are separate; do
+not infer that SQL offload alone would repair these stalls. Two later private
+health requests took29.818s and28.198s while internal replay sequence advanced
+12→28 and30→46. The101.692s request spans source completion and early replay,
+so it is not a timer for a single function. The15 parent samples have their own
+launch-relative clock; child events use staging-relative time and the process
+receipt uses operator-relative time. Do not subtract these as one shared clock.
+No final resource snapshot or process-RSS/CPU-stat breakdown was retained in
+these seven files. The last health request was in flight when interrupted.
+
+The original operator and seven receipts remain unchanged. A separately reviewed
+attempt02 reuses the sealed inputs and writes new receipts only in an exclusive
+subfolder. It adds a durable eighth parent verdict after owned cleanup, all
+seven new output hashes, unchanged inputs/prior originals and final interruption/
+deadline checks. An absent or invalid verdict is incomplete. A specific second
+one-shot authorization is pending; no automatic retry has occurred. All original
+limits, provenance, source/hash/clock and terminal/held-state checks remain.
+
+The user selected finite supervised sessions first. That choice defers continuous
+checkpoint adoption if full protocol18 resource and hosted acceptance pass; it
+does not qualify a new run or relax warmup, freshness or retention.
+[Finite operating plan](PAPER-FINITE-SESSION-PLAN-2026-12-19.md) · [Current order](TODO.md).
+
+## Preserved December16 local negative results
+
 **The local whole-service recovery resource gate FAILED.** The first two full
 attempts failed internal HTTP reads. A minimal forward change to the diagnostic
 sampler removed idle connection reuse, allowing114 validated health replies in

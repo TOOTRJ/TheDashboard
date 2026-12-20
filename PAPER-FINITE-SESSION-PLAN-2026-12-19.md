@@ -1,0 +1,109 @@
+# Finite supervised paper MVP — December 19, 2026
+
+The user selected finite supervised sessions before unattended operation. This
+is a prepared operating contract. It does not mark recovery as passed, issue
+authority, deploy a collecting worker or start a run.
+
+## Proposed first successor session
+
+Use the existing protocol18, two integer EMA genes and **existing seven-day
+credential preparation contract**. Declare the exact absolute native UTC expiry
+from the new prepared original, with no renewal or automatic extension. Before
+Start, verify the effective deadline is the minimum of role and binding expiry,
+compare it with the native database clock, and retain the actual remaining
+window. Require that observed remaining window to be positive and no more than
+seven days, and enough for the 975-minute minimum plus the 1,020-second
+recovery/closing reserve and a declared alignment margin. This is an allowance,
+not a promise of successful observation coverage. If it does not match the
+declared finite plan, stop before activation;
+do not rewrite the private original or infer a new deadline from browser time.
+
+The tool computes seven days from local preparation time, not database issuance
+or Start. Therefore do not describe this as seven days from either event. The
+new hosted acceptance entrypoint must verify the actual deadline/window. An
+initial 18-hour authority proposal is withdrawn as an MVP requirement: a shorter
+hard authority window would require a new compatible issuance/validation contract
+and is not necessary merely to make this existing protocol finite.
+
+The unchanged 915 qualifying-minute warmup and common 60-minute evaluation need
+at least 975 genuine eligible minutes. The operating recommendation is to inspect
+and Stop after the first fully verified replacement and following-generation
+decision, or earlier if a problem
+appears. This is a supervised goal, not an automatic 18-hour Stop or a guarantee
+that a generation finishes. Gaps and unavailable observations count against the
+finite window. The current admission policy reserves the 900-second recovery
+budget plus 120 seconds before authority expiry. Native closing, recovery
+headroom and all other safety limits can end the session earlier; seven-day
+credentials do not promise seven days of collection or storage.
+
+Do not add a separate browser timer as the authoritative stop mechanism.
+The existing native authority and maintained service admission/closing path
+must enforce admission bounds even when the browser is closed. Native expiry
+is not a deferred COMMIT deadline and cannot guarantee that an applied terminal
+bundle is persisted during an outage. The hosted acceptance tests must establish
+the deadline boundary, in-flight transaction behavior, terminal reconciliation,
+writer expiry and truthful pending/closed status. An uncertain Stop retains its original
+identity for reconciliation; it is not replaced by a new request.
+
+## Required behavior and evidence
+
+1. Preserve the old expired, applied-terminal run and its readable originals.
+   A successor receives its own identity, finite role and explicit initial paper
+   capital. It does not silently inherit, liquidate or reset the old held
+   positions. Any later succession of holdings requires a separate specified
+   accounting contract.
+2. Qualify full canonical recovery at the actual resource profile first:
+   0.5 CPU, effective 499,998,720-byte memory cap, no swap and the unchanged
+   900-second/128-MiB/4,096-page/1,024-entry limits. A partial replay or healthy
+   diagnostic endpoint does not meet that gate.
+3. Keep the 102,232,064-byte collection cutoff, complete-iteration reserve,
+   terminal reserve and native logical cap. The duration is a second bound,
+   not a replacement for byte, entry, freshness or recovery limits.
+4. Complete protocol18 hosted TLS/authentication, head0 allocation, seeded
+   service, held-state, owner Start/Stop, lost-reply, interruption and restart
+   checks. A restart may safely close because of a real gap. Label that outcome
+   accurately; this finite MVP does not promise uninterrupted same-run recovery.
+5. Before Start, verify the exact GitHub, Vercel, Supabase and Railway targets,
+   deployed source/configuration, owner, new run, expiry and rollback. Use the
+   existing saved replacement provider credentials; no new account or billing
+   change is needed for this preparation.
+6. The owner starts the new session once after the acceptance gates pass.
+   Retain Start/Stop originals and an operating receipt. Supervision means the
+   owner can inspect the truthful worker state and stop it; safe expiration
+   must not depend on an open browser or this chat remaining active.
+7. After the first of owner Stop, native closing, admission refusal or finite
+   expiry, preserve holdings and originals. If expiry or an outage prevents
+   terminal reconciliation, show pending/failed/operator-required accurately;
+   do not claim an applied Stop. The separate JWT owner archive must remain
+   readable after native getters expire. Report actual warmup, evaluated
+   cohorts, replacements, costs and terminal state. Never label an aborted
+   cohort eligible or infer profitability from mechanism qualification.
+
+## Work deferred beyond the finite MVP
+
+Checkpoint19 integration, per-run checkpoint keys, rolling retention and
+unattended continuation are not prerequisites if complete protocol18 recovery
+and the finite hosted contract pass. Retain their research and compatibility
+gates for later work; do not relabel legacy runs or discard originals.
+
+Longer resource/storage/WAL/provider-quota and cost measurements remain useful
+research. They are required before claiming sustainable continuous operation.
+The approved $20/month pilot ceiling remains unchanged and does not authorize
+account-wide billing changes. Strategy controls, realistic all-outcome costs,
+multiple seeds and untouched holdouts remain necessary before claims of an
+evolutionary trading advantage or additional genes.
+
+Live trading remains a later project stage. Custody, explicit risk limits,
+token-atomic unsigned order validation and uncertain-submission reconciliation
+must precede any separately authorized funding, signing or broadcast.
+
+## Source and dependency anchors
+
+- [Authoritative backlog](TODO.md).
+- [Continuation and unchanged limits](services/vonneumann/research/paper18-recovery-quota-20261216/CONTINUATION-GATES.md).
+- [Protocol18 hosted acceptance plan](services/vonneumann/research/paper18-recovery-quota-20261216/HOSTED-18-ACCEPTANCE-PLAN.md).
+- [Maintained admission and recovery](services/vonneumann/vonneumann/server/prospective_service.py).
+
+The exact expiry is a future pre-Start acceptance input, not newly issued
+authority. No throughput, continuous recovery or completed-generation guarantee
+follows from a finite deadline.

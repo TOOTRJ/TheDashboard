@@ -1,0 +1,94 @@
+{
+  "format": "dashboard-paper18-hosted-resource-summary-v1",
+  "status": "operator_interrupted_incomplete",
+  "qualification": false,
+  "resource_failure_established": false,
+  "automatic_retry": false,
+  "target": {
+    "project": "38facb49-4de9-4d66-85aa-2861e0306dcf",
+    "environment": "9bbe52c6-2305-467a-bf39-8d5e1a98e4e4",
+    "service": "8e78ad4b-1d8f-43e7-898a-3882ac5053d7",
+    "deployment": "6de5c84c-e346-4fd8-bbc4-9cb766cc166e"
+  },
+  "runtime_source_sha256": "50f01a120c822c1d84cad9b21588232a254794ca2c37492dae20498f16161ddb",
+  "operator_source_sha256": "4d21057ef27cea36521b41abbf3826c6f3dc1b46a4ea60cb9e3d078dfc110afd",
+  "limits": {
+    "child_seconds": 900,
+    "whole_seconds": 1050,
+    "cpu_quota_us": 50000,
+    "cpu_period_us": 100000,
+    "memory_bytes": 499998720,
+    "swap_bytes": 0
+  },
+  "result": {
+    "persisted_reason": "operator_interrupted",
+    "whole_seconds": 293.55123772472143,
+    "events": 51,
+    "complete_results": 0,
+    "maximum_verified_economic_entries": 46,
+    "required_verified_economic_entries": 423,
+    "sampled_memory_peak_bytes": 468738048,
+    "sample_count": 15,
+    "oom_kill_delta": 0,
+    "stdout_bytes": 68752,
+    "stderr_bytes": 0,
+    "child_reaped": true,
+    "owned_group_absent": true,
+    "forced_kill": true,
+    "returncode": -9,
+    "parent_final_console_available": false
+  },
+  "integrity": {
+    "retained_output_files": 7,
+    "remote_regular_single_link_uid_gid_10001_mode_0600": true,
+    "remote_stable_and_downloads_match": true,
+    "inventory_sha256": "468dd332b466b6f63d203ef95583713662e69518d5db2532e3bec0092cbe3828",
+    "private_local_directory_mode": "0700",
+    "private_local_files_mode": "0600",
+    "post_trial_health_200_expected_runtime_identity": true,
+    "closed_mode_proven_by_health_alone": false
+  },
+  "operator_incident": "Escape while dismissing a file context menu also closed the Railway Console panel; retained process evidence records interruption. The trial was not automatically repeated.",
+  "limits_of_evidence": [
+    "The observed memory peak is partial whole-cgroup evidence and may include a peak predating this attempt; no baseline is subtracted.",
+    "There is no complete child result or final parent verdict, so terminal equality, all 423 entries and complete resource acceptance are not established.",
+    "Interruption does not establish a Railway resource failure, a strategy failure or profitability.",
+    "The runtime remains the previously verified closed maintenance deployment; no collecting deployment, authority, Start, migration or live transaction was made by this trial."
+  ],
+  "partial_diagnostics": {
+    "loopback_probe_port": 8081,
+    "health_requests_begun": 22,
+    "health_responses_validated_200": 21,
+    "last_health_request_outcome": "no_retained_completion_or_failure",
+    "long_completed_health_seconds": [
+      101.692,
+      29.818,
+      28.198
+    ],
+    "maximum_recorded_loop_lag_seconds": 75.569,
+    "recorded_loop_lag_samples": 327,
+    "loop_lag_samples_over_one_second": 27,
+    "loop_lag_samples_over_five_seconds": 3,
+    "highest_internal_sequence_observed": 48,
+    "internal_sequence_is_finalized_state": false,
+    "artifact_queries": {
+      "completed": 92,
+      "failures": 0,
+      "wall_seconds": 0.3271,
+      "cpu_seconds": 0.1128,
+      "returned_bytes": 15583492
+    },
+    "sampled_memory_current_initial_bytes": 215384064,
+    "sampled_memory_current_max_bytes": 464678912,
+    "sampled_memory_current_last_bytes": 460443648,
+    "final_resource_snapshot_available": false,
+    "process_rss_available": false,
+    "cpu_stat_breakdown_available": false,
+    "clock_domains": [
+      "parent_since_child_launch",
+      "child_since_staging_measurement",
+      "process_since_operator_start"
+    ],
+    "different_clock_values_directly_subtractable": false
+  }
+}
