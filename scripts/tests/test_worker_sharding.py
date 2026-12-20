@@ -39,10 +39,10 @@ class WorkerShardingTests(unittest.TestCase):
         self.assertEqual(worker.CHILD_DEADLINES['postgres'], 2400)
 
     def test_sql_rebalance_preserves_actual_discovery_and_changes_only_two_whole_modules(self):
-        moved = {'tests.postgres.test_optimizer_transition': 1,
-                 'tests.postgres.test_read_projections': 4}
-        previous_assignments = {'tests.postgres.test_optimizer_transition': 3,
-                                'tests.postgres.test_read_projections': 2}
+        moved = {'tests.postgres.test_optimizer_transition': 4,
+                 'tests.postgres.test_read_projections': 2}
+        previous_assignments = {'tests.postgres.test_optimizer_transition': 1,
+                                'tests.postgres.test_read_projections': 4}
         original = tuple(worker.flatten_tests(worker.discover_suite('postgres')))
         previous_hints = {**worker.POSTGRES_HEAVY_MODULE_SHARDS, **previous_assignments}
         with patch.object(worker, 'POSTGRES_HEAVY_MODULE_SHARDS', previous_hints):

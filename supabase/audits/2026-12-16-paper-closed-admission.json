@@ -1,0 +1,34 @@
+{
+  "baseline": {
+    "closing_phase": "applied",
+    "closing_reason": "recovery",
+    "economic_entries": 423,
+    "expired_before_dec9": true,
+    "finite_binding_expired": true,
+    "head": "0fc9afb3b78331e750f276efe2d90489cba421e0563ae6f94c8cb7b31e02c113",
+    "owner_id": "51406818-2224-4300-91ff-83fe73af40bd",
+    "protocol_version": 18,
+    "recipes": 2178,
+    "revision": 423,
+    "role_login_enabled": true,
+    "run_id": "730bbbdb-9af1-4e94-a9cd-d3d5c6b6ebc5",
+    "sources": 2207
+  },
+  "claims": {
+    "collection_authority_current": false,
+    "credential_free_process_proven": false,
+    "database_mutation": false,
+    "hosted_recovery_accepted": false,
+    "role_mutation": false
+  },
+  "date_local": "2026-12-16",
+  "format": "dashboard-paper18-closed-admission-baseline-v1",
+  "project": {
+    "id": "fxpxsciltakyypunglzr",
+    "name": "The Dashboard",
+    "owner": "cqfnnaunmupdyobkyqfo"
+  },
+  "query_sha256": "9655807f87897e7338226b78d53fb152209c319cc0df577aa236de52397a6b75",
+  "recorded_at_utc": "2026-12-17T04:38:39.615721+00:00",
+  "scope": "exact retained owner/run metadata and role-flag read only; no native RPC, raw body, credential value or configuration change"
+}

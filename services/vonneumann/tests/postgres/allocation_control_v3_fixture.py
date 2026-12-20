@@ -927,14 +927,18 @@ COMMIT;
         # Trusted mutation/lock arrangement only, never an actor API.
         return StepSession(self.db,'postgres',trusted_anchor=True)
 
-    def wait_for_blocker(self,waiter_pid,blocker_pid):
+    def wait_for_blocker(self,waiter_pid,blocker_pid,*,observation_seconds=.6):
         if type(waiter_pid) is not int or type(blocker_pid) is not int or min(waiter_pid,blocker_pid)<=0 or waiter_pid==blocker_pid:
             raise ValueError('b2_owned_backend_identity_refused')
-        deadline=time.monotonic()+.6
+        if type(observation_seconds) not in (int,float) or not 0<observation_seconds<=2:
+            raise ValueError('b2_owned_observation_budget_refused')
+        deadline=time.monotonic()+observation_seconds
         while True:
-            found=json.loads(self.db.scalar(f'SELECT to_jsonb(pg_blocking_pids({waiter_pid}));',timeout=1))
-            if found==[blocker_pid]:return
+            remaining=deadline-time.monotonic()
+            if remaining<=0:raise RuntimeError('b2_owned_lock_event_unobserved')
+            found=json.loads(self.db.scalar(f'SELECT to_jsonb(pg_blocking_pids({waiter_pid}));',timeout=min(1,remaining)))
             if time.monotonic()>=deadline:raise RuntimeError('b2_owned_lock_event_unobserved')
+            if found==[blocker_pid] and type(found[0]) is int:return
 
 
 class StepSession:
