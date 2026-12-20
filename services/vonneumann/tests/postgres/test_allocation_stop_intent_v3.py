@@ -122,7 +122,10 @@ class AllocationStopIntentNativeTests(unittest.TestCase):
         waiter_pid = waiter.backend_pid()
         winner_pid = winner.backend_pid()
         waiter.send(query)
-        self.fixture.wait_for_blocker(waiter_pid, winner_pid)
+        # This race already allows a four-second SQL lock wait. Give its
+        # host-side observer two seconds for queued SQL and Docker/psql startup;
+        # other fixture callers keep their original 0.6-second observation cap.
+        self.fixture.wait_for_blocker(waiter_pid, winner_pid, observation_seconds=2)
         # A psql session can await input after its backend exits. Close this
         # exact child's stdin before checking its expected SQL failure.
         waiter._process.stdin.close()

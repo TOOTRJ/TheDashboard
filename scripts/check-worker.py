@@ -76,13 +76,14 @@ POSTGRES_HEAVY_MODULE_SHARDS = {
     "tests.postgres.test_lifecycle_adversarial": 2,
     "tests.postgres.test_lifecycle_delivery": 2,
     "tests.postgres.test_transition_coordinator": 2,
-    # Run 49443226275 reached 2400s on SQL3 and 2350s on SQL2, while
-    # SQL1 took 1312s and SQL4 took 1667s. Move the complete optimizer
-    # (~632s) to SQL1 and read projections (~342s) to SQL4, retaining
-    # every original occurrence, alias fixture segment and deadline.
-    "tests.postgres.test_read_projections": 4,
+    # Run 49987401711 exhausted SQL1's 2400s after both assessment segments;
+    # SQL4 used ~1451s and SQL2 ~1500s. Move the complete optimizer from SQL1
+    # to SQL4 and read projections (~227s) from SQL4 to SQL2 for headroom.
+    # Retain every occurrence, alias fixture segment and existing deadline;
+    # the next complete hosted run must establish the composed balance.
+    "tests.postgres.test_read_projections": 2,
     "tests.postgres.test_read_projection_http": 2,
-    "tests.postgres.test_optimizer_transition": 1,
+    "tests.postgres.test_optimizer_transition": 4,
     "tests.postgres.test_economic_transition": 3,
     "tests.postgres.test_legacy_evidence": 3,
     "tests.postgres.test_legacy_retirement": 3,
