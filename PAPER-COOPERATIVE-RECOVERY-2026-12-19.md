@@ -69,9 +69,11 @@ Focused local evidence on the fresh hash-locked native-arm64 CPython 3.12.14:
 | Combined new service/journal/driver, existing transport and recovery-budget cases | 32 passed in 76.578 seconds; outer 77.570 seconds, unchanged 180-second bound |
 | Final cooperative economic/runtime, existing model and runtime families | 10 + 20 + 8 passed; 100.122 / 96.622 / 77.169 seconds, each within the unchanged 180-second parent bound |
 | Existing service family, after binding the real checker on old feed stand-ins | 14 passed in 88.478 seconds; original one-error fixture result retained |
-| Existing protocol18 service family | All 25 cases remain required in canonical CI; local 180-second batch incomplete during four full applied-head fault/recovery subcases, with one completed risk case |
+| Existing protocol18 service family | All 25 cases passed in ordinary shard 1 of the failed cbc3 CI run: 25 starts, 25 successes, zero module skips independently correlated. The separate local 180-second batch remains incomplete. |
 | Public composed bootstrap probe | Passed once in 42.719 seconds including setup; 11 pure profiler guards also pass |
-| Complete CI selection and fixture-boundary guards after balancing the new modules | 15 passed in 1.779 seconds; actual discovery occurrences, aliases, ordering and all deadlines preserved |
+| Current CI selection and fixture-boundary guards | 16 passed in 1.130 seconds; all 783 native occurrences, 54 repeated IDs, original order and fixture boundaries retained; native shard counts now 137 / 132 / 232 / 282; 1500/2400-second child limits unchanged |
+| Declared numeric-wire source lineage | Five pure source-gate checks pass; historical source contract, cache lineage and released wire oracle remain byte-exact, with 12 current source pins required |
+| Exact owned local native retention case after the lineage correction | One passed, zero failures/errors/skips; 33 originals, 32 controls, 13 pins per command and 60 original/pin readbacks. Trace 31.417469 seconds; child 32.927093 / whole 32.967580 seconds; settled cleanup 0.037698 seconds. |
 
 The service batch verifies genuine owner Stop with retained holdings, shutdown
 while proof is paused, expiration of the original 900-second budget, exact page
@@ -85,11 +87,12 @@ that batch.
 The protocol18 batch's separate local parent limit expired after 180.020
 seconds. It had completed the genuine risk case and was progressing through
 the applied-head test's four full terminal fault/recovery subcases; no complete
-module result exists. Neither that partial case nor the whole module is called
-passing. Normal full CI still discovers every case and keeps its existing
-1500/2400-second child limits; no scenario, input or assertion is removed. The
-local test-batch limit is separate from the unchanged production 900-second
-recovery policy.
+local module result exists. That partial local batch remains unaccepted.
+Separately, the completed canonical ordinary shard 1 at cbc3 passed all 25
+protocol18 cases. This does not turn the other failed CI jobs into acceptance.
+Normal full CI keeps every case and its existing 1500/2400-second child limits;
+no scenario, input or assertion is removed. The local test-batch limit is
+separate from the unchanged production 900-second recovery policy.
 
 The two new heavy cooperative modules both mapped to ordinary shard 1. Their
 measured local runs used 100.122 and 76.578 seconds, while PR129's ordinary job
@@ -98,9 +101,36 @@ separate two-anchor change assigns the complete new model/runtime module to
 shard 3 and the complete new service module to shard 2. Source cases stay on
 their original assignment. Exhaustive discovery and ordered-subsequence tests
 verify that every original case, repeated alias and fixture boundary remains;
-all native assignments and the 1500/2400-second child limits are unchanged.
-Independent source review passes. These local and prior hosted timings justify
-balancing known added work; the fresh complete CI run must establish completion.
+that ordinary-only change left native assignments unchanged at cbc3.
+
+[PR130 run 50572043290](https://github.com/TOOTRJ/TheDashboard/actions/runs/50572043290)
+at exact head `cbc3b328ae22301150e2248ebe22d9f342c0f663` finished with six jobs
+passing and two failing. Frontend, all three ordinary shards, and SQL shards 1
+and 3 passed. SQL shard 2 failed its historical numeric-source hash assertion
+before the first storage measurement: the cooperative serializer's reviewed
+implementation differed from the original source pin. A separate declared
+lineage preserves the historical contract and cache lineage, replaces only
+the numeric implementation pin, and adds its exact cooperative-driver and
+acquisition dependencies. All 12 resulting current source pins remain strict;
+the historical measurements and released serialization oracle are unchanged.
+
+SQL shard 4 reached the unchanged global 2400-second limit with the final 15
+source-transition alias occurrences unstarted. Its first 15-case segment used
+about 304 seconds including setup, while SQL shard 1 completed in 1352 seconds.
+The separate correction moves the complete 30-occurrence source-transition
+module from shard 4 to shard 1. It retains both original fixture segments,
+all 783 occurrences and 54 repeated IDs, order, skip rules and deadlines. The
+16 selection guards and independent source review pass; the new distribution
+is 137 / 132 / 232 / 282. These measured inclusive intervals guide balancing;
+they are not a completion guarantee. The corrected head still needs a fresh
+successful eight-job run.
+
+The exact local native retention case then passed with the corrected source
+lineage and unchanged 33-original/32-control/13-pin storage trace. Its owned
+child was reaped, its process group was absent, and the exact fixture container
+ID and token inventory were absent after cleanup, with no retry. This one local
+case neither replaces full native CI nor qualifies hosted recovery, production
+storage, or a new paper Start. The failed cbc3 run remains negative evidence.
 
 The source-bound public probe used the actual source store, feed, shared reader,
 raw entry parser and kernel runtime. Source restoration took 30.915 seconds
