@@ -71,6 +71,7 @@ Focused local evidence on the fresh hash-locked native-arm64 CPython 3.12.14:
 | Existing service family, after binding the real checker on old feed stand-ins | 14 passed in 88.478 seconds; original one-error fixture result retained |
 | Existing protocol18 service family | All 25 cases remain required in canonical CI; local 180-second batch incomplete during four full applied-head fault/recovery subcases, with one completed risk case |
 | Public composed bootstrap probe | Passed once in 42.719 seconds including setup; 11 pure profiler guards also pass |
+| Complete CI selection and fixture-boundary guards after balancing the new modules | 15 passed in 1.779 seconds; actual discovery occurrences, aliases, ordering and all deadlines preserved |
 
 The service batch verifies genuine owner Stop with retained holdings, shutdown
 while proof is paused, expiration of the original 900-second budget, exact page
@@ -89,6 +90,17 @@ passing. Normal full CI still discovers every case and keeps its existing
 1500/2400-second child limits; no scenario, input or assertion is removed. The
 local test-batch limit is separate from the unchanged production 900-second
 recovery policy.
+
+The two new heavy cooperative modules both mapped to ordinary shard 1. Their
+measured local runs used 100.122 and 76.578 seconds, while PR129's ordinary job
+totals were 802 / 648 / 871 seconds for shards 1 / 2 / 3, including setup. A
+separate two-anchor change assigns the complete new model/runtime module to
+shard 3 and the complete new service module to shard 2. Source cases stay on
+their original assignment. Exhaustive discovery and ordered-subsequence tests
+verify that every original case, repeated alias and fixture boundary remains;
+all native assignments and the 1500/2400-second child limits are unchanged.
+Independent source review passes. These local and prior hosted timings justify
+balancing known added work; the fresh complete CI run must establish completion.
 
 The source-bound public probe used the actual source store, feed, shared reader,
 raw entry parser and kernel runtime. Source restoration took 30.915 seconds

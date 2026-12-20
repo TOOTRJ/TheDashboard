@@ -84,6 +84,14 @@
       "tests": 11,
       "status": "pass",
       "seconds": 0.029
+    },
+    {
+      "scope": "actual exhaustive discovery/fixture CI selection after two new module anchors",
+      "tests": 15,
+      "status": "pass",
+      "seconds": 1.779,
+      "outer_seconds": 2.242734292,
+      "parent_limit_seconds": 60
     }
   ],
   "remaining": [
@@ -238,5 +246,28 @@
       "target_quota_acceptance": false
     },
     "result_sha256": "35de9f636aa66491b55b62f07a7a270238110600a03f3bf253938d7568c1a76b"
+  },
+  "ci_balancing": {
+    "new_complete_module_destinations": {
+      "tests.test_cooperative_model_runtime": 3,
+      "tests.test_prospective_cooperative_service": 2
+    },
+    "previous_destinations": {
+      "tests.test_cooperative_model_runtime": 1,
+      "tests.test_prospective_cooperative_service": 1
+    },
+    "baseline_job_seconds_including_setup": {
+      "1": 802,
+      "2": 648,
+      "3": 871
+    },
+    "baseline_run": 50558440206,
+    "native_assignments_unchanged": true,
+    "occurrence_multisets_aliases_and_order_preserved": true,
+    "ordinary_child_seconds": 1500,
+    "native_child_seconds": 2400,
+    "runner_sha256": "0f8b70456cb93a543fff78b079ca4095f2e36448db721ea1f6537148eecfd568",
+    "guard_sha256": "afc736e3a1e22fe493b20ba7113ed77eadf6b61fad240186ab9c778805a625a7",
+    "fresh_complete_ci_required": true
   }
 }

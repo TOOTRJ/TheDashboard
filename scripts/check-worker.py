@@ -46,6 +46,13 @@ HEAVY_MODULE_SHARDS = {
     "tests.test_portable_ga_model": 2,
     "tests.test_ga_active_model": 2,
     "tests.test_partitioned_checkpoint": 2,
+    # PR130 adds measured complete cooperative fixtures (local100s and77s).
+    # Both hash to shard1, already802s in run50558440206 before these additions.
+    # Move only these two whole new modules to the previously871s/648s shards;
+    # retain every occurrence, alias/fixture boundary and1500s child deadline.
+    # These timings justify headroom management, not a hosted completion claim.
+    "tests.test_cooperative_model_runtime": 3,
+    "tests.test_prospective_cooperative_service": 2,
 }
 # Defining-module anchors distribute the costly semantic setup chains. These
 # balancing hints do not omit cases or relax acceptance; hosted timings remain
