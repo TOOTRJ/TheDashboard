@@ -46,6 +46,13 @@ HEAVY_MODULE_SHARDS = {
     "tests.test_portable_ga_model": 2,
     "tests.test_ga_active_model": 2,
     "tests.test_partitioned_checkpoint": 2,
+    # PR130 adds measured complete cooperative fixtures (local100s and77s).
+    # Both hash to shard1, already802s in run50558440206 before these additions.
+    # Move only these two whole new modules to the previously871s/648s shards;
+    # retain every occurrence, alias/fixture boundary and1500s child deadline.
+    # These timings justify headroom management, not a hosted completion claim.
+    "tests.test_cooperative_model_runtime": 3,
+    "tests.test_prospective_cooperative_service": 2,
 }
 # Defining-module anchors distribute the costly semantic setup chains. These
 # balancing hints do not omit cases or relax acceptance; hosted timings remain
@@ -66,11 +73,12 @@ POSTGRES_HEAVY_MODULE_SHARDS = {
     "tests.postgres.test_exact_transition_contract": 1,
     "tests.postgres.test_harness": 1,
     "tests.postgres.test_causal_risk": 2,
-    # c58177a's shard2 exceeds2400s during the complete source trace while
-    # shard4 completes its205 cases in15m39s. Move all30 original defining
-    # module occurrences together; no alias, fixture segment or limit changes.
-    # The new hosted run must establish that this distribution completes.
-    "tests.postgres.test_source_transition": 4,
+    # Run50572043290 exhausts SQL4's2400s with its final15 source-transition
+    # aliases unstarted. Its first15-occurrence segment uses about304s including
+    # setup; SQL1 completes in1352s. Move the complete30-occurrence module to1,
+    # preserving both original fixture segments, all783 occurrences and limits.
+    # These inclusive timings guide balance; fresh full CI must prove completion.
+    "tests.postgres.test_source_transition": 1,
     "tests.postgres.test_fenced_commands": 2,
     "tests.postgres.test_lifecycle_contract": 2,
     "tests.postgres.test_lifecycle_adversarial": 2,

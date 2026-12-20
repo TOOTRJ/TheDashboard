@@ -1,6 +1,52 @@
 # Worker recovery resource investigation — December 16, 2026
 
-## December19 actual-host attempt: interrupted, incomplete
+## December 19 replacement attempt: failed 900-second deadline
+
+The separately authorized replacement attempt 02 ran once on the existing
+closed Railway deployment `6de5c84c-e346-4fd8-bbc4-9cb766cc166e`, at unchanged
+0.5 CPU / effective 499,998,720-byte memory / zero-swap limits. Its verified
+durable eighth parent verdict is **`ok=false`, `child_deadline`**, at
+900.162417 seconds; the process receipt records 900.067422 seconds. The owned
+child was forcibly killed with return code -9, reaped, and its process group is
+absent. All eight output originals are stable and match downloads, and the
+parent's seven hash bindings and unchanged input/prior-original attestations
+are verified.
+[Authoritative deadline receipt](supabase/audits/2026-12-19-paper-hosted-recovery-deadline.json).
+
+| Measurement | Recorded partial evidence |
+| --- | --- |
+| Progress | **352/423** maximum validated economic entries; 101 events, no complete result |
+| Health | 38 begun and 38 validated HTTP-200 responses; longest 95.445035 seconds |
+| Loop lag | Maximum 71.129418 seconds; 179 samples over one second and 20 over five seconds |
+| Artifact pages | 92 completed, zero failures; 2,178 rows / 15,583,492 wire bytes / 0.441584 seconds query wall time |
+| Parent resource samples | 45; maximum sampled current 466,415,616 bytes and cumulative peak **470,597,632 bytes** |
+| Sampled OOM evidence | `oom_kill` delta zero; no final child resource snapshot |
+
+A separate **post-settlement** metadata observation records current memory
+302,731,264 bytes, the same cumulative peak, `oom_kill=0`, unchanged limits and
+the expected application identity/PID1 listener/cgroup correlation. It is not a
+child-final snapshot and does not fill the in-trial sampling tail. Memory is
+whole-cgroup, without baseline subtraction. Child RSS, CPU/anonymous/file memory
+breakdowns, complete recovery read totals, final runtime mutation/provider
+counters and terminal/account/held-state acceptance are unavailable without a
+result event. Memory exhaustion and strategy failure are not established.
+
+The verified outcome is a **recovery deadline failure**, with observed
+responsiveness stalls. HTTPX's 60-second phase/inactivity setting is not a
+60-second total-request deadline. Neither partial memory values nor progress
+352 justify an extrapolated completion time or a full-resource pass.
+
+The cooperative source/model/service candidate is **local only**. Its offline
+equivalence, cancellation and fault checks do not qualify the retained prefix
+under target resources. No further trial is authorized; there is no automatic
+retry, cap increase, collecting deployment, authority or Start.
+
+[PR129 production acceptance](RELEASE-PR129-ACCEPTANCE-2026-12-19.md) records merge
+`82b34f4db9ab032d3e2243aaf8b378b05683fc17` and the READY verified production web
+deployment. That release is separate from worker recovery acceptance; Railway
+remains on its closed maintenance deployment.
+
+## Preserved first actual-host attempt: operator-interrupted
 
 The specifically approved retained copies were staged and sealed on the existing
 closed Railway deployment6de5c84c…. The one-shot test ran at the unchanged
@@ -8,9 +54,10 @@ closed Railway deployment6de5c84c…. The one-shot test ran at the unchanged
 file menu closed the Console at293.551s; its process original records
 `operator_interrupted`. The owned child was killed/reaped, its group is absent,
 and all seven output originals are stable and match the private downloads.
-There is no complete result or final parent verdict. The maximum explicit
-validated economic count is46/423. Partial whole-cgroup peak468,738,048B with no
-OOM establishes neither full recovery nor a target resource failure.
+The first attempt has no complete result or final parent verdict. Its maximum
+explicit validated economic count is46/423. Partial whole-cgroup peak468,738,048B
+and sampled `oom_kill=0` establish neither full recovery nor a target resource
+failure.
 [Selected evidence](supabase/audits/2026-12-19-paper-hosted-trial-interrupted.json).
 
 The partial native observations are still useful: one completed private8081 diagnostic health request
@@ -27,13 +74,14 @@ receipt uses operator-relative time. Do not subtract these as one shared clock.
 No final resource snapshot or process-RSS/CPU-stat breakdown was retained in
 these seven files. The last health request was in flight when interrupted.
 
-The original operator and seven receipts remain unchanged. A separately reviewed
-attempt02 reuses the sealed inputs and writes new receipts only in an exclusive
-subfolder. It adds a durable eighth parent verdict after owned cleanup, all
-seven new output hashes, unchanged inputs/prior originals and final interruption/
-deadline checks. An absent or invalid verdict is incomplete. A specific second
-one-shot authorization is pending; no automatic retry has occurred. All original
-limits, provenance, source/hash/clock and terminal/held-state checks remain.
+The original operator and seven receipts remain unchanged. The separately
+reviewed and explicitly authorized attempt 02 subsequently reused the sealed
+inputs and wrote new receipts only in its exclusive subfolder. Its durable
+eighth parent verdict establishes the negative outcome above after cleanup,
+seven output hashes, unchanged inputs/prior originals and final interruption/
+deadline checks. No automatic retry occurred, and no additional trial is
+authorized. All original limits, provenance, source/hash/clock and terminal/
+held-state checks remain.
 
 The user selected finite supervised sessions first. That choice defers continuous
 checkpoint adoption if full protocol18 resource and hosted acceptance pass; it

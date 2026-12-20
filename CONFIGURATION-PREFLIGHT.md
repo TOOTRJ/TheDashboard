@@ -1,5 +1,30 @@
 # Dashboard configuration and access preflight
 
+## December19 late: replacement deadline failed; PR129 released
+
+The specifically approved replacement trial settled at its unchanged900-second
+child deadline with352/423 verified entries and no complete result. All eight
+owned output originals, durable parent hash bindings, cleanup and private-download
+hashes are verified. The first attempt remains separately operator-interrupted.
+A separate post-trial observation matches the expected application instance,
+PID1/8080 ownership and cgroup, records peak470,597,632B and oom_kill0, and confirms
+unchanged limits. No new private upload, role, provider request, Start, worker
+redeploy or Supabase mutation accompanied this replacement measurement. There is
+no full recovery/held/terminal acceptance or profitability claim.
+
+PR129 has all eight exact-head jobs passing, normal merge82b34f4db9ab032d3e2243aaf8b378b05683fc17
+and exact READY Vercel production dpl_Gy65mAj4DDne1Xjg1LEEurpSa2pi with the canonical
+alias and all four anonymous boundary checks. The canonical worker runtime was
+unchanged by that web release. Cooperative parser/source/economic recovery work
+is now local and unshipped, with the same finite operating choice and all gates
+retained. Keep Railway in its existing closed maintenance deployment6de5c84c….
+
+[Actual deadline evidence](supabase/audits/2026-12-19-paper-hosted-recovery-deadline.json) ·
+[Release acceptance](RELEASE-PR129-ACCEPTANCE-2026-12-19.md) · [Current todo](TODO.md).
+
+The following dated preparation/first-attempt checkpoints are historical.
+
+
 ## December19: finite MVP selected; actual-host trial interrupted
 
 Fresh exact GitHub, dedicated Vercel, Supabase and Railway identity verification

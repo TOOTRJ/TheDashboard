@@ -1,0 +1,53 @@
+{
+  "format": "dashboard-production-release-acceptance-v1",
+  "pr": 129,
+  "head": "33bca8c158678335e644625bf73f553ba88d0bfa",
+  "merge": "82b34f4db9ab032d3e2243aaf8b378b05683fc17",
+  "tree": "b579ca36bb12710452ac220ef503d61406c8c647",
+  "reviewed_and_merged_trees_identical": true,
+  "ci": {
+    "run": 50558440206,
+    "attempt": 1,
+    "jobs": 8,
+    "all_success": true
+  },
+  "vercel": {
+    "project": "prj_wFUe9k9USVreOQcmQKNWRAVsx5fH",
+    "team": "team_8iNNxiNjrOseD4gdSCHkQEzF",
+    "deployment": "dpl_Gy65mAj4DDne1Xjg1LEEurpSa2pi",
+    "status": "READY",
+    "source": "git",
+    "target": "production",
+    "commit": "82b34f4db9ab032d3e2243aaf8b378b05683fc17",
+    "canonical_alias": "the-dashboard-chi.vercel.app",
+    "metadata_observed_at_utc": "2026-12-20T01:31:36.130932+00:00"
+  },
+  "public_boundaries": [
+    {
+      "path": "/login",
+      "status": 200
+    },
+    {
+      "path": "/",
+      "status": 307,
+      "same_origin_login": true
+    },
+    {
+      "path": "/probes",
+      "status": 307,
+      "same_origin_login": true
+    },
+    {
+      "path": "/api/v1/test?limit=1",
+      "status": 401,
+      "json": true
+    }
+  ],
+  "public_boundaries_all_passed": true,
+  "authenticated_browser_acceptance_repeated": false,
+  "worker_deployed_by_release": false,
+  "supabase_migrations_by_release": 0,
+  "paper_mvp_qualified": false,
+  "preview_builds_enabled": false,
+  "recorded_at_utc": "2026-12-20T01:40:23.397982+00:00"
+}

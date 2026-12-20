@@ -154,8 +154,8 @@ class PortableRetentionStorageTests(unittest.TestCase):
         started = time.monotonic()
         model_contract_path = ROOT / 'research/portable-sql-source-contract.json'
         # This source contract records the pre-cache measurement. Keep it exact;
-        # bind the two implementation changes through the separately reviewed
-        # lineage rather than rewriting that historical receipt.
+        # bind the two cache changes and the later shared numeric implementation
+        # through separate reviewed lineages, not rewritten historical receipts.
         self.assertEqual(hashlib.sha256(model_contract_path.read_bytes()).hexdigest(),
                          '7dff960f6c0c88b5aa7b1cb9f80438d3662fab188eeda9ab485d6b046c08944c')
         historical_sources = json.loads(model_contract_path.read_text())['portable_model_sources_sha256']
@@ -172,6 +172,28 @@ class PortableRetentionStorageTests(unittest.TestCase):
             self.assertEqual(historical_sources[path], lineage['source_before'][path])
             self.assertNotEqual(lineage['source_before'][path], lineage['source_after'][path])
             model_sources[path] = lineage['source_after'][path]
+        numeric_lineage_path = ROOT / 'research/cooperative-numeric-wire-source-lineage-20261219.json'
+        self.assertEqual(hashlib.sha256(numeric_lineage_path.read_bytes()).hexdigest(),
+                         'e8a37d727a0563b7defb63cd8bfcdd900937d46853413400473860801de1aba0')
+        numeric_lineage = json.loads(numeric_lineage_path.read_text())
+        self.assertEqual(set(numeric_lineage), {'format','date','changed_source_paths','historical_artifacts',
+            'source_before','source_after','new_dependencies','frozen_oracle','verification_scope','authority'})
+        self.assertEqual(numeric_lineage['format'], 'ga-cooperative-numeric-wire-source-lineage-research-v1')
+        self.assertEqual(numeric_lineage['date'], '2026-12-19')
+        numeric_path, helper_path = 'vonneumann/research/numeric_wire.py', 'vonneumann/core/cooperative_work.py'
+        acquisition_path = 'vonneumann/market/provider_acquisition_v3.py'
+        self.assertEqual(numeric_lineage['changed_source_paths'], [numeric_path])
+        self.assertEqual(numeric_lineage['source_before'], {numeric_path: historical_sources[numeric_path]})
+        self.assertEqual(numeric_lineage['source_after'], {numeric_path:
+            '47a8a6f9f16851533a8c84a3ce5f8b0a199ca874d48fa05a0735675f55886d09'})
+        self.assertNotEqual(numeric_lineage['source_before'], numeric_lineage['source_after'])
+        self.assertEqual(numeric_lineage['new_dependencies'], {
+            helper_path: '0af65ccc2de958b655c03a4b556bbd84674484e98cb3cfb85f2ed12ccb5736fe',
+            acquisition_path: '4a98da94cba5fa27a90c183383761de156306c5bf9c5b30c0157396d241499c0'})
+        model_sources[numeric_path] = numeric_lineage['source_after'][numeric_path]
+        model_sources.update(numeric_lineage['new_dependencies'])
+        self.assertEqual(set(model_sources), set(historical_sources) | {helper_path, acquisition_path})
+        self.assertEqual(len(model_sources), 12)
         for path, digest in model_sources.items():
             self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest)
         baseline = self.measure_storage()
@@ -259,7 +281,8 @@ class PortableRetentionStorageTests(unittest.TestCase):
                         'tests/postgres/test_portable_native.py', 'tests/postgres/harness.py',
                         'db-contract/research/portable_native.sql',
                         'research/portable-sql-source-contract.json',
-                        'research/owned-checkpoint-cache-source-lineage.json'] + list(model_sources) + [
+                        'research/owned-checkpoint-cache-source-lineage.json',
+                        'research/cooperative-numeric-wire-source-lineage-20261219.json'] + list(model_sources) + [
                             'db-contract/research/' + filename for filename, _, _ in self.native.FILES]
         type(self).measurement = {
             'format': 'ga-portable-retained-storage-measurement-lab-v1',
@@ -278,7 +301,8 @@ class PortableRetentionStorageTests(unittest.TestCase):
                           'native_production_admission', 'restoration', 'real_provider',
                           'representative_load', 'physical_crash_durability', 'profitability')},
             'notes': [
-                'Historical source contract stays exact; the current two checkpoint implementation hashes are bound by the reviewed cache lineage.',
+                'Historical source contract and cache lineage stay exact; the numeric-only cooperative lineage adds its exact driver and acquisition dependencies.',
+                'All 12 current source pins remain required. This source-lineage update changes no storage, command, retention or stop limit and is not itself new native acceptance.',
                 'No per-test reset, DELETE, pruning, semantic-head copy, source-window relaxation, or original-ID conflict retry.',
                 'Storage is measured for these 13 owned tables only; selected exact TEXT column bytes are not full row/storage bytes.',
                 'pg_table_size includes TOAST and auxiliary forks; total equals that value plus pg_indexes_size. Do not add TOAST twice.',

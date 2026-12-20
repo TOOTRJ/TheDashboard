@@ -18,6 +18,7 @@ from ..market import prospective_source_v3 as source
 from ..research import numeric_wire
 from ..research import prospective_ga_v3_model as model
 from ..research.prospective_ga_v3_policy import V3Config, V3Inputs, SourceBinding
+from .cooperative_work import run_sync, run_async
 
 FORMAT = 'dashboard-prospective-paper-journal-v1'
 MAX_ENTRY_BYTES = 512 * 1024
@@ -84,11 +85,19 @@ def _encoded(value):
 
 
 def _decoded(value):
-    return numeric_wire.decode(acquisition.canonical(value))
+    return run_sync(_decoded_steps(value))
+
+
+def _decoded_steps(value):
+    return (yield from numeric_wire.decode_steps((yield from acquisition.canonical_steps(value))))
 
 
 def _inputs(value):
-    row = _decoded(value)
+    return run_sync(_inputs_steps(value))
+
+
+def _inputs_steps(value):
+    row = yield from _decoded_steps(value)
     _require(type(row) is dict and set(row) == {'event_us', 'clock', 'ids', 'names'})
     return V3Inputs(acquisition.ClockBound(**row['clock']), row['event_us'],
         tuple(row['ids']), tuple(tuple(pair) for pair in row['names']))
@@ -99,7 +108,11 @@ class JournalEntry:
     wire: bytes
 
     def __post_init__(self):
-        row = acquisition.read_json(self.wire, MAX_ENTRY_BYTES, exact=True)
+        run_sync(self.validate_wire_steps(self.wire))
+
+    @staticmethod
+    def validate_wire_steps(wire):
+        row = yield from acquisition.read_json_steps(wire, MAX_ENTRY_BYTES, exact=True)
         _require(type(row) is dict and set(row) == {'format', 'owner_id', 'run_id',
             'command_id', 'sequence', 'previous_sha256', 'witness', 'candidate_sha256',
             'candidate_wire'})
@@ -114,15 +127,32 @@ class JournalEntry:
         _require(_digest(candidate) == row['candidate_sha256'])
         # The existing bounded numeric decoder independently validates the
         # original model command, including exact integer/binary64 encodings.
-        numeric_wire.decode(candidate)
+        yield from numeric_wire.decode_steps(candidate)
         _require(type(row['witness']) is dict)
+        return row
+
+    @classmethod
+    def from_wire_steps(cls, wire):
+        _require(cls is JournalEntry)
+        yield from cls.validate_wire_steps(wire)
+        # Construct only after the complete, shared original-byte proof.
+        result = object.__new__(cls)
+        object.__setattr__(result, 'wire', wire)
+        return result
+
+    @classmethod
+    async def from_wire_async(cls, wire, *, check=None):
+        return await run_async(cls.from_wire_steps(wire), check=check)
 
     @property
     def sha256(self):
         return _digest(self.wire)
 
     def to_dict(self):
-        return acquisition.read_json(self.wire, MAX_ENTRY_BYTES, exact=True)
+        return run_sync(self.to_dict_steps())
+
+    def to_dict_steps(self):
+        return (yield from acquisition.read_json_steps(self.wire, MAX_ENTRY_BYTES, exact=True))
 
 
 class TransitionJournal(Protocol):
@@ -137,8 +167,17 @@ class SourceArtifacts(Protocol):
 
 
 def _source(artifacts, kind, sha256):
+    return run_sync(_source_steps(artifacts, kind, sha256))
+
+
+def _source_steps(artifacts, kind, sha256):
     acquisition.digest(sha256)
-    artifact = artifacts(kind, sha256)
+    if hasattr(artifacts, 'resolve_steps'):
+        artifact = yield from artifacts.resolve_steps(kind, sha256)
+    else:
+        # Existing callers may supply an already resolved, typed artifact map.
+        yield None
+        artifact = artifacts(kind, sha256)
     expected = {'mark': source.SourceMark, 'history': source.SampledHistory,
                 'series': source.SampledCloseSeries}[kind]
     _require(type(artifact) is expected and artifact.sha256 == sha256)
@@ -165,35 +204,47 @@ def _witness(candidate):
 
 
 def _replay(row, state, ledger, artifacts):
+    return run_sync(_replay_steps(row, state, ledger, artifacts))
+
+
+def _replay_steps(row, state, ledger, artifacts):
+    detached = ledger._proof_snapshot()
+    pinned_state = detached._owned_current if state is ledger._owned_current else None if state is None else state._proof_snapshot()
+    return _replay_pinned_steps(deepcopy(row), pinned_state, detached, artifacts)
+
+
+def _replay_pinned_steps(row, state, ledger, artifacts):
     witness = row['witness']
-    kind, inputs = witness['kind'], _inputs(witness['inputs'])
+    kind = witness['kind']
+    inputs = yield from _inputs_steps(witness['inputs'])
     common = {'kind', 'inputs'}
     if kind == 'epoch_rollover':
         _require(set(witness) == common | {'successor_binding'})
-        return model.prepare_epoch_rollover(state,
-            SourceBinding(**witness['successor_binding']), inputs, ledger=ledger)
+        return (yield from model._pinned_model_steps(model.prepare_epoch_rollover_steps, state,
+            SourceBinding(**witness['successor_binding']), inputs, ledger=ledger))
     _require(kind in {'bootstrap', 'protective', 'decision', 'control'})
     allowed = common | {'mark_sha256', 'history_sha256', 'series_sha256'}
     allowed |= {'config'} if kind == 'bootstrap' else {'action', 'trip_id'} if kind == 'control' else set()
     _require(set(witness) == allowed)
-    resolved = {role: None if witness[role + '_sha256'] is None else
-        _source(artifacts, role, witness[role + '_sha256'])
-        for role in ('mark', 'history', 'series')}
+    resolved = {}
+    for role in ('mark', 'history', 'series'):
+        resolved[role] = None if witness[role + '_sha256'] is None else (
+            yield from _source_steps(artifacts, role, witness[role + '_sha256']))
     if kind == 'bootstrap':
         _require(state is None and resolved['mark'] is None)
-        return model.bootstrap(V3Config.from_dict(_decoded(witness['config'])),
+        return (yield from model._pinned_model_steps(model.bootstrap_steps, V3Config.from_dict((yield from _decoded_steps(witness['config']))),
             resolved['history'], resolved['series'],
-            expected_history_sha256=witness['history_sha256'], inputs=inputs, ledger=ledger)
+            expected_history_sha256=witness['history_sha256'], inputs=inputs, ledger=ledger))
     arguments = dict(expected_mark_sha256=witness['mark_sha256'], inputs=inputs, ledger=ledger)
     if kind == 'protective':
         _require(resolved['history'] is None and resolved['series'] is None)
-        return model.prepare_protective(state, resolved['mark'], **arguments)
+        return (yield from model._pinned_model_steps(model.prepare_protective_steps, state, resolved['mark'], **arguments))
     arguments.update(history=resolved['history'], series=resolved['series'],
         expected_history_sha256=witness['history_sha256'])
     if kind == 'decision':
-        return model.prepare_decision(state, resolved['mark'], **arguments)
-    return model.prepare_control(state, witness['action'], mark=resolved['mark'],
-        trip_id=witness['trip_id'], **arguments)
+        return (yield from model._pinned_model_steps(model.prepare_decision_steps, state, resolved['mark'], **arguments))
+    return (yield from model._pinned_model_steps(model.prepare_control_steps, state, witness['action'], mark=resolved['mark'],
+        trip_id=witness['trip_id'], **arguments))
 
 
 class ProspectiveRuntime:
@@ -236,6 +287,12 @@ class ProspectiveRuntime:
     def history(self):
         return self._ledger.history
 
+    def history_steps(self):
+        return self._ledger.history_steps()
+
+    async def history_async(self, *, check=None):
+        return await run_async(self.history_steps(), check=check)
+
     def _idle(self):
         if self._pending is not None or self._busy:
             raise RuntimePending('original_transition_unresolved')
@@ -262,9 +319,17 @@ class ProspectiveRuntime:
         self._busy = self._restoring = True
 
     def restore_page(self, entries: Iterable[JournalEntry]):
+        return run_sync(self.restore_page_steps(entries))
+
+    def restore_page_steps(self, entries: Iterable[JournalEntry]):
         _require(self._restoring and self._busy)
         for entry in entries:
-            self._accept(entry)
+            yield from self._accept_steps(entry)
+
+    async def restore_page_async(self, entries: Iterable[JournalEntry], *, check=None):
+        # A cancelled/failed restore remains busy and cannot admit new work.
+        # The service owns the private recovering runtime and final publication.
+        return await run_async(self.restore_page_steps(entries), check=check)
 
     def finish_restore(self):
         _require(self._restoring and self._busy)
@@ -272,27 +337,52 @@ class ProspectiveRuntime:
         return self._state
 
     def _accept(self, entry):
+        return run_sync(self._accept_steps(entry))
+
+    def _accept_steps(self, entry):
         _require(type(entry) is JournalEntry)
-        row = entry.to_dict()
-        _require((row['owner_id'], row['run_id']) == (self.owner_id, self.run_id)
-            and acquisition.counter(row['sequence']) == self._sequence + 1
-            and row['previous_sha256'] == self._head_sha256)
-        candidate = _replay(row, self._state, self._ledger, self._artifacts)
+        wire = entry.wire
+        previous_sequence, previous_head = self._sequence, self._head_sha256
+        ledger = self._ledger._proof_snapshot()
+        state = ledger._owned_current if self._state is self._ledger._owned_current else None if self._state is None else self._state._proof_snapshot()
+        return self._accept_pinned_steps(entry, wire, state, ledger, previous_sequence, previous_head)
+
+    def _accept_pinned_steps(self, entry, wire, state, ledger, previous_sequence, previous_head):
+        row = yield from acquisition.read_json_steps(wire, MAX_ENTRY_BYTES, exact=True)
+        _require((row['owner_id'], row['run_id']) == (ledger.owner_id, ledger.run_id)
+            and acquisition.counter(row['sequence']) == previous_sequence + 1
+            and row['previous_sha256'] == previous_head)
+        candidate = yield from _replay_pinned_steps(row, state, ledger, self._artifacts)
         _require(candidate._wire == row['candidate_wire'].encode('utf-8'))
-        self._state = self._ledger.accept(candidate)
+        current = (yield from candidate.state.to_dict_steps())['source']
+        retained = {(kind, digest) for kind, digest in (
+            ('history', current['history_sha256']), ('series', current['close_series_sha256']),
+            ('mark', current['last_mark_sha256'])) if digest is not None}
+        following_head = _digest(wire)
+        def before_commit():
+            _require(entry.wire == wire and self._sequence == previous_sequence
+                and self._head_sha256 == previous_head
+                and (self.owner_id, self.run_id) == (ledger.owner_id, ledger.run_id))
+            # Cache maintenance may refuse while this same reader is resolving
+            # another dependency. Complete it before the first economic write;
+            # an eviction on a failed proof is harmless, a partial head is not.
+            if hasattr(self._artifacts, 'retain'):
+                self._artifacts.retain(retained)
+        pins = {name: artifact.wire for name, artifact in candidate._witness.items()
+                if name in ('mark', 'history', 'series') and artifact is not None}
+        state = yield from self._ledger._accept_proof_steps(candidate, candidate,
+            ledger, source_pins=pins, before_commit=before_commit)
+        # No proof step or await is permitted from the first ledger mutation
+        # above through this entire state/sequence/head publication tail.
+        self._state = state
         # Native command identity/readback provides replay idempotency. Retain
         # only the current kernel memo, not every prior full sealed state. Used
         # identities, acquisition epochs and original assessment history remain.
         # The exact owned OfflineLedger type is required by the pinned kernel;
         # this is cache release, never a state import or economic modification.
         self._ledger._accepted = {candidate._wire: self._state}
-        if hasattr(self._artifacts, 'retain'):
-            current = self._state.to_dict()['source']
-            self._artifacts.retain({(kind, digest) for kind, digest in (
-                ('history', current['history_sha256']), ('series', current['close_series_sha256']),
-                ('mark', current['last_mark_sha256'])) if digest is not None})
         self._sequence += 1
-        self._head_sha256 = entry.sha256
+        self._head_sha256 = following_head
         return self._state
 
     def prepare_bootstrap(self, config, history, series, *, inputs):

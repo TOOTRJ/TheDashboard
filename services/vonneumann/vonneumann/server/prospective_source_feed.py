@@ -13,9 +13,11 @@ import time
 from uuid import UUID, uuid4, uuid5
 
 from ..core.prospective_artifacts import (
-    SourceRecipe, SourceRecipeReader, history_recipe, mark_recipe, series_recipe,
+    MAX_RECIPE_BYTES, SourceRecipe, SourceRecipeReader, history_recipe, mark_recipe, series_recipe,
+    history_recipe_steps, mark_recipe_steps, series_recipe_steps,
 )
 from ..core.prospective_runtime import _decoded, _encoded, JournalClosing
+from ..core.cooperative_work import run_sync, run_async
 from ..market import provider_acquisition_v3 as acquisition
 from ..market import provider_derivation_v3 as derivation
 from ..market import prospective_source_v3 as source
@@ -57,17 +59,21 @@ def _clock(binding):
         binding.market_epoch, binding.acquisition_epoch, wall, wall, monotonic)
 
 
-def encode_packet(result, clock):
+def encode_packet_steps(result, clock):
     prepared = result.prepared
-    return acquisition.canonical({'format': FORMAT, 'binding': _binding_dict(prepared.binding),
+    return (yield from acquisition.canonical_steps({'format': FORMAT, 'binding': _binding_dict(prepared.binding),
         'prepared_wire': prepared.wire.decode('utf-8'), 'clock': _encoded(asdict(clock)),
         'capsules': [capsule.wire.decode('utf-8') for capsule in result.capsules],
         'completed': result.completed, 'failure_code': result.failure_code,
-        'diagnostics': [dict(item) for item in result.diagnostics]})
+        'diagnostics': [dict(item) for item in result.diagnostics]}))
 
 
-def decode_packet(wire):
-    value = acquisition.read_json(wire, MAX_PACKET_BYTES, exact=True)
+def encode_packet(result, clock):
+    return run_sync(encode_packet_steps(result, clock))
+
+
+def decode_packet_steps(wire):
+    value = yield from acquisition.read_json_steps(wire, MAX_PACKET_BYTES, exact=True)
     acquisition.fields(value, {'format', 'binding', 'prepared_wire', 'clock',
         'capsules', 'completed', 'failure_code', 'diagnostics'})
     _require(value['format'] == FORMAT and type(value['completed']) is bool)
@@ -75,19 +81,26 @@ def decode_packet(wire):
     clock = acquisition.ClockBound(**_decoded(value['clock']))
     _require(all(getattr(binding, key) == getattr(clock, key)
         for key in ('owner_id', 'run_id', 'market_epoch', 'acquisition_epoch')))
-    prepared = acquisition.read_json(value['prepared_wire'].encode('utf-8'), 16384, exact=True)
+    prepared = yield from acquisition.read_json_steps(value['prepared_wire'].encode('utf-8'), 16384, exact=True)
     original = PreparedPacket(binding, *(prepared[key] for key in (
         'price_record_id', 'genesis_record_id', 'block_time_record_id', 'observation_id')),
         int(prepared['genesis_rpc_id']), int(prepared['block_time_rpc_id']))
     _require(original.wire.decode('utf-8') == value['prepared_wire']
         and type(value['capsules']) is list and len(value['capsules']) <= 3)
-    capsules = tuple(acquisition.decode_capsule(raw.encode('utf-8'), binding)
-        for raw in value['capsules'])
+    capsules = []
+    for raw in value['capsules']:
+        capsules.append((yield from acquisition.decode_capsule_steps(raw.encode('utf-8'), binding)))
+        yield
+    capsules = tuple(capsules)
     if value['completed']:
         _require(len(capsules) == 3 and value['failure_code'] is None)
         _require(tuple(item.to_dict()['record_id'] for item in capsules) == (
             original.price_record_id, original.genesis_record_id, original.block_time_record_id))
     return value, original, clock, capsules
+
+
+def decode_packet(wire):
+    return run_sync(decode_packet_steps(wire))
 
 
 class ProspectiveSourceFeed:
@@ -212,9 +225,13 @@ class ProspectiveSourceFeed:
         self._mark_clocks = {id(mark): self._mark_clocks[id(mark)] for mark in self._marks}
 
     async def _persist(self, recipe):
-        returned = await self.store.put(recipe.kind, recipe.sha256, recipe.wire)
-        _require(returned is None or returned == recipe.wire, 'source_recipe_write_mismatch')
-        _require(await self.store.get(recipe.kind, recipe.sha256) == recipe.wire,
+        wire = recipe.wire
+        value = await run_async(acquisition.read_json_steps(wire, MAX_RECIPE_BYTES, exact=True),
+            check=self._restore_check)
+        kind, digest = value['kind'], value['sha256']
+        returned = await self.store.put(kind, digest, wire)
+        _require(returned is None or returned == wire, 'source_recipe_write_mismatch')
+        _require(await self.store.get(kind, digest) == wire and recipe.wire == wire,
             'source_recipe_readback_mismatch')
 
     def _check_receipt(self, receipt, packet_id, wire, *, require_read_clock=True):
@@ -230,6 +247,9 @@ class ProspectiveSourceFeed:
         return receipt
 
     async def _check_seal(self, reference):
+        supplied_reference = reference
+        reference_pin = asdict(reference)
+        reference = source.SealReference(**reference_pin)
         self._restore_check()
         original = await self.journal.get_source(reference.seal_id)
         self._restore_check(pages=1, bytes=0 if original is None else len(original.get('wire', b'')))
@@ -238,21 +258,36 @@ class ProspectiveSourceFeed:
             'records_sha256': reference.records_sha256,
             'through_ingest_sequence': reference.through_ingest_sequence})
         self._check_receipt(original, reference.seal_id, expected)
-        _require(original['accepted_at_us'] == reference.sealed_at_us)
+        _require(original['accepted_at_us'] == reference.sealed_at_us
+            and asdict(supplied_reference) == reference_pin)
 
     async def restore(self):
-        _require(not self._busy and self._pending is None, 'source_busy')
-        cached = {}
+        _require(not self._closed and not self._busy and self._pending is None, 'source_busy')
+        self._busy = True
+        try:
+            await self._restore()
+        finally:
+            self._busy = False
+
+    async def _restore(self):
+        # Every field below is local until packet, native clock, seal, chain and
+        # series proofs all finish. Failure/cancellation leaves live feed state
+        # and owned pending intent untouched.
+        cached, values = {}, {}
+        reader = self.store.reader
+        _require(type(reader) is SourceRecipeReader
+            and (reader.owner_id, reader.run_id) == (self.binding.owner_id, self.binding.run_id))
         for kind in ('mark', 'history', 'series'):
             for digest, wire in await self.store.scan(kind):
                 self._restore_check()
-                recipe = SourceRecipe(wire)
-                _require((recipe.kind, recipe.sha256) == (kind, digest))
-                cached[(kind, digest)] = wire
-                self._restore_check()
-                await asyncio.sleep(0)
-        reader = SourceRecipeReader(self.binding.owner_id, self.binding.run_id,
-            lambda kind, digest: cached[(kind, digest)])
+                recipe = await run_async(SourceRecipe.parse_steps(wire), check=self._restore_check)
+                value = await run_async(recipe.to_dict_steps(), check=self._restore_check)
+                _require((value['kind'], value['sha256']) == (kind, digest))
+                cached[kind, digest] = wire
+                if kind == 'history':
+                    values[kind, digest] = value['inputs']['reference']
+                elif kind == 'series':
+                    values[kind, digest] = value['inputs']
         originals, after_sequence = {}, 0
         while True:
             self._restore_check()
@@ -264,74 +299,105 @@ class ProspectiveSourceFeed:
                 _require(type(row.get('sequence')) is int and row['sequence'] > after_sequence)
                 self._check_receipt(row, row.get('packet_id'), row.get('wire'), require_read_clock=False)
                 _require(row['packet_id'] not in originals)
-                originals[row['packet_id']] = row
-                after_sequence = row['sequence']
+                original = {key: row[key] for key in ('packet_id', 'sequence', 'wire',
+                    'sha256', 'accepted_at_us', 'receipt_sha256')}
+                originals[original['packet_id']] = original
+                after_sequence = original['sequence']
+                self._restore_check()
                 await asyncio.sleep(0)
-        marks = []
-        for (kind, digest), wire in cached.items():
-            self._restore_check()
+        marks, mark_clocks, mark_sequences, artifact_pins = [], {}, {}, []
+        for kind, digest in cached:
             if kind != 'mark':
                 continue
-            mark = reader(kind, digest); reference = mark.to_dict()['reference']
-            _require(mark.to_dict()['scope']['market_epoch'] == self.binding.market_epoch
+            mark = await reader.resolve_async(kind, digest, check=self._restore_check)
+            mark_wire = mark.wire
+            _require(hashlib.sha256(mark_wire).hexdigest() == digest)
+            artifact_pins.append((mark, mark_wire))
+            value = await run_async(acquisition.read_json_steps(mark_wire, source.MAX_MARK_BYTES, exact=True),
+                check=self._restore_check)
+            reference = value['reference']
+            _require(value['scope']['market_epoch'] == self.binding.market_epoch
                 and reference['recorder_package_sha256'] == self.package_sha256)
             native = originals.get(reference['record_admission_id'])
             _require(type(native) is dict and type(native.get('wire')) is bytes)
             self._check_receipt(native, reference['record_admission_id'], native['wire'], require_read_clock=False)
-            packet, prepared, clock, capsules = decode_packet(native['wire'])
+            packet, prepared, clock, capsules = await run_async(
+                decode_packet_steps(native['wire']), check=self._restore_check)
             _require(packet['completed'] and prepared.observation_id == reference['observation_id']
                 and native['sequence'] == int(reference['ingest_sequence'])
                 and native['accepted_at_us'] == int(reference['accepted_at_us'])
                 and native['receipt_sha256'] == reference['native_record_receipt_sha256'])
-            original, replay = mark_recipe(*capsules, prepared.binding, clock,
+            original, replay = await run_async(mark_recipe_steps(*capsules, prepared.binding, clock,
                 source.RecordReference(**{key: int(value) if key in {
                     'ingest_sequence', 'accepted_at_us', 'available_at_upper_us'} else value
-                    for key, value in reference.items()}))
-            _require(original.sha256 == digest and replay.wire == wire)
+                    for key, value in reference.items()})), check=self._restore_check)
+            _require(original.sha256 == digest and replay.wire == cached[kind, digest])
             marks.append(mark)
-            self._restore_check()
-            await asyncio.sleep(0)
-        marks.sort(key=lambda mark: int(mark.to_dict()['reference']['ingest_sequence']))
-        _require(len({mark.to_dict()['reference']['ingest_sequence'] for mark in marks}) == len(marks))
-        histories = []
+            mark_clocks[id(mark)] = (mark, int(reference['accepted_at_us']), int(reference['available_at_upper_us']))
+            mark_sequences[id(mark)] = int(reference['ingest_sequence'])
+        marks.sort(key=lambda mark: mark_sequences[id(mark)])
+        _require(len(set(mark_sequences.values())) == len(marks))
+        histories, history_values = [], {}
         for kind, digest in cached:
             if kind == 'history':
-                self._restore_check()
-                histories.append(reader(kind, digest))
-                self._restore_check()
-                await asyncio.sleep(0)
-        histories.sort(key=lambda item: int(item.to_dict()['range']['end']))
-        for previous, current in zip(histories, histories[1:]):
-            _require(current.to_dict()['previous_history_sha256'] == previous.sha256,
+                history = await reader.resolve_async(kind, digest, check=self._restore_check)
+                history_wire = history.wire
+                _require(hashlib.sha256(history_wire).hexdigest() == digest)
+                artifact_pins.append((history, history_wire))
+                value = await run_async(acquisition.read_json_steps(history_wire, source.MAX_HISTORY_BYTES, exact=True),
+                    check=self._restore_check)
+                histories.append((digest, history))
+                history_values[digest] = {
+                    'end': int(value['range']['end']),
+                    'previous': value['previous_history_sha256'],
+                    'market_epoch': value['scope']['market_epoch']}
+        histories.sort(key=lambda item: history_values[item[0]]['end'])
+        for (previous, _), (current, _) in zip(histories, histories[1:]):
+            _require(history_values[current]['previous'] == previous,
                 'source_history_branch_or_gap')
-        for (kind, _), wire in cached.items():
+        for (kind, _), value in values.items():
             if kind == 'history':
-                reference = source.SealReference(**_decoded(SourceRecipe(wire).to_dict()['inputs']['reference']))
+                reference = source.SealReference(**_decoded(value))
                 await self._check_seal(reference)
-        self._publications, self._history_digests = [], []
-        for history in histories:
-            series, recipe = series_recipe(history)
-            _require(cached.get(('series', series.sha256)) == recipe.wire)
-            self._publications.append((history, series))
-            self._history_digests.append(history.sha256)
-        history = histories[-1] if histories else None
+        # Resolve from the canonical series recipe, avoiding a second derivation
+        # solely to copy a private cache. This is exactly the runtime's resolver.
+        series_by_history = {}
+        for (kind, digest), value in values.items():
+            if kind == 'series':
+                inputs = value
+                _require(type(inputs) is dict and set(inputs) == {'history_sha256'})
+                acquisition.digest(inputs['history_sha256'])
+                _require(inputs['history_sha256'] not in series_by_history)
+                series_by_history[inputs['history_sha256']] = digest
+        publications, history_digests = [], []
+        for history_digest, history in histories:
+            digest = series_by_history.get(history_digest)
+            _require(digest is not None)
+            series = await reader.resolve_async('series', digest, check=self._restore_check)
+            series_wire = series.wire
+            _require(hashlib.sha256(series_wire).hexdigest() == digest)
+            artifact_pins.append((series, series_wire))
+            publications.append((history, series)); history_digests.append(history_digest)
+        history, series = publications[-1] if publications else (None, None)
         if history is not None:
-            _require(history.to_dict()['scope']['market_epoch'] == self.binding.market_epoch)
-            series, recipe = series_recipe(history)
-            _require(cached.get(('series', series.sha256)) == recipe.wire)
-            self._history, self._series = history, series
-        self._marks = marks
-        # Every retained history was validated above against the full immutable
-        # inventory. This drops only redundant process cache entries; original
-        # packets and replay recipes remain in the scoped native journal.
-        self._trim_marks()
+            _require(history_values[history_digests[-1]]['market_epoch'] == self.binding.market_epoch)
+        if marks:
+            latest = max(mark_clocks[id(mark)][1] for mark in marks)
+            marks = [mark for mark in marks if mark_clocks[id(mark)][1] >= latest-MARK_CACHE_WINDOW_US]
+        mark_clocks = {id(mark): mark_clocks[id(mark)] for mark in marks}
+        self._restore_check()
+        _require(not self._closed, 'source_feed_closed')
+        _require(all(artifact.wire == wire for artifact, wire in artifact_pins))
+        self._publications, self._history_digests = publications, history_digests
+        self._history, self._series = history, series
+        self._marks, self._mark_clocks = marks, mark_clocks
         self._restored = True
 
     async def verify_provenance(self):
         """Verify a frozen native inventory without touching owned live intent.
 
         A remote winning append can add source dependencies after cold restore.
-        A separate reader checks their original native clocks, packets and seals
+        A separate feed verification pass checks original native clocks, packets and seals
         before the service accepts that prefix. It never invokes the provider
         factory and leaves this feed's pending original/cadence/publication state
         untouched, including an uncertain packet caught by the closing fence.
@@ -367,7 +433,8 @@ class ProspectiveSourceFeed:
                 self._check_receipt(acknowledged, packet_id, wire)
         self._check_receipt(original, packet_id, wire)
         if self._pending_native is None:
-            self._pending_native = original
+            self._pending_native = {key: original[key] for key in ('packet_id', 'sequence',
+                'sha256', 'wire', 'accepted_at_us', 'receipt_sha256', 'available_at_upper_us')}
         else:
             _require(all(original[key] == self._pending_native[key] for key in (
                 'packet_id', 'sequence', 'sha256', 'wire', 'accepted_at_us', 'receipt_sha256')))
@@ -391,11 +458,15 @@ class ProspectiveSourceFeed:
         return SourceBatch(None, safe_error='provider_sample_unavailable')
 
     async def _history_update(self, now_us):
-        if self._history is None:
+        previous = self._history
+        previous_wire = None if previous is None else previous.wire
+        if previous is None:
             end = ((now_us - source.COMPLETION_MARGIN_US) // 1_000_000 // source.BAR_SECONDS) * source.BAR_SECONDS
             start = end - source.WARMUP_MINUTES * 60
         else:
-            previous_end = int(self._history.to_dict()['range']['end'])
+            previous_value = await run_async(acquisition.read_json_steps(previous_wire,
+                source.MAX_HISTORY_BYTES, exact=True), check=self._restore_check)
+            previous_end = int(previous_value['range']['end'])
             start, end = previous_end - source.BAR_SECONDS, previous_end + source.BAR_SECONDS
             if now_us < end * 1_000_000 + source.COMPLETION_MARGIN_US:
                 return None, None
@@ -409,11 +480,14 @@ class ProspectiveSourceFeed:
         if any(minute not in minutes for minute in range(start, end, 60)):
             self._history_gap = self._history is not None
             return None, None
-        digest = source.record_set_digest(marks)
+        digest = await run_async(source.record_set_digest_steps(marks), check=self._restore_check)
         # The immutable native original supplies the seal clock. Deterministic
         # identity reconciles an uncertain seal without making a replacement.
         seal_id = str(uuid5(UUID(self.binding.run_id), f'{start}:{end}:{digest}'))
-        through = max(int(mark.to_dict()['reference']['ingest_sequence']) for mark in marks)
+        through = 0
+        for mark in marks:
+            value = await run_async(mark.to_dict_steps(), check=self._restore_check)
+            through = max(through, int(value['reference']['ingest_sequence']))
         await self.journal.seal_sources(seal_id, start, end, digest, through)
         native = await self.journal.get_source(seal_id)
         _require(type(native) is dict and native.get('packet_id') == seal_id
@@ -422,8 +496,10 @@ class ProspectiveSourceFeed:
         reference = source.SealReference(self.binding.owner_id, self.binding.run_id,
             self.binding.market_epoch, seal_id, digest, through, start, end, sealed, self.package_sha256)
         await self._check_seal(reference)
-        history, history_original = history_recipe(marks, reference, previous=self._history)
-        series, series_original = series_recipe(history)
+        _require(self._history is previous and (previous is None or previous.wire == previous_wire))
+        history, history_original = await run_async(
+            history_recipe_steps(marks, reference, previous=previous), check=self._restore_check)
+        series, series_original = await run_async(series_recipe_steps(history), check=self._restore_check)
         await self._persist(history_original); await self._persist(series_original)
         self._history, self._series = history, series
         self._history_gap = False
@@ -460,6 +536,9 @@ class ProspectiveSourceFeed:
                 result = await self._measure('source_last_provider_duration_us', self._transport.collect(prepared))
                 self._response_metrics(result)
                 clock = _clock(self.binding)
+                # Preserve the returned provider result before another task can
+                # cancel or Stop this collection. Exact bounded C serialization
+                # and this pending latch are one deliberate no-await unit.
                 packet_wire = encode_packet(result, clock)
                 _require(len(packet_wire) <= MAX_PACKET_BYTES, 'source_packet_too_large')
                 self._pending = (str(uuid4()), packet_wire)
@@ -467,7 +546,8 @@ class ProspectiveSourceFeed:
                 self._recipe_attempted = False
             native = await self._measure('source_last_native_retention_duration_us', self._retain_pending())
             packet_id, wire = self._pending
-            packet, prepared, clock, capsules = decode_packet(wire)
+            packet, prepared, clock, capsules = await run_async(
+                decode_packet_steps(wire), check=self._restore_check)
             if not packet['completed']:
                 # A known failed read is safe to try again on a later tick only
                 # after this exact attempt's retained original is independently
@@ -484,7 +564,8 @@ class ProspectiveSourceFeed:
                     observed.sha256, packet_id, native['sequence'], native['accepted_at_us'],
                     native['available_at_upper_us'], prepared.binding.issuer_binding_id,
                     self.package_sha256, native['receipt_sha256'])
-                mark, recipe = mark_recipe(*capsules, prepared.binding, clock, reference)
+                mark, recipe = await run_async(
+                    mark_recipe_steps(*capsules, prepared.binding, clock, reference), check=self._restore_check)
             except acquisition.SampleUnavailable as error:
                 return await self._complete_unavailable(error.reason)
             self._recipe_attempted = True

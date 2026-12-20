@@ -15,6 +15,8 @@ import re
 from types import MappingProxyType
 from uuid import UUID
 
+from ..core.cooperative_work import run_sync
+
 FORMAT = 'ga-provider-acquisition-capsule-research-v3'
 REQUEST_FORMAT = 'ga-provider-public-request-research-v3'
 AGE_FORMAT = 'ga-provider-record-age-research-v3'
@@ -97,18 +99,30 @@ def fields(value, expected):
     return value
 
 
-def canonical(value):
+def canonical_steps(value):
+    """Preserve the original C serializer as one bounded atomic caller unit.
+
+    This is not incremental emission. Recovery checks its existing cumulative
+    budget around this unit; long Python character/node proofs yield inside
+    read_json_steps and the numeric/source/model walks instead.
+    """
     try:
-        return json.dumps(value, sort_keys=True, ensure_ascii=False, allow_nan=False,
-                          separators=(',', ':')).encode('utf-8')
-    except (TypeError, ValueError, UnicodeError, RecursionError): raise AcquisitionError() from None
+        wire=json.dumps(value,sort_keys=True,ensure_ascii=False,allow_nan=False,
+                        separators=(',',':')).encode('utf-8')
+    except (TypeError,ValueError,UnicodeError,RecursionError):raise AcquisitionError() from None
+    yield None
+    return wire
+
+
+def canonical(value):
+    return run_sync(canonical_steps(value))
 
 
 POLICY_SHA256 = hashlib.sha256(canonical(_POLICY)).hexdigest()
 
 
-def read_json(raw, maximum, *, numeric=False, exact=False):
-    """Pre-bound nesting, exact numeric lexemes and duplicate/object/node limits."""
+def read_json_steps(raw, maximum, *, numeric=False, exact=False):
+    """Shared complete JSON proof; stdlib parsing remains bounded atomic work."""
     require(type(raw) is bytes and 0 < len(raw) <= maximum)
     def number(token, integral=False):
         require(numeric and len(token) <= 128)
@@ -126,35 +140,61 @@ def read_json(raw, maximum, *, numeric=False, exact=False):
         return result
     def constant(_): raise AcquisitionError()
     try:
-        text = raw.decode('utf-8', errors='strict'); require(not text.startswith('\ufeff'))
+        # Strict decoding is the original bounded C operation. Avoid a parts+join
+        # buffer; the actual Python character proof below yields every4096.
+        text = raw.decode('utf-8',errors='strict')
+        require(not text.startswith('\ufeff'))
         depth, quoted, escaped = 0, False, False
-        for char in text:
-            if quoted:
-                if escaped: escaped = False
-                elif char == '\\': escaped = True
-                elif char == '"': quoted = False
-            elif char == '"': quoted = True
-            elif char in '[{':
-                depth += 1; require(depth <= 32)
-            elif char in ']}':
-                depth -= 1; require(depth >= 0)
+        for offset in range(0,len(text),4096):
+            for char in text[offset:offset+4096]:
+                if quoted:
+                    if escaped: escaped = False
+                    elif char == '\\': escaped = True
+                    elif char == '"': quoted = False
+                elif char == '"': quoted = True
+                elif char in '[{':
+                    depth += 1; require(depth <= 32)
+                elif char in ']}':
+                    depth -= 1; require(depth >= 0)
+            yield None
         result = json.loads(text, object_pairs_hook=pairs,
             parse_int=lambda token: number(token, True), parse_float=number, parse_constant=constant)
-        stack, visits = [result], 0
+        stack, visits, unicode_characters = [result], 0, 0
         while stack:
             item = stack.pop(); visits += 1; require(visits <= 200000)
+            if visits%64==0:yield None
             if type(item) is dict: stack.extend(item.keys()); stack.extend(item.values())
             elif type(item) is list: require(len(item) <= 5000); stack.extend(item)
             elif type(item) is str:
-                require('\x00' not in item and not any(0xd800 <= ord(char) <= 0xdfff for char in item))
+                for offset in range(0,len(item),4096):
+                    chunk=item[offset:offset+4096]
+                    # Strict UTF8 encoding refuses exactly the surrogate range;
+                    # the separate NUL test preserves the original string rule.
+                    chunk.encode('utf-8');require('\x00' not in chunk)
+                    unicode_characters+=len(chunk)
+                    if unicode_characters>=4096:unicode_characters=0;yield None
             else: require(item is None or type(item) in (bool, int, Decimal))
-        if exact: require(canonical(result) == raw)
+        if exact:require((yield from canonical_steps(result)) == raw)
         return result
     except AcquisitionError: raise
     except (ValueError, TypeError, UnicodeError, OverflowError, RecursionError): raise AcquisitionError() from None
 
 
-def public_request(family, *, start=None, end=None, rpc_method=None, rpc_id=None, slot=None):
+def read_json(raw, maximum, *, numeric=False, exact=False):
+    """Pre-bound nesting, exact numeric lexemes and duplicate/object/node limits."""
+    return run_sync(read_json_steps(raw,maximum,numeric=numeric,exact=exact))
+
+
+def sha256_steps(raw):
+    """Hash literal evidence without changing its bytes or allocating a full copy."""
+    require(type(raw) is bytes)
+    digest_value=hashlib.sha256()
+    for offset in range(0,len(raw),65536):
+        digest_value.update(raw[offset:offset+65536]);yield None
+    return digest_value.hexdigest()
+
+
+def public_request_steps(family, *, start=None, end=None, rpc_method=None, rpc_id=None, slot=None):
     """Canonical safe request identity. RPC endpoint URL/auth are never inputs."""
     require(type(family) is str and family in BODY_LIMITS)
     body = None
@@ -175,33 +215,42 @@ def public_request(family, *, start=None, end=None, rpc_method=None, rpc_id=None
         integer(rpc_id, 2**31-1, 1)
         if rpc_method == 'getGenesisHash': require(slot is None); params = []
         else: params = [integer(slot, 2**64-1)]
-        body = canonical({'jsonrpc': '2.0', 'id': rpc_id, 'method': rpc_method, 'params': params}).decode()
+        body = (yield from canonical_steps({'jsonrpc': '2.0', 'id': rpc_id, 'method': rpc_method, 'params': params})).decode()
         method, endpoint, parameters = 'POST', 'operator-bound-solana-rpc', {}
-    return canonical({'format': REQUEST_FORMAT, 'method': method, 'endpoint': endpoint,
-        'chain': 'solana', 'parameters': parameters, 'body_wire': body})
+    return (yield from canonical_steps({'format': REQUEST_FORMAT, 'method': method, 'endpoint': endpoint,
+        'chain': 'solana', 'parameters': parameters, 'body_wire': body}))
 
 
-def request_fields(raw, family):
+def request_fields_steps(raw, family):
     require(type(raw) is bytes and len(raw) <= MAX_REQUEST_BYTES)
-    value = fields(read_json(raw, MAX_REQUEST_BYTES, exact=True),
+    value = fields((yield from read_json_steps(raw, MAX_REQUEST_BYTES, exact=True)),
         {'format', 'method', 'endpoint', 'chain', 'parameters', 'body_wire'})
     require(value['format'] == REQUEST_FORMAT and value['chain'] == 'solana')
-    if family == 'jupiter-price-v3': expected = public_request(family)
+    if family == 'jupiter-price-v3': expected = yield from public_request_steps(family)
     elif family == 'birdeye-filtered-ohlcv-v3':
         parameters = value['parameters']; require(type(parameters) is dict)
-        expected = public_request(family, start=counter(parameters.get('time_from'), MAX_SECOND),
+        expected = yield from public_request_steps(family, start=counter(parameters.get('time_from'), MAX_SECOND),
             end=counter(parameters.get('time_to'), MAX_SECOND))
     else:
         require(family == 'solana-rpc' and type(value['body_wire']) is str)
-        body = fields(read_json(value['body_wire'].encode(), MAX_REQUEST_BYTES, numeric=True),
+        body = fields((yield from read_json_steps(value['body_wire'].encode(), MAX_REQUEST_BYTES, numeric=True)),
             {'jsonrpc', 'id', 'method', 'params'})
         require(body['jsonrpc'] == '2.0' and type(body['params']) is list)
         method = body['method']; require(type(method) is str and method in {'getGenesisHash', 'getBlockTime'})
         require(len(body['params']) == (0 if method == 'getGenesisHash' else 1))
-        expected = public_request(family, rpc_method=method, rpc_id=body['id'],
+        expected = yield from public_request_steps(family, rpc_method=method, rpc_id=body['id'],
             slot=None if not body['params'] else body['params'][0])
     require(expected == raw)
     return value
+
+
+def public_request(family, *, start=None, end=None, rpc_method=None, rpc_id=None, slot=None):
+    """Canonical safe request identity. RPC endpoint URL/auth are never inputs."""
+    return run_sync(public_request_steps(family,start=start,end=end,rpc_method=rpc_method,rpc_id=rpc_id,slot=slot))
+
+
+def request_fields(raw,family):
+    return run_sync(request_fields_steps(raw,family))
 
 
 @dataclass(frozen=True, slots=True)
@@ -260,7 +309,11 @@ class AcquisitionCapsule:
     def raw_body(self): return self._raw_body
     @property
     def sha256(self): return hashlib.sha256(self._wire).hexdigest()
-    def to_dict(self): return json.loads(self._wire)
+    def to_dict(self): return run_sync(self.to_dict_steps())
+    def to_dict_steps(self):
+        # A sealed capsule has already passed the full shared JSON proof. Keep
+        # the original bounded stdlib parse and its result types here.
+        value=json.loads(self._wire);yield None;return value
     @property
     def native_admission(self): return False
     @property
@@ -271,9 +324,9 @@ class AcquisitionCapsule:
     def hosted_activation(self): return False
 
 
-def decode_capsule(raw, expected):
+def decode_capsule_steps(raw, expected):
     require(type(expected) is IssuerBinding); expected.__post_init__()
-    value = fields(read_json(raw, MAX_CAPSULE_BYTES, exact=True), _CAPSULE_KEYS)
+    value = fields((yield from read_json_steps(raw, MAX_CAPSULE_BYTES, exact=True)), _CAPSULE_KEYS)
     require(value['format'] == FORMAT)
     for key in ('owner_id', 'run_id', 'market_epoch', 'acquisition_epoch', 'issuer_binding_id', 'parser_policy_sha256'):
         require(value[key] == getattr(expected, key))
@@ -282,14 +335,14 @@ def decode_capsule(raw, expected):
     require(value['endpoint_binding_id'] == expected.endpoint(family))
     require(type(value['canonical_public_request_wire']) is str)
     request = value['canonical_public_request_wire'].encode('utf-8')
-    info = request_fields(request, family); require(value['method'] == info['method'])
-    require(digest(value['request_sha256']) == hashlib.sha256(request).hexdigest())
+    info = yield from request_fields_steps(request, family); require(value['method'] == info['method'])
+    require(digest(value['request_sha256']) == (yield from sha256_steps(request)))
     status = counter(value['http_status'], 599, 100); size = counter(value['response_bytes'], BODY_LIMITS[family])
     require(type(value['response_base64']) is str and len(value['response_base64']) <= ((BODY_LIMITS[family]+2)//3)*4)
     try: body = base64.b64decode(value['response_base64'], validate=True)
     except (ValueError, TypeError): raise AcquisitionError() from None
     require(base64.b64encode(body).decode('ascii') == value['response_base64'] and len(body) == size
-        and (size > 0 or status != 200) and digest(value['response_sha256']) == hashlib.sha256(body).hexdigest())
+        and (size > 0 or status != 200) and digest(value['response_sha256']) == (yield from sha256_steps(body)))
     start_wall, wall, start_mono, mono = [counter(value[key]) for key in ('request_started_wall_us',
         'received_wall_us', 'request_started_monotonic_us', 'received_monotonic_us')]
     require(start_wall <= wall and start_mono <= mono)
@@ -297,6 +350,11 @@ def decode_capsule(raw, expected):
     result = object.__new__(AcquisitionCapsule)
     object.__setattr__(result, '_wire', raw); object.__setattr__(result, '_raw_body', body)
     return result
+
+
+
+def decode_capsule(raw,expected):
+    return run_sync(decode_capsule_steps(raw,expected))
 
 
 def capture_capsule(expected, *, record_id, provider_family, request, raw_body, http_status,
@@ -348,8 +406,8 @@ class RecordAge:
     def native_admission(self): return False
 
 
-def _age_value(raw):
-    value = fields(read_json(raw, 4096, exact=True), {'format', 'record_id', 'capsule_sha256',
+def _age_value_steps(raw):
+    value = fields((yield from read_json_steps(raw, 4096, exact=True)), {'format', 'record_id', 'capsule_sha256',
         'source_second', 'receipt_age_floor_us', 'receipt_age_ceiling_us', 'source_age_floor_us',
         'source_age_ceiling_us', 'clock', 'native_admission'})
     require(value['format'] == AGE_FORMAT and value['native_admission'] is False)
@@ -366,7 +424,11 @@ def _age_value(raw):
     return value
 
 
-def assess_record_age(capsule, binding, clock, *, source_second=None, previous=None):
+def _age_value(raw):
+    return run_sync(_age_value_steps(raw))
+
+
+def assess_record_age_steps(capsule, binding, clock, *, source_second=None, previous=None):
     """Conservative age without cross-process monotonic subtraction or rebase.
 
     Cross-epoch UTC ordering must be independently bounded. A prior age snapshot
@@ -374,8 +436,8 @@ def assess_record_age(capsule, binding, clock, *, source_second=None, previous=N
     This is a pure proposed-policy check, not a native server observation.
     """
     require(type(capsule) is AcquisitionCapsule and type(clock) is ClockBound)
-    checked = decode_capsule(capsule.wire, binding); require(checked.raw_body == capsule.raw_body)
-    clock.__post_init__(); row = checked.to_dict()
+    checked = yield from decode_capsule_steps(capsule.wire, binding); require(checked.raw_body == capsule.raw_body)
+    clock.__post_init__(); row = yield from checked.to_dict_steps()
     for key in ('owner_id', 'run_id', 'market_epoch'): require(row[key] == getattr(clock, key))
     wall, mono = counter(row['received_wall_us']), counter(row['received_monotonic_us'])
     start_wall, start_mono = counter(row['request_started_wall_us']), counter(row['request_started_monotonic_us'])
@@ -397,8 +459,8 @@ def assess_record_age(capsule, binding, clock, *, source_second=None, previous=N
         source_upper = max(0, clock.wall_upper_us-source_us, original_floor+upper)
     if previous is not None:
         require(type(previous) is RecordAge)
-        old = _age_value(previous._wire)
-        require(old['record_id'] == row['record_id'] and old['capsule_sha256'] == checked.sha256
+        old = yield from _age_value_steps(previous._wire)
+        require(old['record_id'] == row['record_id'] and old['capsule_sha256'] == (yield from sha256_steps(checked.wire))
             and old['source_second'] == (None if source_second is None else str(source_second)))
         old_clock = old['clock']
         for key in ('owner_id', 'run_id', 'market_epoch'): require(old_clock[key] == getattr(clock, key))
@@ -419,11 +481,15 @@ def assess_record_age(capsule, binding, clock, *, source_second=None, previous=N
         raise SampleUnavailable('provider_receipt_expired')
     if source_upper is not None and source_upper > MAX_SOURCE_AGE_US:
         raise SampleUnavailable('provider_source_expired')
-    value = {'format': AGE_FORMAT, 'record_id': row['record_id'], 'capsule_sha256': checked.sha256,
+    value = {'format': AGE_FORMAT, 'record_id': row['record_id'], 'capsule_sha256': (yield from sha256_steps(checked.wire)),
         'source_second': None if source_second is None else str(source_second),
         'receipt_age_floor_us': str(lower), 'receipt_age_ceiling_us': str(upper),
         'source_age_floor_us': None if source_lower is None else str(source_lower),
         'source_age_ceiling_us': None if source_upper is None else str(source_upper),
         'clock': {key: str(getattr(clock, key)) for key in ('owner_id', 'run_id', 'market_epoch',
             'acquisition_epoch', 'wall_lower_us', 'wall_upper_us', 'monotonic_us')}, 'native_admission': False}
-    result = object.__new__(RecordAge); object.__setattr__(result, '_wire', canonical(value)); return result
+    result = object.__new__(RecordAge); object.__setattr__(result, '_wire', (yield from canonical_steps(value))); return result
+
+
+def assess_record_age(capsule,binding,clock,*,source_second=None,previous=None):
+    return run_sync(assess_record_age_steps(capsule,binding,clock,source_second=source_second,previous=previous))

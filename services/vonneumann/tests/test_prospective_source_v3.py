@@ -437,7 +437,7 @@ class ProspectiveSourceV3Tests(unittest.TestCase):
         for node in ast.walk(tree):
             if isinstance(node, ast.Import): imports.extend(item.name for item in node.names)
             elif isinstance(node, ast.ImportFrom): imports.append(node.module or '')
-        self.assertEqual(set(imports), {'__future__', 'dataclasses', 'hashlib', '', 'core.decimal_execution'})
+        self.assertEqual(set(imports), {'__future__', 'dataclasses', 'hashlib', '', 'core.decimal_execution', 'core.cooperative_work'})
         forbidden = {'time', 'time_ns', 'monotonic', 'monotonic_ns', 'uuid4', 'open',
             'getenv', 'seed', 'connect', 'request', 'post', 'get', 'commit', 'execute'}
         # dict.get is data access; no transport import or other forbidden call is allowed.

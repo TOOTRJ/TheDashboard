@@ -79,6 +79,76 @@ class WorkerShardingTests(unittest.TestCase):
         return patch.object(worker, 'test_source', side_effect=lambda test:
                             ('reviewed/' + test.__class__.__module__ + '.py', '0' * 64))
 
+    def test_full_source_transition_moves_with_every_native_occurrence_and_alias_preserved(self):
+        moved = 'tests.postgres.test_source_transition'
+        original = tuple(worker.flatten_tests(worker.discover_suite('postgres')))
+        with patch.object(worker, 'POSTGRES_HEAVY_MODULE_SHARDS',
+                          {**worker.POSTGRES_HEAVY_MODULE_SHARDS, moved: 4}):
+            before_tests, before_shards, before_coverage = worker.partition_suite(
+                unittest.TestSuite(original), 'postgres')
+        after_tests, after_shards, after_coverage = worker.partition_suite(
+            unittest.TestSuite(original), 'postgres')
+        self.assertEqual(before_tests, after_tests)
+        self.assertEqual(after_tests, original)
+        self.assertEqual(len(original), 783)
+        self.assertEqual(before_coverage['baseline_repeated_ids'], 54)
+        self.assertEqual(after_coverage['baseline_repeated_ids'], 54)
+        self.assertEqual(worker.POSTGRES_SHARDS, (1, 2, 3, 4))
+        self.assertEqual(worker.CHILD_DEADLINES, {'offline': 1500, 'postgres': 2400})
+        original_ids = Counter(test.id() for test in original)
+        for shards in (before_shards, after_shards):
+            self.assertEqual(Counter(index for indices in shards.values() for index in indices),
+                             Counter(range(783)))
+            self.assertEqual(Counter(original[index].id() for indices in shards.values() for index in indices),
+                             original_ids)
+        self.assertEqual(sum(test.__class__.__module__ == moved for test in original), 30)
+        before = {index: shard for shard, indices in before_shards.items() for index in indices}
+        after = {index: shard for shard, indices in after_shards.items() for index in indices}
+        for index, test in enumerate(original):
+            self.assertEqual(after[index], 1 if test.__class__.__module__ == moved else before[index])
+            if test.__class__.__module__ == moved:
+                self.assertEqual(before[index], 4)
+        for shard, indices in after_shards.items():
+            self.assertEqual(indices, tuple(index for index in range(783) if after[index] == shard))
+        self.assertEqual({shard: len(indices) for shard, indices in after_shards.items()},
+                         {1: 137, 2: 132, 3: 232, 4: 282})
+
+    def test_new_cooperative_modules_move_whole_without_changing_actual_discovery(self):
+        moved = {'tests.test_cooperative_model_runtime': 3,
+                 'tests.test_prospective_cooperative_service': 2}
+        original = tuple(worker.flatten_tests(worker.discover_suite('offline')))
+        previous_hints = {key: value for key, value in worker.HEAVY_MODULE_SHARDS.items()
+                          if key not in moved}
+        with patch.object(worker, 'HEAVY_MODULE_SHARDS', previous_hints):
+            before_tests, before_shards, before_coverage = worker.partition_offline(
+                unittest.TestSuite(original))
+        after_tests, after_shards, after_coverage = worker.partition_offline(
+            unittest.TestSuite(original))
+        self.assertEqual(before_tests, after_tests)
+        self.assertEqual(after_tests, original)
+        self.assertEqual(before_coverage['baseline_repeated_ids'], after_coverage['baseline_repeated_ids'])
+        self.assertEqual(worker.CHILD_DEADLINES, {'offline': 1500, 'postgres': 2400})
+        self.assertEqual(worker.OFFLINE_SHARDS, (1, 2, 3))
+        original_ids = Counter(test.id() for test in original)
+        for shards in (before_shards, after_shards):
+            self.assertEqual(Counter(index for indices in shards.values() for index in indices),
+                             Counter(range(len(original))))
+            self.assertEqual(Counter(original[index].id() for indices in shards.values() for index in indices),
+                             original_ids)
+        before = {index: shard for shard, indices in before_shards.items() for index in indices}
+        after = {index: shard for shard, indices in after_shards.items() for index in indices}
+        self.assertEqual(Counter(test.__class__.__module__ for test in original
+                                 if test.__class__.__module__ in moved),
+                         Counter({'tests.test_cooperative_model_runtime': 10,
+                                  'tests.test_prospective_cooperative_service': 8}))
+        for index, test in enumerate(original):
+            module = test.__class__.__module__
+            self.assertEqual(after[index], moved.get(module, before[index]))
+            if module in moved:
+                self.assertEqual(before[index], 1)
+        for shard, indices in after_shards.items():
+            self.assertEqual(indices, tuple(index for index in range(len(original)) if after[index] == shard))
+
     def test_deterministic_exhaustive_partition_preserves_alias_occurrences_and_order(self):
         one = cases('tests.test_prospective_service_v18')
         two = cases('tests.test_portable_ga_model')
@@ -158,6 +228,8 @@ class WorkerShardingTests(unittest.TestCase):
             'tests.test_portable_ga_model': 2,
             'tests.test_ga_active_model': 2,
             'tests.test_partitioned_checkpoint': 2,
+            'tests.test_cooperative_model_runtime': 3,
+            'tests.test_prospective_cooperative_service': 2,
         }
         self.assertEqual(worker.HEAVY_MODULE_SHARDS, expected_hints)
         modules = {f'tests.test_future_unanchored_{index}' for index in range(500)}

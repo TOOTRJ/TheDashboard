@@ -495,12 +495,14 @@ class ProspectiveServiceTests(unittest.IsolatedAsyncioTestCase):
 
         # The feed checks immediately before the completion margin; collecting
         # the genuine next mark crosses it. Every required minute is present.
-        precheck = SimpleNamespace(_history=history)
+        precheck = SimpleNamespace(_history=history, _recovery_budget=None)
+        precheck._restore_check = lambda **charge: ProspectiveSourceFeed._restore_check(precheck, **charge)
         self.assertEqual(await ProspectiveSourceFeed._history_update(precheck,
             (END+900)*1_000_000+source.COMPLETION_MARGIN_US-1), (None, None))
         # A later, real missing minute cannot be recreated by an ordinary retry.
         gap = SimpleNamespace(_history=advanced, _marks=list(marks[915:940])+list(marks[941:945]),
-            _history_gap=False, _mark_clocks={})
+            _history_gap=False, _mark_clocks={}, _recovery_budget=None)
+        gap._restore_check = lambda **charge: ProspectiveSourceFeed._restore_check(gap, **charge)
         gap._mark_clock = lambda item: ProspectiveSourceFeed._mark_clock(gap, item)
         self.assertEqual(await ProspectiveSourceFeed._history_update(gap,
             (END+1800)*1_000_000+source.COMPLETION_MARGIN_US), (None, None))

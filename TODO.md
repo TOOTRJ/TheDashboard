@@ -48,20 +48,30 @@ credential expiry are separate. Full forensic replay passed the unchanged shared
 210 pages, 348.462 seconds and 139,788,288 bytes peak host RSS. This verifies original
 correctness on the audit host, not a hosted restart or uninterrupted operation.
 
-**Deployment remains production-only.** Reviewed `codex/` PRs and relevant checks
-precede authorised merges; only main deploys to the exact Vercel project. PR128
-is merged as `a18f131d00a26d9f7a5552e7dd252af19065ce33`, with a tree identical to
-reviewed head046ac8d369736a90bb7b4b2cfad9d88beb17e436 and all eight jobs passing.
-Exact production `dpl_JAtDwBvoDBHLXAUngFoDrsdbxHvS`, canonical alias and four
-public boundary checks pass. PR127's guarded Supabase migration and real-owner
-archive acceptance remain verified separately.
-The existing Supabase project and pinned Railway service remain the only cloud
-targets. The separate closed worker maintenance cutover/restart keeps the same
-resource caps and preserves the expired terminal run.
-[Current web release](RELEASE-PR128-ACCEPTANCE-2026-12-16.md) ·
-[Closed worker baseline](PAPER-WORKER-CLOSED-BASELINE-2026-12-16.md).
+**Deployment remains production-only. PR129 is released.** All eight jobs passed
+at reviewed head33bca8c158678335e644625bf73f553ba88d0bfa; normal main merge
+82b34f4db9ab032d3e2243aaf8b378b05683fc17 has the identical tree. Exact Vercel
+production dpl_Gy65mAj4DDne1Xjg1LEEurpSa2pi is READY from that merge with the
+canonical alias and four public boundary checks passing. PR128's earlier
+acceptance remains historical; PR127's guarded migration/owner archive remains
+separate. This release did not deploy the worker or migrate Supabase.
+[PR129 release](RELEASE-PR129-ACCEPTANCE-2026-12-19.md).
 
-**PAPER-02/05 local resource gate — December16: FAILED; actual-target localization is next.**
+**Actual-host recovery gate — December19: FAILED.** The separately approved
+replacement attempt was allowed to settle without Console interaction. Its
+independent900-second child deadline terminated the incomplete replay at352/423
+verified entries. The durable eighth parent verdict and all seven bound outputs
+are verified; child208 was killed/reaped and its group is absent. Peak recorded
+whole-cgroup memory470,597,632B and a separate post-trial oom_kill counter0 do not
+qualify complete-recovery memory headroom. The private loopback health maximum
+95.445s and loop-lag maximum71.129s demonstrate long synchronous work. All current
+limits stay unchanged. Source/core cooperative work and scoped resolution are
+now in local implementation/review; the worker stays on closed deployment6de5c84c….
+The first operator-interrupted attempt remains a separate incomplete result.
+[Deadline receipt](supabase/audits/2026-12-19-paper-hosted-recovery-deadline.json) ·
+[Detailed native-host observations](services/vonneumann/research/paper18-hosted-quota-20261216/HOSTED-ATTEMPT02-NEGATIVE-DIAGNOSTIC.md).
+
+**Preserved local resource gate — December16: FAILED.**
 The reviewed handoff contains all4808 records/100,010,546 original wire bytes.
 The first two full attempts failed internal HTTP reads; the observed reset after
 four healthy replies supports a five-second idle-connection boundary inference.
@@ -93,10 +103,10 @@ full service recovery, cancellation and hosted acceptance remain unproved.
 | ID | Current status | Remaining evidence |
 | --- | --- | --- |
 | PAPER-01 | Two-EMA mechanism released; actual first replacement verified | Preserve equal capital,460-pair domain, deterministic mutation and lineage. Empirical strategy edge remains PAPER-07. |
-| PAPER-02 | Full audit-host replay accepted; emulated quota trial failed900s; actual-target attempt interrupted, incomplete | Measure the exact hosted target, repair demonstrated limits, then prove complete quota recovery, transport tails and interruptions. External file-cache coldness is not yet proved. |
+| PAPER-02 | Full audit-host replay accepted; actual-target replacement failed900s at352/423; cooperative repair unshipped | Measure the exact hosted target, repair demonstrated limits, then prove complete quota recovery, transport tails and interruptions. External file-cache coldness is not yet proved. |
 | PAPER-03 | Independent owner archive released and actual owner accepted after expiry | Larger history/lineage stress, run-selection usability and remaining broader browser acceptance. Core PAPER-03B release is complete. |
 | PAPER-04 | Production release/canary accepted; finite run terminal; closed maintenance baseline accepted | Fresh finite native authority and an explicit operating/continuation plan precede a successor pilot. Replacement provider keys are already preserved; no new portal key setup is currently needed. |
-| PAPER-05 | Exact native Stop/headroom verified; three negative local trials retained; actual closed restart/resources accepted | First approved actual-host attempt was interrupted by a Console interaction; all seven originals and owned cleanup are verified. Full recovery, sustained CPU/RAM/storage/quota/cost and seeded hosted recovery remain. Keep $20/month pilot ceiling. |
+| PAPER-05 | Exact native Stop/headroom verified; three negative local trials retained; actual closed restart/resources accepted | Replacement actual-host attempt failed900s; all eight originals and cleanup are verified. Full repaired recovery, sustained CPU/RAM/storage/quota/cost and seeded hosted acceptance remain. Keep $20/month pilot ceiling. |
 | PAPER-06 | **First full evaluation/replacement and following generation verified** | Second complete generation, indefinite operation and profitability are separate claims. |
 | PAPER-07 | Strategy and execution research open | Equal-budget random/fixed EMA/cash/passive controls, representative data, realistic all-outcome costs, multiple seeds and untouched holdouts. |
 | PAPER-08 | Native closing released; local source decoder memory repair measured below 500 MB; portable source-only candidate prepared | Review maintained composition of source+kernel/tail/held state and prove native key/receipt/operator lifecycle; hosted continuation remains unshipped. |
@@ -127,7 +137,7 @@ production deployment is READY with the canonical alias, Git source and four
 public authentication boundaries verified. No Railway worker or migration was
 released with it. [Patch scope and evidence](SECURITY-SEMVER-2026-12-16.md).
 
-**Actual-host attempt — December19: INTERRUPTED; resource acceptance remains open.**
+**Earlier first actual-host attempt — December19: INTERRUPTED, not a resource failure.**
 The user approved the exact five-file transfer; all five retained copies and
 three reviewed public files were staged and sealed in the named private Railway
 folder. Three public files initially landed in `/app`; the reviewed relocation
@@ -146,22 +156,34 @@ new writer, collecting deployment, migration or Start followed.
 
 **Immediate dependency order for the finite MVP:**
 
-1. **PAPER-02/05 — Complete actual-target recovery qualification (P1).**
-   Preserve the interrupted attempt and all earlier local negatives. Review a
-   separate one-shot operator that retains a durable final parent verdict after
-   cleanup and input integrity checks. Reuse the already approved sealed inputs
-   without uploading them again, preserve the first seven originals, and obtain
-   explicit authorization for a second bounded attempt before dispatch. Keep
-   the Console untouched until settlement. Require all423 economic originals,
-   eight accounts/two held positions, native head/terminal equality and settled
-   cleanup; a health endpoint or partial peak is insufficient. Keep0.5CPU,
-   effective499,998,720B, swap0,900s/128MiB/4096pages/1024entries. No baseline
-   subtraction, cap increase or cold-cache claim. If the completed target trial
-   demonstrates a limit, repair that bottleneck with proof-equivalent bounded
-   work and scoped resolution, then requalify; interruption alone is not such a
-   diagnosis. The existing closed maintenance deployment remains6de5c84c…;
-   the expired terminal run is not revived.
-   [Closed baseline](PAPER-WORKER-CLOSED-BASELINE-2026-12-16.md) ·
+1. **PAPER-02/05 — Repair and requalify recovery (P1, in progress).**
+   The approved attempt02 completed its bounded measurement and failed900s at
+   352/423; preserve that negative, the first interruption and all local evidence.
+   Implement shared synchronous/cooperative proof steps in the existing parser,
+   source history/resolver and independent model/ledger/runtime paths. Yield
+   inside meaningful record/anchor/node work, reuse only the exact scope-bound
+   resolver and retain bounded caches. Keep full independent replay, immutable
+   original snapshots, hidden partial state and a final no-yield ledger/runtime
+   publication. Cancellation and budget exhaustion must settle owned work and
+   preserve pending provider/Stop originals. In particular, live provider-result
+   encoding and the existing pending latch must remain one atomic handoff.
+   Three disjoint implementation lanes plus service integration are implemented
+   locally and have independent source review. Focused parser/provider (45),
+   source/artifact/feed (81) and composed service/transport/budget (32) cases pass.
+   Final economic/runtime (38) and corrected prior service (14) also pass. The local
+   full protocol18 service batch is incomplete at its 180-second parent limit;
+   all 25 cases remain required in canonical CI. The source-bound public bootstrap
+   probe passes once in 42.719 seconds, with a 33.715 ms largest scheduler gap and exact
+   state/history. It covers zero held positions on local arm64; complete hosted CI and
+   actual-target resource acceptance remain open.
+   [Correction and validation scope](PAPER-COOPERATIVE-RECOVERY-2026-12-19.md).
+   Run exact-byte/type/hash/clock/RNG differentials, genuine heartbeat/cancel/Stop,
+   exact budget/refusal and existing model/service regressions, then review a
+   new source-bound resource measurement. No automatic private replay or cap
+   increase follows. Require all423 entries, accounts/held/terminal equality and
+   settled cleanup under0.5CPU/effective499,998,720B/swap0 and unchanged
+   900s/128MiB/4096pages/1024entries. Do not subtract a baseline or claim cold cache.
+   The existing terminal run and closed maintenance deployment are preserved.
    [Resource investigation](PAPER-WORKER-RESOURCE-TRIAL-2026-12-16.md) ·
    [Repair scope](services/vonneumann/research/paper18-recovery-quota-20261216/RECOVERY-RESPONSIVENESS-PLAN.md).
 2. **PAPER-FINITE — Qualify the finite session contract (P1; after1 qualifies).**
@@ -207,14 +229,13 @@ new writer, collecting deployment, migration or Start followed.
    needed for the offline slice.
    [Source/official-doc review](services/vonneumann/research/provider-diagnostics-review-20261216/README.md).
 
-**Release gate in parallel:** PR129 contains the resource preparation and closed
-baseline. Its812e9ca CI failed one shard deadline and one lock-observation race.
-The reviewed ca637fd repair moves exactly12 optimizer and12 read-projection
-occurrences, preserving all783 native cases,54 repeated IDs and unchanged
-1500/2400-second deadlines. Six pure regressions,14 sharding guards and both
-actual native Stop races pass. A fresh all-eight run is in progress; do not merge
-until it and applicable release checks pass. Production-only Vercel deployment
-remains tied to main; PR branches do not build previews.
+**Release gate:** PR129 is merged and exact production acceptance passes. Its
+five-file CI repair preserves all783 native occurrences/54 repeated IDs and
+1500/2400-second deadlines, with all eight final-head jobs passing. The current
+cooperative working branch is separate and unshipped; its complete composed
+checks, eight-job CI and new source-bound resource proof remain open. Production
+Vercel stays tied to main with previews disabled; the worker has a separate
+reviewed export/release route.
 
 **Deferred until after finite paper acceptance — PAPER-08B/08C.** Keep the
 checkpoint/portable-source research and explicit legacy-compatible authority

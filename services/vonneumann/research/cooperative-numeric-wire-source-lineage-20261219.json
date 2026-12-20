@@ -1,0 +1,40 @@
+{
+  "authority": {
+    "hosted": false,
+    "native_storage_acceptance": false,
+    "performance_calibration": false,
+    "profitability": false,
+    "pruning": false,
+    "restoration": false,
+    "retention_deletion": false
+  },
+  "changed_source_paths": [
+    "vonneumann/research/numeric_wire.py"
+  ],
+  "date": "2026-12-19",
+  "format": "ga-cooperative-numeric-wire-source-lineage-research-v1",
+  "frozen_oracle": {
+    "released_commit": "82b34f4db9ab032d3e2243aaf8b378b05683fc17",
+    "source_literal": "_LEGACY_NUMERIC_SOURCE",
+    "source_path": "vonneumann/research/numeric_wire.py",
+    "source_sha256": "2c26477e4c4fa1910319605981a64b82e7d0b67c1cbe69a92c492374aed05015",
+    "test_path": "tests/test_cooperative_wire.py",
+    "test_sha256": "1ae9f2ba69a16a0e4c8729f39c8cb4045b6d693a411cb886cd08d0b6ca96b3f8"
+  },
+  "historical_artifacts": {
+    "research/owned-checkpoint-cache-source-lineage.json": "af0a494726b242fb110b591366e933ad6cfe2dfee68dc8c70934f353498f3869",
+    "research/portable-retention-cache-lineage-acceptance.json": "b6b945a0db472c3a11b7a5becb23f50b24802cf124afe4952fe21554ec9fce1f",
+    "research/portable-sql-source-contract.json": "7dff960f6c0c88b5aa7b1cb9f80438d3662fab188eeda9ab485d6b046c08944c"
+  },
+  "new_dependencies": {
+    "vonneumann/core/cooperative_work.py": "0af65ccc2de958b655c03a4b556bbd84674484e98cb3cfb85f2ed12ccb5736fe",
+    "vonneumann/market/provider_acquisition_v3.py": "4a98da94cba5fa27a90c183383761de156306c5bf9c5b30c0157396d241499c0"
+  },
+  "source_after": {
+    "vonneumann/research/numeric_wire.py": "47a8a6f9f16851533a8c84a3ce5f8b0a199ca874d48fa05a0735675f55886d09"
+  },
+  "source_before": {
+    "vonneumann/research/numeric_wire.py": "2c26477e4c4fa1910319605981a64b82e7d0b67c1cbe69a92c492374aed05015"
+  },
+  "verification_scope": "Historical source lineage and current exact file bindings; frozen released numeric-wire oracle and existing differential type, wire, error, capacity and cooperation tests. This artifact records no new native storage trace, storage figures, trajectory, hosted or resource qualification."
+}

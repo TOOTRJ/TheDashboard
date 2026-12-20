@@ -1,0 +1,152 @@
+{
+  "budget_scope": "One default budget across source restore, parser and economic replay; excludes separately timed setup/reference.",
+  "cache_scope": "917 cached derived artifacts observed after source restore; retained 2 after bootstrap. Bounded-cache proof applies at final retained state.",
+  "execution": {
+    "attempt": "attempt01",
+    "automatic_retry": false,
+    "child_cooperative_seconds": 175,
+    "cleanup": {
+      "exit_code": 0,
+      "group_absent": true,
+      "kill_sent": false,
+      "reaped": true,
+      "started": true
+    },
+    "elapsed_seconds": 42.719007125124335,
+    "output_bytes": 2488,
+    "parent_seconds": 180,
+    "stderr_bytes": 0
+  },
+  "format": "dashboard-cooperative-bootstrap-summary-v1",
+  "measured_recovery_budget": {
+    "checkpoint_import": false,
+    "elapsed_seconds": 33.41462399996817,
+    "fetched_wire_bytes": 12669812,
+    "limit_reason": null,
+    "max_bytes": 134217728,
+    "max_entries": 1024,
+    "max_pages": 4096,
+    "max_seconds": 900,
+    "method": "full_original_verification_and_replay",
+    "pages": 961,
+    "replayed_entries": 1
+  },
+  "outcome": "local_public_bootstrap_complete",
+  "phases": {
+    "bootstrap_replay": {
+      "counts": {
+        "accounts": 8,
+        "economic_entries": 1,
+        "held_positions": 0,
+        "marks": 915,
+        "packets_and_seals": 916,
+        "reader_cached": 2,
+        "recipes": 917
+      },
+      "cpu_seconds": 1.591508000000001,
+      "heartbeat": {
+        "max_gap_seconds": 0.03371474985033274,
+        "max_lag_seconds": 0.023714749850332735,
+        "period_seconds": 0.01,
+        "ticks": 228
+      },
+      "wall_seconds": 2.4944556253030896
+    },
+    "setup_reference": {
+      "counts": {
+        "accounts": 8,
+        "economic_entries": 1,
+        "held_positions": 0,
+        "marks": 915,
+        "packets_and_seals": 916,
+        "reader_cached": 0,
+        "recipes": 917
+      },
+      "cpu_seconds": 8.050538999999999,
+      "heartbeat": null,
+      "wall_seconds": 8.445761540904641
+    },
+    "source_restore": {
+      "counts": {
+        "accounts": 8,
+        "economic_entries": 1,
+        "held_positions": 0,
+        "marks": 915,
+        "packets_and_seals": 916,
+        "reader_cached": 917,
+        "recipes": 917
+      },
+      "cpu_seconds": 16.429336,
+      "heartbeat": {
+        "max_gap_seconds": 0.024418500252068043,
+        "max_lag_seconds": 0.014418500252068043,
+        "period_seconds": 0.01,
+        "ticks": 2837
+      },
+      "wall_seconds": 30.914627749472857
+    }
+  },
+  "process_peak_rss_bytes": 115245056,
+  "proofs": {
+    "bounded_cache": true,
+    "entry_wire": true,
+    "head": true,
+    "history_wire": true,
+    "shared_reader": true,
+    "source_history": true,
+    "source_series": true,
+    "state_wire": true
+  },
+  "qualification": "Does not close full retained-pilot recovery, held-position Stop, cumulative 900-second target acceptance or new production Start gates.",
+  "receipts": {
+    "attempt.json": {
+      "bytes": 1772,
+      "sha256": "dd4229332802e71ccc04cf13f6a4b9771fa9f08134d4417c1ceefeb301402e77"
+    },
+    "result.json": {
+      "bytes": 4876,
+      "sha256": "35de9f636aa66491b55b62f07a7a270238110600a03f3bf253938d7568c1a76b"
+    }
+  },
+  "rss_scope": "macOS whole-child peak, including setup/reference; not recovery-only delta or hosted prediction.",
+  "scope": {
+    "accounts": 8,
+    "cold_filesystem_cache": false,
+    "economic_entries": 1,
+    "full_service_recovery": false,
+    "held_positions": 0,
+    "hosted_or_quota_acceptance": false,
+    "native_authentication": false,
+    "production_or_provider_operations": false,
+    "profitability": false,
+    "public_synthetic_only": true,
+    "released_economic_oracle_comparison": false,
+    "target_resource_extrapolation": false
+  },
+  "source_pins": {
+    "public_support_sha256": {
+      "README.md": "357dec31cfd6525b850223ca76dc65f25cf99f907e7c79f88a8e512935bacf19",
+      "legacy_supervisor.py": "4d1fff2a3832cafc07dfe1abcdc42039d5af4e0f82a72f99c9018b029667541d",
+      "profile.py": "712dac5de30db0df165f0ef6700e276e0dd094125e120358925ddb43d5e76e68",
+      "requirements-dev.txt": "3f2ba893f04efc310a10df16792d00a0b2e4c441d72ac3ed58d9d94bfc276f87",
+      "test_profile.py": "54bf60b74390a29bef09612cb5756e4c9123fb0872417c0b2d3868bbc60ac484",
+      "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests/security_support.py": "d0ff1adaa35cd4dab046fae2ead824a0ee51cae0a1e501096a040c08cf8b7783",
+      "tests/test_exact_rehearsal.py": "6af98553a40e70f62793c96314f7f84c01e75ea6b865c3c2172b3522638fe0e6",
+      "tests/test_prospective_artifacts.py": "6dae5b858f033d4e58482b854a80638d2d0fefb5b24eff35a9255a1f1dcd0c04",
+      "tests/test_prospective_ga_v3_model.py": "fb9d9f7fe8fdefe3b9f773ef31f6a45df9081a50d9a033d4e98f7e344fd24e1e",
+      "tests/test_prospective_runtime.py": "9fa188797fcfcc0ecb94fdd17fdee04cd964d603c45c66c1f1ebb16fa5352ef5",
+      "tests/test_prospective_source_feed.py": "d27602981ac2013f1c7d3ca3cdbdda603df7658ca8b09aa584eb824e4ab5457f",
+      "tests/test_prospective_source_v3.py": "d717c68b3fec62007975581e814715d367b0dd02b7ba9da4909571d86fd0f409",
+      "tests/test_provider_contract.py": "ce6f725e164c73a63fa362204a899c67b86da76d4b73c0ff6a7647883aeaca8f",
+      "tests/test_provider_recorded_transport_v3.py": "3885b83a7e8eb7fabeec9370a819989e2083e21ac17ff2408ef546b84733f63f"
+    },
+    "runtime": {
+      "bytes": 2162536,
+      "files": 143,
+      "format": "dashboard-runtime-public-source-v1",
+      "sha256": "a40ff2fefc4e46ba775c675c891df341687ef17f9c26238de024ddfd1707807e"
+    }
+  },
+  "source_unchanged": true
+}
