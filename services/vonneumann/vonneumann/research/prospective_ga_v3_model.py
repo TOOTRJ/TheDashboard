@@ -138,7 +138,7 @@ class V3Candidate:
         # reconstruction still precede every ledger mutation.
         return result
     def __post_init__(self):
-        return run_sync(self.validate_steps())
+        run_sync(self.validate_steps())
     @classmethod
     def create_steps(cls, state, wire, witness):
         # Cooperative construction runs the same complete constructor proof.
@@ -151,7 +151,11 @@ class V3Candidate:
         yield from result.validate_steps()
         return result
     def validate_steps(self):
-        require(type(self.state) is V3State and type(self._wire) is bytes)
+        """Return a fresh proof-local tree. Never retain it on the candidate."""
+        state, wire = self.state, self._wire
+        require(type(state) is V3State and type(wire) is bytes)
+        state_wire = state._V3State__wire
+        require(type(state_wire) is bytes)
         if type(self._witness) is dict:
             object.__setattr__(self, '_witness', MappingProxyType(dict(self._witness)))
         require(type(self._witness) is MappingProxyType)
@@ -162,17 +166,19 @@ class V3Candidate:
         require(self._witness.get('kind') in fields
             and set(self._witness) == fields[self._witness['kind']]
             and type(self._witness['inputs']) is V3Inputs)
-        value = yield from numbers.decode_steps(self._wire)
+        # decode_steps already checks canonical tagged JSON and re-encodes the
+        # complete numeric tree byte-for-byte, including both transition states.
+        value = yield from numbers.decode_steps(wire)
         require(value['format'] == COMMAND_FORMAT)
-        canonical = yield from _json_steps(value)
-        require(canonical == self._wire)
+        # The independently sealed state must *itself* be the exact canonical
+        # encoding of that subtree. Comparing dicts would lose numeric types.
         after_wire = yield from _json_steps(value['transition']['after'])
-        state = yield from self.state.to_dict_steps()
-        state_wire = yield from _json_steps(state)
-        require(value['format'] == COMMAND_FORMAT and canonical == self._wire and after_wire == state_wire)
+        require(after_wire == state_wire and self.state is state and self._wire is wire
+                and state._V3State__wire is state_wire)
         _configuration(value['transition']['after'])
         if value['transition']['before'] is not None: _configuration(value['transition']['before'])
         require(all(value[name] is False for name in AUTHORITY))
+        return value
     @property
     def operations(self): return numbers.decode(self._wire)['operations']
     def value_steps(self): return (yield from numbers.decode_steps(self._wire))
@@ -251,15 +257,17 @@ class OfflineLedger:
         original_wire = candidate._wire
         candidate_state = candidate.state
         state_wire = candidate_state._V3State__wire if type(candidate_state) is V3State else None
-        yield from candidate.validate_steps()
+        # This detached candidate belongs to this one ledger proof. Reuse its
+        # validated tree only here. The independent model below still constructs
+        # and validates its own candidate from the pinned original witnesses.
+        value = yield from candidate.validate_steps()
         if memo is not None:
             accepted, accepted_wire = memo
             require(type(accepted) is V3State and accepted._V3State__wire == accepted_wire == state_wire)
             if before_commit is not None: before_commit()
             return accepted
-        value = yield from candidate.value_steps()
         before = value['transition']['before']
-        after = yield from candidate.state.to_dict_steps()
+        after = value['transition']['after']
         yield from proof.check_steps(before, after['owner_id'], after['run_id'])
         witness = candidate._witness; kind = witness['kind']; inputs = witness['inputs']
         if kind == 'bootstrap':
@@ -282,16 +290,14 @@ class OfflineLedger:
             replay = yield from _pinned_model_steps(prepare_epoch_rollover_steps, proof._owned_current, witness['successor_binding'], inputs, ledger=proof, _source_pins=source_pins)
         else: raise ModelError()
         require(replay._wire == candidate._wire)
-        history_value = yield from candidate.value_steps()
-        history = history_value['history']; allocations = history['allocated_ids']
+        history = value['history']; allocations = history['allocated_ids']
         require(len(set(allocations)) == len(allocations) and not any(proof.used(identity) for identity in allocations))
         # Reconstruct original exact economic deltas independently of the after mirror.
         accounts = {} if before is None else {row['id']: deepcopy(row) for row in before['accounts']}
         positions = {} if before is None else {row['id']: deepcopy(row) for row in before['positions']}
         reserve = after['engine']['config']['initial_cash'] if before is None else before['reserve']
         closed, retired, allocated = [], [], []
-        operations_value = yield from candidate.value_steps()
-        for op in operations_value['operations']:
+        for op in value['operations']:
             yield None
             kind = op['kind']
             if kind == 'birth':

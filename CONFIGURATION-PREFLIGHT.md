@@ -19,9 +19,19 @@ its cause. Limits stay0.5CPU/effective499,998,720B/swap0. Exact project/workspac
 environment/service/deployment settings and closed-mode/health checks passed
 again after settlement. Keep the old142-file50f closed worker.
 
-Next: preserve bounded termination diagnostics and profile the canonical hot
-path offline before another approved target trial. No key/account setup is
-currently needed. [Measured negative](services/vonneumann/research/paper-cooperative-hosted-quota-20261219/HOSTED-ATTEMPT01-NEGATIVE-2026-12-20.md)
+**Offline follow-up, December 20.** The bounded reporter and parent receipt
+passed the full 409-frame schedule and forced-termination tests. Candidate
+`7ce0dcf9` removed seven redundant numeric decodes per entry while keeping both
+independent model reconstructions. The same 244 synthetic entries matched all
+states and heads in both versions, with elapsed time down 29% in the plain pair.
+The 423-entry synthetic replay on arm64 passed in 399.926 seconds with eight
+holdings at Stop. The separate 244-entry emulated Linux quota run timed out
+at 900 seconds without a final count. There is no target-resource acceptance.
+The candidate is an offline repair. The old closed worker and frozen trial
+remain untouched. Review the [offline results and limits](services/vonneumann/research/paper-recovery-profile-20261220/RESULTS.md)
+before preparing any new package. Every further hosted transfer or trial needs
+fresh approval. No key or account setup is needed.
+[Measured negative](services/vonneumann/research/paper-cooperative-hosted-quota-20261219/HOSTED-ATTEMPT01-NEGATIVE-2026-12-20.md)
 · [PR130 acceptance](RELEASE-PR130-ACCEPTANCE-2026-12-19.md) · [Current order](TODO.md).
 These documentation updates are a follow-up, not files in PR130's released tree.
 Older dated notes below retain their historical scope.

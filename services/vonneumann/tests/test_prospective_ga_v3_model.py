@@ -447,6 +447,26 @@ class ProspectiveModelV3Tests(unittest.TestCase):
     def test_candidate_witness_is_immutable_and_original_replay_has_no_current_head_authority(self):
         initial,state=self.bootstrap()
         with self.assertRaises(TypeError):initial._witness['inputs']=self.initial_inputs
+        # A validated tree is private to one proof, including on a memo hit.
+        detached = m.run_sync(initial.validate_steps())
+        detached['transition']['after']['accounts'].clear()
+        detached['operations'].clear()
+        self.assertEqual(len(initial.transition['after']['accounts']), 8)
+        self.assertTrue(initial.operations)
+        # Equal Python values can still be different economic evidence. Reject
+        # an alias of the integer revision and noncanonical or non-bytes states.
+        changed = state.to_dict()
+        changed['revision'] = float(changed['revision'])
+        self.assertEqual(changed, state.to_dict())
+        for bad in (numbers.encode(changed), state._V3State__wire + b' ', bytearray(state._V3State__wire)):
+            other = state._proof_snapshot()
+            object.__setattr__(other, '_V3State__wire', bad)
+            with self.assertRaises(p.ModelError):
+                replace(initial, state=other)
+            forged = initial._proof_snapshot()
+            object.__setattr__(forged, 'state', other)
+            with self.assertRaises(p.ModelError):
+                self.ledger.accept(forged)
         observation=mark(915,price='100');_,current,_=self.protective(state,observation,serial=10)
         history_before=self.ledger.history
         self.assertIs(self.ledger.accept(initial),state)

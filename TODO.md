@@ -71,10 +71,26 @@ it does not establish the count at termination. No retry, migration, authority, 
 child emitted no final provider/mutation counters; its fixed adapter uses local
 read-only replay evidence. The old five input
 files and15 output originals remain preserved. Closed6de/142-file50f stays active;
-candidate143-filea40 is staged only. First repair bounded failure diagnostics and
-profile canonical recovery offline; then qualify a measured repair under unchanged
-limits. A further hosted trial requires fresh approval.
+candidate143-filea40 is staged only. A further hosted trial requires fresh approval.
 [Measured cooperative negative](services/vonneumann/research/paper-cooperative-hosted-quota-20261219/HOSTED-ATTEMPT01-NEGATIVE-2026-12-20.md).
+
+**December 20 offline follow-up.** The new bounded reporter fits all 409 scheduled
+progress frames plus the final reserve, reports interrupted proof and health
+activity, and preserves the last complete frame and high-water count separately.
+The candidate removes seven redundant numeric decodes per journal entry.
+All four 244-entry synthetic comparisons matched every state and head, terminal
+history and identity inventory. Both model reconstructions still run on each
+entry. Native elapsed time fell from 141.99 to 96.79 seconds with detailed
+timing and from 159.85 to 113.49 seconds without it. No hosted qualification,
+production change or new Start follows from these measurements.
+The longer synthetic 423-entry replay passed on arm64 in 399.926 seconds.
+All 423 state and head comparisons matched. It preserved eight positions at
+Stop, eight completed eligible assessments and eight interrupted ineligible
+assessments. The closed production run had two holdings and different originals.
+The separate emulated linux/amd64 quota run ended at its 900-second alarm.
+Entry 80 at 749.905 seconds was the last sample. Final count and memory peak
+are unknown. No local retry or limit increase followed.
+[Offline report and evidence](services/vonneumann/research/paper-recovery-profile-20261220/RESULTS.md).
 
 The earlier replacement trial independently failed900 seconds at352/423; its
 eight outputs remain verified. The first operator-interrupted attempt remains a
@@ -114,7 +130,7 @@ full service recovery, cancellation and hosted acceptance remain unproved.
 | ID | Current status | Remaining evidence |
 | --- | --- | --- |
 | PAPER-01 | Two-EMA mechanism released; actual first replacement verified | Preserve equal capital,460-pair domain, deterministic mutation and lineage. Empirical strategy edge remains PAPER-07. |
-| PAPER-02 | Full audit-host replay accepted; old target trial failed at352/423; new cooperative target trial also failed900s, final count unavailable | Preserve eight new originals; repair bounded termination diagnostics and profile canonical recovery offline before another specifically approved trial. Full quota recovery, transport tails and interruptions remain required. External cache coldness is not proved. |
+| PAPER-02 | Audit-host replay accepted. Both hosted attempts timed out. Bounded progress, profiling and proof-local numeric reuse tested offline. | Review the repaired candidate and resource evidence. Require fresh pins and approval before a full hosted trial, then verify transport tails and interruptions. External cache coldness remains unknown. |
 | PAPER-03 | Independent owner archive released and actual owner accepted after expiry | Larger history/lineage stress, run-selection usability and remaining broader browser acceptance. Core PAPER-03B release is complete. |
 | PAPER-04 | Production release/canary accepted; finite run terminal; closed maintenance baseline accepted | Fresh finite native authority and an explicit operating/continuation plan precede a successor pilot. Replacement provider keys are already preserved; no new portal key setup is currently needed. |
 | PAPER-05 | Exact native Stop/headroom verified; three negative local trials retained; actual closed restart/resources accepted | Replacement actual-host attempt failed900s; all eight originals and cleanup are verified. Full repaired recovery, sustained CPU/RAM/storage/quota/cost and seeded hosted acceptance remain. Keep $20/month pilot ceiling. |
@@ -167,7 +183,7 @@ new writer, collecting deployment, migration or Start followed.
 
 **Immediate dependency order for the finite MVP:**
 
-1. **PAPER-02/05 — Qualify the released repair on the actual target (P1).**
+1. **PAPER-02/05 — Review the offline repair and qualify recovery (P1).**
    The approved attempt02 completed its bounded measurement and failed900s at
    352/423; preserve that negative, the first interruption and all local evidence.
    PR130 merges shared synchronous/cooperative parser, source history/resolver
@@ -189,8 +205,13 @@ new writer, collecting deployment, migration or Start followed.
    The specifically approved public upload/seal and sole target trial now ran.
    Its parent enforced900 seconds, retained all eight originals and settled owned
    cleanup. The strict verifier rejects forced kill; diagnostic byte suppression
-   prevents treating69 as its final replay count. Repair bounded termination
-   diagnostics and measure the canonical hot path offline before the next trial.
+   prevents treating69 as its final replay count. The offline diagnostics and
+   canonical profiling work is complete. Review the measured candidate and the
+   incomplete emulated quota result. Check native CPU, memory and interruption
+   headroom and remaining encoding work before a new target attempt. Bind the
+   new reporter, driver, supervisor, verifier, runtime, all prior receipt
+   inventories and exact CI revision.
+   Never reuse the old trial latch or permission.
    Preserve the five reused inputs,15 old outputs and eight new outputs. No new
    private upload or key/account setup is currently needed. Candidate143-filea40
    is staged only; closed6de/142-file50f remains unchanged.
@@ -252,7 +273,9 @@ passes. The cooperative worker candidate was staged for the approved trial, whos
 source-bound resource proof failed900 seconds. It is not the active worker. No worker or database deployment
 accompanied the web release. Production Vercel stays tied to main with previews
 disabled; worker delivery retains its separate reviewed export/release route.
-The release record/current-note follow-up is local for the next reviewed commit.
+Draft PR131's prior run 50703122110 timed out on SQL shard 1. The workload
+repair preserves all 783 SQL occurrences across four jobs and the same child
+deadlines. Require all eight checks at the new revision before any merge.
 
 **Deferred until after finite paper acceptance — PAPER-08B/08C.** Keep the
 checkpoint/portable-source research and explicit legacy-compatible authority
