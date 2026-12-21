@@ -82,8 +82,16 @@ class V3State:
         return result
     def to_dict_steps(self): return (yield from numbers.decode_steps(self.__wire))
     def to_dict(self): return run_sync(self.to_dict_steps())
-    def _fork_steps(self):
-        data = yield from self.to_dict_steps()
+    def _fork_steps(self, *, stage=None):
+        if stage is None:
+            data = yield from self.to_dict_steps()
+        else:
+            # Only the private stage for this proof may supply the already
+            # decoded preimage. Verify the detached copy, including numeric
+            # types, against the sealed bytes before using it as working state.
+            require(type(stage) is _Stage and stage.wire is self.__wire)
+            data = yield from _copy_preimage_steps(stage.before)
+            require((yield from _json_steps(data)) == stage.wire and self.__wire is stage.wire)
         yield None
         strategy = fork_strategy(self.__strategy)
         yield None
@@ -224,6 +232,9 @@ class OfflineLedger:
     def check_steps(self, before, owner, run):
         require((owner, run) == (self.owner_id, self.run_id))
         before_wire = yield from _json_steps(before)
+        yield from self._check_wire_steps(before_wire, owner, run)
+    def _check_wire_steps(self, before_wire, owner, run):
+        require(type(before_wire) is bytes and (owner, run) == (self.owner_id, self.run_id))
         current_wire = yield from _json_steps(self._current)
         require(before_wire == current_wire)
     def used(self, identity): return identity in self._identities
@@ -1075,14 +1086,47 @@ def _inputs(inputs, observation=None):
     return inputs.new_cursor(), inputs.math_second if observation is None else observation.timestamp, inputs.to_dict()
 
 
+def _copy_preimage_steps(before):
+    """Separate every mutable container in a decoded, proof-local state.
+
+    Keep the copy cooperative and bounded even for a malformed private stage.
+    The caller still checks the result with the canonical numeric codec.
+    """
+    visits = 0
+
+    def copy(item, depth):
+        nonlocal visits
+        visits += 1
+        require(visits <= numbers.MAX_NODES and depth <= numbers.MAX_DEPTH)
+        if visits % 64 == 0:
+            yield None
+        if item is None or type(item) in (bool, int, float, str):
+            return item
+        require(type(item) in (dict, list) and len(item) <= 4096)
+        if type(item) is list:
+            result = []
+            for value in item:
+                result.append((yield from copy(value, depth + 1)))
+            return result
+        result = {}
+        for key, value in item.items():
+            require(type(key) is str)
+            result[key] = yield from copy(value, depth + 1)
+        return result
+
+    return (yield from copy(before, 0))
+
+
 @dataclass(frozen=True, slots=True)
 class _Stage:
     ledger: OfflineLedger
+    wire: bytes
+    before: dict
     after_source: dict
     provider_evidence: dict
     witness: dict
-    def check(self, *args): return self.ledger.check(*args)
-    def check_steps(self, *args): return (yield from self.ledger.check_steps(*args))
+    def check_steps(self):
+        yield from self.ledger._check_wire_steps(self.wire, self.before['owner_id'], self.before['run_id'])
     def used(self, identity): return self.ledger.used(identity)
 
 
@@ -1178,9 +1222,10 @@ def _start_steps(state, inputs, observation=None, *, ledger, stop=False):
     yield None
     require(type(state) is V3State and type(ledger) is _Stage)
     (cursor, at, evidence) = _inputs(inputs, observation)
-    before = (yield from state.to_dict_steps())
+    (data, strategy, cohort) = (yield from state._fork_steps(stage=ledger))
+    before = ledger.before
     _configuration(before)
-    yield from ledger.check_steps(before, before['owner_id'], before['run_id'])
+    yield from ledger.check_steps()
     _counter(before['revision'], 'revision', stop=stop)
     require(before['status'] in {'running', 'paused', 'risk_halted'})
     lifecycle = before['engine']['lifecycle']
@@ -1189,7 +1234,6 @@ def _start_steps(state, inputs, observation=None, *, ledger, stop=False):
         require(inputs.clock.monotonic_us >= lifecycle['last_monotonic_us'])
     else:
         require(ledger.witness['kind'] == 'epoch_rollover')
-    (data, strategy, cohort) = (yield from state._fork_steps())
     data['revision'] += 1
     data['source'] = deepcopy(ledger.after_source)
     data['engine']['lifecycle']['last_action_us'] = inputs.event_us
@@ -1213,9 +1257,11 @@ def _stage_steps(state, phase, mark, expected_mark_sha256, history, series, expe
     history_sha = None if history is None else hashlib.sha256(pins['history']).hexdigest()
     series_sha = None if series is None else hashlib.sha256(pins['series']).hexdigest()
     yield None
+    wire = state._V3State__wire
     before = (yield from state.to_dict_steps())
+    require(state._V3State__wire is wire)
     config = _configuration(before)
-    yield from ledger.check_steps(before, config.owner_id, config.run_id)
+    yield from ledger._check_wire_steps(wire, config.owner_id, config.run_id)
     binding = SourceBinding(**before['source']['current_binding'])
     _bind_clock(inputs, binding)
     after = deepcopy(before['source'])
@@ -1258,7 +1304,7 @@ def _stage_steps(state, phase, mark, expected_mark_sha256, history, series, expe
         require(after['history_end'] == cutoff)
     provider = {'phase': phase, 'mark_sha256': None if mark is None else mark_sha, 'history_sha256': None if history is None else history_sha, 'close_series_sha256': None if series is None else series_sha, 'source_policy_sha256': source.POLICY_SHA256}
     witness = {'kind': phase, 'inputs': inputs, 'mark': mark, 'expected_mark_sha256': expected_mark_sha256, 'history': history, 'series': series, 'expected_history_sha256': expected_history_sha256}
-    return (_Stage(ledger, after, provider, witness), observed)
+    return (_Stage(ledger, wire, before, after, provider, witness), observed)
 
 
 @_safe
@@ -1313,7 +1359,9 @@ def prepare_epoch_rollover(state, successor_binding, inputs, *, ledger):
 def prepare_epoch_rollover_steps(state, successor_binding, inputs, *, ledger, _proof_pins=None):
     yield None
     require(type(state) is V3State and type(ledger) is OfflineLedger and (type(successor_binding) is SourceBinding))
+    wire = state._V3State__wire
     before = (yield from state.to_dict_steps())
+    require(state._V3State__wire is wire)
     config = _configuration(before)
     old = SourceBinding(**before['source']['current_binding'])
     successor_binding.__post_init__()
@@ -1322,7 +1370,8 @@ def prepare_epoch_rollover_steps(state, successor_binding, inputs, *, ledger, _p
     following_source = deepcopy(before['source'])
     following_source['current_binding'] = successor_binding.to_dict()
     witness = {'kind': 'epoch_rollover', 'successor_binding': successor_binding, 'inputs': inputs}
-    staged = _Stage(ledger, following_source, {'phase': 'epoch_rollover', 'source_policy_sha256': source.POLICY_SHA256}, witness)
+    staged = _Stage(ledger, wire, before, following_source,
+        {'phase': 'epoch_rollover', 'source_policy_sha256': source.POLICY_SHA256}, witness)
     (before, data, strategy, cohort, builder, evidence) = (yield from _start_steps(state, inputs, ledger=staged))
     _abort(data, strategy, cohort, builder, 'acquisition_epoch_rollover')
     lifecycle = data['engine']['lifecycle']

@@ -92,6 +92,17 @@ Entry 80 at 749.905 seconds was the last sample. Final count and memory peak
 are unknown. No local retry or limit increase followed.
 [Offline report and evidence](services/vonneumann/research/paper-recovery-profile-20261220/RESULTS.md).
 
+**December 20 native Linux follow-up.** Candidate `7a824c17` reuses the
+verified prior state only within each reconstruction. Both model passes and
+all exact ledger comparisons remain. The paired 244-entry measurement fell
+from 157.00 to 131.94 seconds under half a CPU, 499,998,720 bytes and zero
+swap. The longer comparison fell from 300.60 to 220.81 seconds. The candidate
+verified all 423 entries with eight positions retained at Stop and a sampled cgroup peak of
+166,490,112 bytes. The two real retained positions, actual service health,
+full source inventory and hosted limits still need verification together.
+This work changes no operating authority. Keep production closed.
+[Native comparison and limits](services/vonneumann/research/paper-native-recovery-20261220/RESULTS.md).
+
 The earlier replacement trial independently failed900 seconds at352/423; its
 eight outputs remain verified. The first operator-interrupted attempt remains a
 separate incomplete result. Neither prior result is overwritten by this trial.
@@ -130,7 +141,7 @@ full service recovery, cancellation and hosted acceptance remain unproved.
 | ID | Current status | Remaining evidence |
 | --- | --- | --- |
 | PAPER-01 | Two-EMA mechanism released; actual first replacement verified | Preserve equal capital,460-pair domain, deterministic mutation and lineage. Empirical strategy edge remains PAPER-07. |
-| PAPER-02 | Audit-host replay accepted. Both hosted attempts timed out. Bounded progress, profiling and proof-local numeric reuse tested offline. | Review the repaired candidate and resource evidence. Require fresh pins and approval before a full hosted trial, then verify transport tails and interruptions. External cache coldness remains unknown. |
+| PAPER-02 | Audit-host replay accepted. Both completed hosted measurements timed out. The bounded reporter and native Linux synthetic replay passed offline. | Review the new runtime and CI. Bind the next package and verify interruption handling before requesting fresh hosted approval. Service health and transport tails remain open. |
 | PAPER-03 | Independent owner archive released and actual owner accepted after expiry | Larger history/lineage stress, run-selection usability and remaining broader browser acceptance. Core PAPER-03B release is complete. |
 | PAPER-04 | Production release/canary accepted; finite run terminal; closed maintenance baseline accepted | Fresh finite native authority and an explicit operating/continuation plan precede a successor pilot. Replacement provider keys are already preserved; no new portal key setup is currently needed. |
 | PAPER-05 | Exact native Stop/headroom verified; three negative local trials retained; actual closed restart/resources accepted | Replacement actual-host attempt failed900s; all eight originals and cleanup are verified. Full repaired recovery, sustained CPU/RAM/storage/quota/cost and seeded hosted acceptance remain. Keep $20/month pilot ceiling. |
@@ -206,11 +217,13 @@ new writer, collecting deployment, migration or Start followed.
    Its parent enforced900 seconds, retained all eight originals and settled owned
    cleanup. The strict verifier rejects forced kill; diagnostic byte suppression
    prevents treating69 as its final replay count. The offline diagnostics and
-   canonical profiling work is complete. Review the measured candidate and the
-   incomplete emulated quota result. Check native CPU, memory and interruption
-   headroom and remaining encoding work before a new target attempt. Bind the
-   new reporter, driver, supervisor, verifier, runtime, all prior receipt
-   inventories and exact CI revision.
+   canonical profiling work is complete. The native ARM64 Linux measurements
+   now cover both synthetic journals, including held positions. The earlier
+   emulated timeout remains incomplete. Interruption and stale-state tests
+   pass locally. Review the measured runtime and exact CI revision, then bind
+   the new reporter, driver, supervisor, verifier, runtime and all 23 prior
+   output receipts. Test that the new package refuses incomplete evidence,
+   wrong source pins and forced cleanup before requesting hosted approval.
    Never reuse the old trial latch or permission.
    Preserve the five reused inputs,15 old outputs and eight new outputs. No new
    private upload or key/account setup is currently needed. Candidate143-filea40

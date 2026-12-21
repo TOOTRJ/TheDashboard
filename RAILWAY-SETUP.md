@@ -1,5 +1,16 @@
 # Dashboard-only Railway setup and remaining acceptance
 
+## December 20 native Linux comparison
+
+Keep the existing closed maintenance deployment. The local ARM64 candidate
+`7a824c17` verified a 423-entry synthetic journal in 220.81 seconds with a
+sampled cgroup peak of 166,490,112 bytes and zero OOM kills. That comparison
+omits the co-resident service, HTTP health traffic and private retained data.
+No hosted gate has changed. Review the [paired measurements](services/vonneumann/research/paper-native-recovery-20261220/RESULTS.md)
+and the new CI revision before preparing the next public package. Preserve
+all five earlier inputs and 23 output originals. A new upload and trial
+require separate approval. No account or credential changes are needed now.
+
 ## December20 current: cooperative target trial failed; worker stays closed
 
 PR130 remains released at main86e817f8 with its eight exact-head CI jobs and

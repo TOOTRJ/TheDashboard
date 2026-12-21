@@ -1,5 +1,17 @@
 # Dashboard configuration and access preflight
 
+## December 20 native Linux measurement
+
+The offline candidate `7a824c17` verified the 244- and 423-entry synthetic
+journals with the unchanged CPU, memory, swap and recovery limits. The local
+image uses the ARM64 sibling of the pinned Python 3.12.14 release and checks
+all 51 locked distributions. The production Dockerfile and provider settings
+are unchanged. No cloud login, private replay or deployment is required to
+check the archived [native receipts](services/vonneumann/research/paper-native-recovery-20261220/RESULTS.md).
+The last hosted verdict remains negative. Keep the maintenance worker closed.
+Reverify all target identities and new package pins before any separately
+authorized hosted operation.
+
 ## December20 current: cooperative trial negative; exact targets preserved
 
 PR130 remains released at main86e817f8 with its eight exact-head CI jobs and
