@@ -72,16 +72,17 @@ POSTGRES_HEAVY_MODULE_SHARDS = {
     "tests.postgres.test_decimal_lineage_contract": 1,
     "tests.postgres.test_harness": 1,
     "tests.postgres.test_causal_risk": 2,
-    # Run 50703122110 timed out in SQL1 with only 115 of 137 occurrences
-    # visible. SQL2 and SQL4 finished in about 1495s and 1717s. Move both
-    # source segments together to SQL2 (the first used ~303s including setup)
-    # and all nine exact-transition cases to SQL4 (~175s). No time or skip
-    # policy changes. Only a complete new run can establish actual headroom.
-    "tests.postgres.test_source_transition": 2,
+    # Run 50703122110 exhausted SQL1. In 50710435621 SQL1 passed in
+    # ~1934s, but SQL2's causal risk segment grew from ~639s to ~1026s.
+    # Move both source segments to SQL3 (~1399s), offset some of that
+    # work with closing on SQL4, and move the smaller adversarial fixture
+    # off SQL2 as well. Retain all occurrences, deadlines and opt-in rules.
+    "tests.postgres.test_source_transition": 3,
+    "tests.postgres.test_prospective_closing": 4,
     "tests.postgres.test_exact_transition_contract": 4,
     "tests.postgres.test_fenced_commands": 2,
     "tests.postgres.test_lifecycle_contract": 2,
-    "tests.postgres.test_lifecycle_adversarial": 2,
+    "tests.postgres.test_lifecycle_adversarial": 4,
     "tests.postgres.test_lifecycle_delivery": 2,
     "tests.postgres.test_transition_coordinator": 2,
     # Run 49987401711 exhausted SQL1's 2400s after both assessment segments;

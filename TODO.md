@@ -273,9 +273,11 @@ passes. The cooperative worker candidate was staged for the approved trial, whos
 source-bound resource proof failed900 seconds. It is not the active worker. No worker or database deployment
 accompanied the web release. Production Vercel stays tied to main with previews
 disabled; worker delivery retains its separate reviewed export/release route.
-Draft PR131's prior run 50703122110 timed out on SQL shard 1. The workload
-repair preserves all 783 SQL occurrences across four jobs and the same child
-deadlines. Require all eight checks at the new revision before any merge.
+Draft PR131's prior run 50703122110 timed out on SQL 1. Run 50710435621
+passed that job but SQL 2 timed out and SQL 4 lost a Docker setup. All six
+affected provider-controller tests passed locally. The next split preserves
+all 783 SQL occurrences across four jobs and the same child deadlines.
+Require all eight checks at the new revision before any merge.
 
 **Deferred until after finite paper acceptance — PAPER-08B/08C.** Keep the
 checkpoint/portable-source research and explicit legacy-compatible authority

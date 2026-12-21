@@ -113,8 +113,28 @@ The log included 115 of 137 case occurrences. SQL shards 2, 3 and 4 completed
 in approximately 1,495, 1,680 and 1,717 seconds. Both source-transition
 segments move together to shard 2, and the exact-transition contract moves to
 shard 4. Discovery checks preserve all 783 occurrences, 54 repeated IDs,
-module boundaries, ordering, skip rules and deadlines. The new distribution
-is 98 / 162 / 232 / 291. A new full CI run must prove the balance.
+module boundaries, ordering, skip rules and deadlines. The first redistribution
+was 98 / 162 / 232 / 291.
+
+[Run 50710435621](https://github.com/TOOTRJ/TheDashboard/actions/runs/50710435621)
+passed all three worker suites, the frontend and SQL shards 1 and 3. SQL 2
+timed out with 128 of 162 occurrences visible. Its causal-risk segment took
+about 1,026 seconds compared with 639 previously. SQL 4 encountered a separate
+Docker launch timeout and a cleanup inspection timeout setting up the provider
+controller. All six missing cases passed locally against a disposable offline
+PostgreSQL instance. Its exact owned container was confirmed absent. That does
+not establish hosted success or confirm cleanup on the prior GitHub runner.
+
+The follow-up keeps both source segments together on SQL 3 and puts prospective
+closing and lifecycle adversarial tests on SQL 4. The resulting distribution
+is 98 / 121 / 243 / 321. SQL 1 and the nine exact-transition cases stay in
+their previous positions. The full suite still requires all eight jobs.
+
+Local checks covered 82 focused cases and all 25 protocol 18 service cases.
+The additional single local service batch hit its 180-second parent deadline.
+The 25 service cases subsequently passed in smaller groups and together in
+CI. With the six isolated provider-controller cases, 113 distinct focused
+checks passed locally. No missing CI job is counted as passing from a local run.
 
 ## Bounded failure diagnostics
 

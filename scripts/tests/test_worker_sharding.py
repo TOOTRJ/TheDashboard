@@ -79,12 +79,16 @@ class WorkerShardingTests(unittest.TestCase):
         return patch.object(worker, 'test_source', side_effect=lambda test:
                             ('reviewed/' + test.__class__.__module__ + '.py', '0' * 64))
 
-    def test_source_and_exact_transition_move_with_every_native_occurrence_and_alias_preserved(self):
-        moved = {'tests.postgres.test_source_transition': 2,
-                 'tests.postgres.test_exact_transition_contract': 4}
+    def test_rebalance_preserves_every_native_occurrence_and_alias(self):
+        previous = {'tests.postgres.test_source_transition': 2,
+                    'tests.postgres.test_prospective_closing': 3,
+                    'tests.postgres.test_lifecycle_adversarial': 2}
+        moved = {'tests.postgres.test_source_transition': 3,
+                 'tests.postgres.test_prospective_closing': 4,
+                 'tests.postgres.test_lifecycle_adversarial': 4}
         original = tuple(worker.flatten_tests(worker.discover_suite('postgres')))
         with patch.object(worker, 'POSTGRES_HEAVY_MODULE_SHARDS',
-                          {**worker.POSTGRES_HEAVY_MODULE_SHARDS, **dict.fromkeys(moved, 1)}):
+                          {**worker.POSTGRES_HEAVY_MODULE_SHARDS, **previous}):
             before_tests, before_shards, before_coverage = worker.partition_suite(
                 unittest.TestSuite(original), 'postgres')
         after_tests, after_shards, after_coverage = worker.partition_suite(
@@ -105,20 +109,22 @@ class WorkerShardingTests(unittest.TestCase):
         self.assertEqual(Counter(test.__class__.__module__ for test in original
                                  if test.__class__.__module__ in moved),
                          Counter({'tests.postgres.test_source_transition': 30,
-                                  'tests.postgres.test_exact_transition_contract': 9}))
+                                  'tests.postgres.test_prospective_closing': 19,
+                                  'tests.postgres.test_lifecycle_adversarial': 11}))
+        self.assertEqual(worker.module_shard('tests.postgres.test_exact_transition_contract', 'postgres'), 4)
         before = {index: shard for shard, indices in before_shards.items() for index in indices}
         after = {index: shard for shard, indices in after_shards.items() for index in indices}
         for index, test in enumerate(original):
             module = test.__class__.__module__
             self.assertEqual(after[index], moved.get(module, before[index]))
             if module in moved:
-                self.assertEqual(before[index], 1)
+                self.assertEqual(before[index], previous[module])
         for shard, indices in after_shards.items():
             self.assertEqual(indices, tuple(index for index in range(783) if after[index] == shard))
         self.assertEqual({shard: len(indices) for shard, indices in before_shards.items()},
-                         {1: 137, 2: 132, 3: 232, 4: 282})
-        self.assertEqual({shard: len(indices) for shard, indices in after_shards.items()},
                          {1: 98, 2: 162, 3: 232, 4: 291})
+        self.assertEqual({shard: len(indices) for shard, indices in after_shards.items()},
+                         {1: 98, 2: 121, 3: 243, 4: 321})
 
     def test_new_cooperative_modules_move_whole_without_changing_actual_discovery(self):
         moved = {'tests.test_cooperative_model_runtime': 3,
