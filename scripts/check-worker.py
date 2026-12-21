@@ -70,15 +70,15 @@ POSTGRES_HEAVY_MODULE_SHARDS = {
     "tests.postgres.test_checkpoint_reference": 1,
     "tests.postgres.test_command_adapter": 1,
     "tests.postgres.test_decimal_lineage_contract": 1,
-    "tests.postgres.test_exact_transition_contract": 1,
     "tests.postgres.test_harness": 1,
     "tests.postgres.test_causal_risk": 2,
-    # Run50572043290 exhausts SQL4's2400s with its final15 source-transition
-    # aliases unstarted. Its first15-occurrence segment uses about304s including
-    # setup; SQL1 completes in1352s. Move the complete30-occurrence module to1,
-    # preserving both original fixture segments, all783 occurrences and limits.
-    # These inclusive timings guide balance; fresh full CI must prove completion.
-    "tests.postgres.test_source_transition": 1,
+    # Run 50703122110 timed out in SQL1 with only 115 of 137 occurrences
+    # visible. SQL2 and SQL4 finished in about 1495s and 1717s. Move both
+    # source segments together to SQL2 (the first used ~303s including setup)
+    # and all nine exact-transition cases to SQL4 (~175s). No time or skip
+    # policy changes. Only a complete new run can establish actual headroom.
+    "tests.postgres.test_source_transition": 2,
+    "tests.postgres.test_exact_transition_contract": 4,
     "tests.postgres.test_fenced_commands": 2,
     "tests.postgres.test_lifecycle_contract": 2,
     "tests.postgres.test_lifecycle_adversarial": 2,
