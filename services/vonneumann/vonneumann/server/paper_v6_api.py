@@ -109,7 +109,13 @@ def create_app(service=None, *, verify=require_user):
         pilot = selected(user)
         try:
             value = await _result(getattr(pilot, name)(user.id, *args))
-        except (ValueError, RuntimeError):
+        except (ValueError, RuntimeError) as error:
+            if name == 'start':
+                from .prospective_service import StartWindowRefused
+                if isinstance(error, StartWindowRefused):
+                    return _response({'version': 6, 'owner_id': user.id, 'run_id': pilot.run_id,
+                        'request_id': args[0], 'dispatched': False, 'reason': 'finite_start_window_unavailable'},
+                        owner=user.id, status=409)
             raise HTTPException(409, "Original control unavailable; inspect status") from None
         except Exception:
             raise HTTPException(503, "Paper service response unavailable") from None

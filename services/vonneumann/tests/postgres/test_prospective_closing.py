@@ -6,6 +6,7 @@ the runtime suite rather than treating these deliberately small DTOs as models.
 """
 import base64
 import asyncio
+from datetime import datetime, timedelta, timezone
 from dataclasses import replace
 import hashlib
 import importlib.util
@@ -136,6 +137,10 @@ class ProspectiveClosingSQLTests(unittest.TestCase):
         self.assertNotEqual(self.db.sql('SELECT * FROM vn_paper_v6.runs;',role=LOGIN,check=False).returncode,0)
         self.assertEqual(self.backfilled_bytes,512+512+512+len(b'legacy packet'))
         self.assertEqual(self.db.scalar("SELECT encode(sha256(convert_to(statements[1],'UTF8')),'hex') FROM supabase_migrations.schema_migrations WHERE version='20261130010000';"),sha(CLOSING.read_bytes()))
+        verified=operator.verify_schema(self.management_reader(),{'sha256':operator.BASE_SHA256})
+        self.assertEqual(verified['closing']['protocol'],18)
+
+    def management_reader(self):
         class Client:
             def verify(_):pass
             def postgrest(_):return {'db_schema':'public,graphql_public'}
@@ -145,9 +150,91 @@ class ProspectiveClosingSQLTests(unittest.TestCase):
                     value=parameters[index-1]
                     self.assertIsInstance(value,str)
                     sql=sql.replace('$'+str(index),"'"+value.replace("'","''")+"'")
-                return json.loads(self.db.scalar("SELECT coalesce(json_agg(q),'[]'::json) FROM ("+sql+") q;"))
-        verified=operator.verify_schema(Client(),{'sha256':operator.BASE_SHA256})
-        self.assertEqual(verified['closing']['protocol'],18)
+                return json.loads(self.db.scalar("BEGIN READ ONLY; SELECT coalesce(json_agg(q),'[]'::json) FROM ("+sql+") q; ROLLBACK;"))
+        return Client()
+
+    def test_finite_readback_does_not_allocate_and_native_head_uses_fresh_clock(self):
+        # Match the seven-day preparation format, using this isolated database's
+        # clock. No live credentials or production client are involved.
+        now = int(self.db.scalar("SELECT floor(extract(epoch FROM clock_timestamp())*1000000)::bigint;"))
+        prepared = datetime(1970, 1, 1, tzinfo=timezone.utc) + timedelta(microseconds=now)
+        expiry = (prepared + timedelta(days=7)).isoformat()
+        record = dict(owner_id=OWNER, run_id=RUN, db_login=LOGIN, state='issued_verified',
+                      role_oid=int(self.db.scalar(f"SELECT oid FROM pg_roles WHERE rolname='{LOGIN}';")),
+                      prepared_at=prepared.isoformat(), valid_until=expiry)
+        self.db.sql(f"ALTER ROLE {LOGIN} CONNECTION LIMIT 2 VALID UNTIL '{expiry}'; "
+                    f"UPDATE vn_paper_v6.bindings SET expires_at='{expiry}' WHERE login='{LOGIN}';")
+        self.addCleanup(self.db.sql, f"ALTER ROLE {LOGIN} CONNECTION LIMIT -1 VALID UNTIL '2099-01-01'; "
+                        f"UPDATE vn_paper_v6.bindings SET expires_at='2099-01-01' WHERE login='{LOGIN}';")
+        reader = self.management_reader()
+        before = operator._credential_readback(reader, record, finite=True)
+        self.assertIs(before['unallocated'], True)
+        # Exercise the exact metadata statement under the restricted test
+        # login. Socket-only PostgreSQL must fail TLS/SCRAM acceptance.
+        from tools.paper_v18_acceptance import METADATA, _validated
+        query = METADATA % (operator._literal(LOGIN), operator._literal(LOGIN), record['role_oid'])
+        observed = json.loads(self.db.scalar("BEGIN READ ONLY; SELECT row_to_json(m) FROM ("
+            + query + ") AS m(a,b,c,d,e,f,g,h,i,j); ROLLBACK;", role=LOGIN))
+        row = tuple(observed[k] for k in 'abcdefghij')
+        self.assertEqual(row[:3], (True, True, True))
+        self.assertIs(row[4], True)
+        self.assertIs(row[5], False)
+        with self.assertRaises(ValueError):
+            _validated(row, before['expires_at_us'])
+        self.assertEqual(self.db.scalar('SELECT count(*) FROM vn_paper_v6.runs;'), '0')
+        first = operator.finite_window(record, before)
+        head = self.rpc('head')
+        native = operator.finite_empty_head_window(record, head, latest_control=self.rpc('latest_control'))
+        self.assertEqual(native['expires_at_us'], first['expires_at_us'])
+        self.assertLessEqual(native['remaining_us'], first['remaining_us'])
+        self.assertFalse(native['start_authorized'])
+        self.assertIs(operator._credential_readback(reader, record, finite=True)['unallocated'], False)
+        self.start()
+        with self.assertRaises(operator.Refused):
+            operator.finite_empty_head_window(record, head, latest_control=self.rpc('latest_control'))
+        with self.assertRaises(operator.Refused):
+            operator.finite_empty_head_window(record, self.rpc('head'), latest_control=None)
+
+    def expire_fixture_binding(self):
+        self.addCleanup(self.db.sql, f"UPDATE vn_paper_v6.bindings SET expires_at='2099-01-01' WHERE login='{LOGIN}';")
+        self.db.sql(f"UPDATE vn_paper_v6.bindings SET expires_at=clock_timestamp() WHERE login='{LOGIN}';")
+
+    def test_v18_expiry_while_waiting_for_run_lock_refuses_control(self):
+        self.rpc('head')
+        holder = self.db.begin_sql("SET application_name='finite_holder'; BEGIN; "
+            f"SELECT 1 FROM vn_paper_v6.runs WHERE owner_id='{OWNER}' AND run_id='{RUN}' FOR UPDATE; "
+            "SELECT pg_sleep(4); COMMIT;", timeout=8)
+        self.db.wait_until("SELECT EXISTS(SELECT 1 FROM pg_stat_activity WHERE application_name='finite_holder' AND wait_event='PgSleep');")
+        waiting = self.db.begin_sql(self.query('control', {'request_id':START, 'action':'start'}), role=LOGIN, timeout=8)
+        self.db.wait_until(f"SELECT EXISTS(SELECT 1 FROM pg_stat_activity WHERE usename='{LOGIN}' AND wait_event_type='Lock');")
+        self.expire_fixture_binding()
+        holder.wait()
+        result = waiting.wait(check=False)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('paper_principal_refused', result.stderr)
+        self.assertEqual(self.db.scalar('SELECT count(*) FROM vn_paper_v6.controls;'), '0')
+        self.assertEqual(self.db.scalar('SELECT bytes FROM vn_paper_v6.runs;'), '512')
+
+    def test_v18_already_admitted_stop_can_commit_after_expiry_without_being_applied(self):
+        self.start()
+        self.append(self.entry())
+        closing = self.db.begin_sql("SET application_name='finite_admitted'; BEGIN; "
+            + self.query('begin_close', {'request_id':STOP, 'reason':'owner_stop'})
+            + " SELECT pg_sleep(4); COMMIT;", role=LOGIN, timeout=8)
+        self.db.wait_until("SELECT EXISTS(SELECT 1 FROM pg_stat_activity WHERE application_name='finite_admitted' AND wait_event='PgSleep');")
+        self.expire_fixture_binding()
+        # The closing transaction was admitted but is still invisible here.
+        self.assertEqual(self.db.scalar('SELECT closing_phase FROM vn_paper_v6.runs;'), 'open')
+        closing.wait()
+        self.assertEqual(self.db.scalar(f"SELECT closing_phase='closing' AND closing_request_id='{STOP}' "
+            "AND frozen_revision=1 AND revision=1 AND terminal_wire IS NULL FROM vn_paper_v6.runs;"), 't')
+        self.assertEqual(self.db.scalar(f"SELECT count(*) FROM vn_paper_v6.controls WHERE request_id='{STOP}' AND action='stop';"), '1')
+        refused = self.db.sql(self.query('get_closing'), role=LOGIN, check=False)
+        self.assertNotEqual(refused.returncode, 0)
+        # A fresh request fails the initial SELECT INTO STRICT on an expired
+        # binding. Only a request already waiting on the lock reaches 42501.
+        self.assertIn('P0002:', refused.stderr)
+        self.assertIn('vn_paper_v6.rpc(text,jsonb)', refused.stderr)
 
     def test_all_ordinary_rows_are_counted_and_exact_readbacks_are_free(self):
         start=self.start();self.assertEqual(self.rpc('head')['bytes'],1024)

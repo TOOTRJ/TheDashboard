@@ -1,5 +1,76 @@
 # Dashboard-only Railway setup and remaining acceptance
 
+## December 22 closed-worker recovery passed
+
+[The single approved attempt](services/vonneumann/research/paper-hosted-recovery-20261221/HOSTED-RESULT.md)
+finished successfully on closed deployment `6de5c84c-e346-4fd8-bbc4-9cb766cc166e`.
+The candidate ran from the sealed temporary tree. The production process stayed
+on the 142-file maintenance source. Preserve the temporary evidence and all
+existing resource limits. The cumulative cgroup peak was within 16.55 MiB of
+the cap. No restart or credential change is needed for this completed test.
+
+Keep the public worker closed. The [supervised finite plan](PAPER-FINITE-SESSION-PLAN-2026-12-19.md)
+allows protocol 18 acceptance before continuous checkpoint work. It still
+requires a separately issued finite role, metadata-only authentication, an
+explicit first run allocation, hosted recovery and owner checks. Do not
+reuse the expired pilot or count the isolated tests as hosted acceptance.
+
+The subsequent draft changes the journal connector, Start check and API
+response. Its 143-file source hash is
+`d9fed40ef9753a7859cae2535e42ce65176076094da052e01e3e1d6010876ffc`.
+The successful hosted measurement applies to the sealed `7a824c17` candidate.
+Recheck the final release source and its resource use before collection.
+The metadata sampler is an operator tool and stays outside the service image.
+
+The older entries below are historical.
+
+## December 20 native Linux comparison
+
+Keep the existing closed maintenance deployment. The local ARM64 candidate
+`7a824c17` verified a 423-entry synthetic journal in 220.81 seconds with a
+sampled cgroup peak of 166,490,112 bytes and zero OOM kills. That comparison
+omits the co-resident service, HTTP health traffic and private retained data.
+No hosted gate has changed. Review the [paired measurements](services/vonneumann/research/paper-native-recovery-20261220/RESULTS.md)
+and the new CI revision before preparing the next public package. Preserve
+all five earlier inputs and 23 output originals. A new upload and trial
+require separate approval. No account or credential changes are needed now.
+
+## December20 current: cooperative target trial failed; worker stays closed
+
+PR130 remains released at main86e817f8 with its eight exact-head CI jobs and
+verified Vercel production acceptance. The approved143-filea40/public2809 upload
+and sole recovery trial now ran on the existing closed6de deployment. The parent
+enforced the900-second child deadline; the strict verifier rejects forced cleanup.
+All eight downloaded originals match remote size/hash metadata; parent seven-file
+bindings and settled cleanup are verified. All15 older output originals and the
+five reused inputs remain preserved. No retry, worker deployment, Supabase migration, native authority or Start
+occurred. The fixed replay adapter supplies local read-only evidence; no final
+provider/mutation counters were emitted by the killed child.
+
+The69-entry visible progress prefix is not a final replay count:196,434 output
+bytes reached the finite diagnostic allowance. Post-cleanup cumulative memory
+peak471,416,832B with OOM-kill counter0 does not qualify complete recovery or prove
+its cause. Limits stay0.5CPU/effective499,998,720B/swap0. Exact project/workspace/
+environment/service/deployment settings and closed-mode/health checks passed
+again after settlement. Keep the old142-file50f closed worker.
+
+**Offline follow-up, December 20.** The bounded reporter and parent receipt
+passed the full 409-frame schedule and forced-termination tests. Candidate
+`7ce0dcf9` removed seven redundant numeric decodes per entry while keeping both
+independent model reconstructions. The same 244 synthetic entries matched all
+states and heads in both versions, with elapsed time down 29% in the plain pair.
+The 423-entry synthetic replay on arm64 passed in 399.926 seconds with eight
+holdings at Stop. The separate 244-entry emulated Linux quota run timed out
+at 900 seconds without a final count. There is no target-resource acceptance.
+The candidate is an offline repair. The old closed worker and frozen trial
+remain untouched. Review the [offline results and limits](services/vonneumann/research/paper-recovery-profile-20261220/RESULTS.md)
+before preparing any new package. Every further hosted transfer or trial needs
+fresh approval. No key or account setup is needed.
+[Measured negative](services/vonneumann/research/paper-cooperative-hosted-quota-20261219/HOSTED-ATTEMPT01-NEGATIVE-2026-12-20.md)
+· [PR130 acceptance](RELEASE-PR130-ACCEPTANCE-2026-12-19.md) · [Current order](TODO.md).
+These documentation updates are a follow-up, not files in PR130's released tree.
+Older dated notes below retain their historical scope.
+
 ## December19 late: replacement deadline failed; PR129 released
 
 The specifically approved replacement trial settled at its unchanged900-second

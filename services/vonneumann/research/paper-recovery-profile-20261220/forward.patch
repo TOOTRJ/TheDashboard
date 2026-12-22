@@ -1,0 +1,121 @@
+--- a/trial_cooperative.py
++++ b/trial_cooperative.py
+@@ -9,4 +9,5 @@
+
+ import asyncio
++import recovery_progress as progress_v2
+ from collections import deque
+ import hashlib
+@@ -53,4 +54,5 @@
+ _emitted_bytes = _emitted_events = 0
+ _result_emitted = False
++_progress = progress_v2.Progress()
+ PUBLIC_BASENAMES = {'trial_cooperative.py','adapter.py'}
+ SAFE_SERVICE_FAILURES = frozenset({'recovery_closing_intent_unresolved','recovery_budget_exhausted',
+@@ -77,8 +79,11 @@
+     value = {'event':kind,'stage':stage,'elapsed_seconds':max(0,time.monotonic()-started),
+              'validated_counts':{} if counts is None else counts,**extra}
++    if kind == 'progress':
++        value = _progress.frame(stage, value['elapsed_seconds'], value['validated_counts'], extra.get('observation'))
+     raw = canonical(value)+b'\n'
+     need(len(raw)<=65536, 'event_bound')
+-    if kind != 'result' and (_emitted_events>=OUTPUT_EVENTS-1 or _emitted_bytes+len(raw)>OUTPUT_BYTES-65536):
+-        return
++    if kind != 'result':
++        need(_emitted_events < OUTPUT_EVENTS-1 and _emitted_bytes+len(raw) <= OUTPUT_BYTES-65536,
++             'progress_schedule_exceeded')
+     need(_emitted_events<OUTPUT_EVENTS and _emitted_bytes+len(raw)<=OUTPUT_BYTES, 'output_bound')
+     _emitted_events+=1;_emitted_bytes+=len(raw)
+@@ -489,2 +494,3 @@
+                 recovery_policy=RecoveryPolicy(),require_capacity_protocol=True)
++            service.runtime.restore_page_async=_progress.timed_restore(service.runtime.restore_page_async)
+             app=create_app(service)
+@@ -563,5 +569,8 @@
+                 need(response.status_code==401 and response.headers.get('cache-control')=='no-store','anonymous_probe')
+                 need(health_samples>=1,'health_sample_missing')
+-            phase='final_verification';status=await service.status(archive.owner_id)
++            phase='final_verification'
++            event('progress',phase,started,{'verified_entries':service.runtime.sequence,
++                'recipe_originals':len(store._wires),'retained_rolling_marks':len(feed._marks)})
++            status=await service.status(archive.owner_id)
+             need(status['phase']=='stopped' and status['busy'] is False
+                  and status['requires_reconciliation'] is False and status['last_failure'] is None
+@@ -648,4 +657,5 @@
+
+ def main():
++    need(RUNTIME_SHA != progress_v2.PREVIOUS_RUNTIME, 'previous_runtime_pin')
+     started=time.monotonic()
+     try:
+--- a/hosted_operator.py
++++ b/hosted_operator.py
+@@ -8,4 +8,5 @@
+
+ import argparse
++import recovery_progress as progress_v2
+ import hashlib
+ import json
+@@ -314,8 +315,11 @@
+             if now>=next_notice:
+                 events=parse_events(bytes(stdout),settled=False);last=events[-1] if events else {}
+-                count=last.get('validated_counts',{}).get('verified_entries',0)
+-                need(type(count) is int and 0<=count<=423,'progress_count')
++                prefix=progress_v2.snapshot(events)
++                count=prefix['highest_observed_entries']
++                need(count is None or 0<=count<=423,'progress_count')
+                 print(json.dumps({'event':'hosted_progress','elapsed_seconds':round(now-launched),
+-                    'phase':last.get('stage','setup'),'verified_entries':count,'events':len(events)}),flush=True)
++                    'phase':last.get('stage','setup'),'highest_observed_entries':count,'events':len(events),
++                    'active_health_ordinal':prefix['active_health_ordinal'],
++                    'last_progress_seconds':(prefix['latest_progress'] or {}).get('elapsed_seconds')}),flush=True)
+                 next_notice=now+55
+     need(deadline_reason(time.monotonic(),child_deadline,whole_deadline) is None,'deadline_at_exit')
+@@ -396,4 +400,7 @@
+           and finals[0].get('runtime')=={'source_sha256':SOURCE,'files':143,'lock_sha256':LOCK,
+               'dependencies':51,'python':'3.12.14','machine':'x86_64','uid':10001})
++    if good:
++        try:progress_v2.verify_snapshot(events,records['hosted-process-original.json']['progress'])
++        except (TypeError,KeyError,ValueError,OverflowError):good=False
+     good=bool(good and all(sample['memory_peak']<=499998720
+               and sample['oom_kill']==before['oom_kill'] for sample in samples))
+@@ -450,4 +457,5 @@
+ def run_once():
+     whole_started=time.monotonic();whole_deadline=whole_started+WHOLE_SECONDS
++    need(SOURCE != progress_v2.PREVIOUS_RUNTIME and PACKAGE_SHA256 != progress_v2.PREVIOUS_PACKAGE,'previous_trial_pins')
+     ready_pins();enter_owned_identity();identities=preflight();before=sample_cgroup()
+     prior=prior_cleanup_verified()
+@@ -483,5 +491,6 @@
+         records={'hosted-stdout-private.bin':bytes(stdout),'hosted-stderr-private.bin':bytes(stderr),
+             'hosted-events-original.json':events,'hosted-samples-original.json':samples,
+-            'hosted-process-original.json':{'reason':reason,'stdout_bytes':len(stdout),'stderr_bytes':len(stderr),
++            'hosted-process-original.json':{'reason':reason,
++                'progress':progress_v2.process_snapshot(events,stdout),'stdout_bytes':len(stdout),'stderr_bytes':len(stderr),
+                 'whole_seconds':time.monotonic()-whole_started}}
+         try:
+--- a/verify_receipts.py
++++ b/verify_receipts.py
+@@ -7,4 +7,5 @@
+ from __future__ import annotations
+ import hashlib
++import recovery_progress as progress_v2
+ import json
+ import math
+@@ -177,5 +178,5 @@
+     attempt, process = documents['hosted-attempt-original.json'], documents['hosted-process-original.json']
+     need(type(attempt) is type(process) is dict, 'attempt_process_schema')
+-    need(set(process)=={'reason','whole_seconds','stdout_bytes','stderr_bytes'},'process_schema')
++    need(set(process)=={'reason','whole_seconds','stdout_bytes','stderr_bytes','progress'},'process_schema')
+     need(set(attempt)=={'format','parent_operator_sha256','candidate_files','candidate_bytes','deployed_app_source_sha256',
+         'code_sha256','runtime_source_sha256','input_manifest_sha256','target','child_seconds','whole_seconds',
+@@ -202,4 +203,6 @@
+     need(stdout==b''.join(canonical(event)+b'\n' for event in events),'noncanonical_stdout')
+     need(canonical(events) == canonical(documents['hosted-events-original.json']), 'stdout_event_binding')
++    try: progress_v2.verify_snapshot(events, process['progress'])
++    except (KeyError, TypeError, ValueError, OverflowError): raise Refused('progress_binding') from None
+     previous_elapsed = 0
+     for event in events:
+@@ -311,4 +314,5 @@
+
+ def main():
++    need(SOURCE != progress_v2.PREVIOUS_RUNTIME and PACKAGE != progress_v2.PREVIOUS_PACKAGE, 'previous_trial_pins')
+     ready_pins()
+     need(sys.flags.isolated and sys.dont_write_bytecode, 'isolated_verifier_required')

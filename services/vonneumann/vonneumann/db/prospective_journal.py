@@ -73,22 +73,31 @@ class ProspectiveSQLJournal:
         async with self._lock:
             return await self._operate(operation, body)
 
+    async def _connect(self, folder):
+        """Shared native transport only. The caller owns timeout, transaction and cleanup."""
+        if self._closed or self._cleanup_failed or any(k.startswith('PG') for k in os.environ):
+            raise JournalUnavailable('paper_transport_closed')
+        cert = Path(folder)/'root.crt'
+        with cert.open('xb') as stream:
+            cert.chmod(0o600)
+            stream.write(self._ca)
+        return await psycopg.AsyncConnection.connect(host=HOST,port=5432,
+            dbname='postgres',user=self._login,password=self._password,
+            sslmode='verify-full',sslrootcert=str(cert),sslcert=os.devnull,sslkey=os.devnull,sslcertmode='disable',
+            ssl_min_protocol_version='TLSv1.2',sslnegotiation='postgres',sslsni='1',
+            require_auth='scram-sha-256',channel_binding='require',gssencmode='disable',
+            sslcrl=str(Path(folder)/'absent.crl'),sslcrldir='',passfile=str(Path(folder)/'absent.pass'),
+            connect_timeout=5,application_name='dashboard-paper-v6',
+            options='-c search_path=pg_catalog -c statement_timeout=5000 -c lock_timeout=3000 -c idle_in_transaction_session_timeout=7000 -c transaction_timeout=8000 -c synchronous_commit=on')
+
     async def _operate(self, operation, body):
         connection = None
         try:
             if self._closed or self._cleanup_failed or any(k.startswith('PG') for k in os.environ):
                 raise JournalUnavailable('paper_transport_closed')
             with tempfile.TemporaryDirectory(prefix='dashboard-paper-sql-') as folder:
-                cert = Path(folder)/'root.crt'; cert.write_bytes(self._ca); cert.chmod(0o600)
                 async with asyncio.timeout(8):
-                    connection = await psycopg.AsyncConnection.connect(host=HOST,port=5432,
-                        dbname='postgres',user=self._login,password=self._password,
-                        sslmode='verify-full',sslrootcert=str(cert),sslcert=os.devnull,sslkey=os.devnull,sslcertmode='disable',
-                        ssl_min_protocol_version='TLSv1.2',sslnegotiation='postgres',sslsni='1',
-                        require_auth='scram-sha-256',channel_binding='require',gssencmode='disable',
-                        sslcrl=str(Path(folder)/'absent.crl'),sslcrldir='',passfile=str(Path(folder)/'absent.pass'),
-                        connect_timeout=5,application_name='dashboard-paper-v6',
-                        options='-c search_path=pg_catalog -c statement_timeout=5000 -c lock_timeout=3000 -c idle_in_transaction_session_timeout=7000 -c transaction_timeout=8000 -c synchronous_commit=on')
+                    connection = await self._connect(folder)
                     if not connection.pgconn.ssl_in_use or connection.info.server_version//10000 != 17:
                         raise JournalUnavailable('paper_connection_unverified')
                     # Byte cap is applied in SQL before bytes cross the wire.

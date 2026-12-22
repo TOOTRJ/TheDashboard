@@ -1,0 +1,53 @@
+--- a/dense_fixture.py
++++ b/dense_fixture.py
+@@ -85,6 +85,8 @@
+     report('bootstrap_ready', 1)
+     end = END
+-    for step in range(121):
+-        mark = remember('mark', mark_at(915+step, 915*60+step*30, (100, 80, 120, 100, 120)[step//30]))
++    # One bootstrap, 210 pairs, one final protective observation, then Stop.
++    # Two 60-second intervals leave at least one observation in each minute.
++    for ordinal, step in enumerate(i for i in range(213) if i not in (173, 203)):
++        mark = remember('mark', mark_at(915+ordinal, 915*60+step*30, (100, 80, 120, 100, 120, 80, 120, 100)[step//30]))
+         marks.append(mark)
+         accepted = int(mark.to_dict()['reference']['accepted_at_us'])
+@@ -98,4 +100,7 @@
+             generation=runtime.state.to_dict()['engine']['generation']+1)
+         await commit(runtime.prepare_protective(mark, inputs=inputs), 'protective')
++        if step == 212:
++            require(not update and len(states) == 422)
++            break
+         await commit(runtime.prepare_decision(mark, inputs=inputs,
+             history=history if update else None, series=series if update else None),
+@@ -109,3 +114,5 @@
+                           serial=1000, generation=generation+1)
+     await commit(runtime.prepare_control('stop', terminal), 'stop')
++    require(len(states) == 423)
++    report('positions_at_stop', len(runtime.state.to_dict()['positions']))
+     return journal.rows, recipes, states, kinds, runtime, held
+--- a/measure.py
++++ b/measure.py
+@@ -37,5 +37,5 @@
+     trajectory = read('trajectory', manifest['trajectory'])
+     recipes = {(k, d): w.encode() for k, d, w in read('recipes', manifest['recipes'])}
+-    require(len(entries) == len(trajectory) == 244 and root(entries) == manifest['entry_root'])
++    require(len(entries) == len(trajectory) == 423 and root(entries) == manifest['entry_root'])
+     require(root(s.encode() for s, _ in trajectory) == manifest['state_root'])
+     require(manifest['peak_held'] > 0 and trajectory[-1][1] == 'stop')
+@@ -168,5 +168,8 @@
+     completed = sum(a['status'] == 'completed' and a['selection_eligible']
+                     for row in history for a in row['assessments'])
+-    require(completed == 8)
++    aborted = sum(a['status'] == 'aborted' and not a['selection_eligible']
++                  for row in history for a in row['assessments'])
++    require(completed == 8 and aborted == 8 and len(history[-1]['assessments']) == 8)
++    require(history[-1]['assessments'] and trajectory[-2][1] == 'protective')
+     budget.check()
+     return {'format': 'public-dense-recovery-profile-v1', 'runtime': runtime_id, 'fixture_sha256': expected,
+@@ -175,5 +178,5 @@
+             'public_synthetic': True, 'network_denied': True, 'hosted_qualification': False,
+             'every_state_and_head_matched': True, 'whole_history_and_identities_matched': True,
+-            'completed_eligible': completed, 'held_at_stop': len(state['positions']),
++            'completed_eligible': completed, 'aborted_ineligible': aborted, 'held_at_stop': len(state['positions']),
+             'generation': state['engine']['generation'], 'checkpoints': checkpoints,
+             'budget': budget.to_dict(), 'by_kind': meter.kinds,

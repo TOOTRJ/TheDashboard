@@ -1,5 +1,81 @@
 # Dashboard configuration and access preflight
 
+## December 22 closed-worker recovery and finite scope
+
+[The bounded trial passed](services/vonneumann/research/paper-hosted-recovery-20261221/HOSTED-RESULT.md).
+The reviewed public transfer and the one attempt are complete. The worker is
+still closed on the same deployment. Eight new private receipts match the
+remote lengths and hashes. Their browser downloads and the private local copies
+have mode 0600. Preserve the earlier 23 outputs and the five sealed inputs.
+
+The operator's `verify-finite-unallocated` action is a read-only management
+check for a separately issued, unrenewed bundle. It uses the exact confirmed
+owner, expected run, original role OID, role and binding deadlines, protocol
+18 body and the database clock. It makes no native calls. Check again after
+transport sampling. A success does not verify native login or authorize a
+first head request. No new production credential has been issued in this step.
+See the [finite contract](PAPER-FINITE-SESSION-PLAN-2026-12-19.md) for the order.
+
+The [protocol 18 sampler](services/vonneumann/tools/paper_v18_acceptance.py)
+shares the journal's pinned connection settings. It is excluded from the worker
+export. It checks three sequential, read-only sessions against the current
+backend only, then rolls each one back and closes it. Offline checks covered
+the SQL, identity, redaction, timeout and cleanup paths. An isolated local
+socket failed the required TLS/SCRAM checks and left the run table empty.
+Hosted credentials and connectivity remain unverified. Before a hosted test,
+review the isolated launcher, verify independent scope and CA pins, disable
+dotenv, bound the process lifetime and approve the in-memory credential handoff.
+Retain only the sanitized result. Recheck the binding and absence of the
+run independently even if the sampler fails.
+
+## December 20 native Linux measurement
+
+The offline candidate `7a824c17` verified the 244- and 423-entry synthetic
+journals with the unchanged CPU, memory, swap and recovery limits. The local
+image uses the ARM64 sibling of the pinned Python 3.12.14 release and checks
+all 51 locked distributions. The production Dockerfile and provider settings
+are unchanged. No cloud login, private replay or deployment is required to
+check the archived [native receipts](services/vonneumann/research/paper-native-recovery-20261220/RESULTS.md).
+The last hosted verdict remains negative. Keep the maintenance worker closed.
+Reverify all target identities and new package pins before any separately
+authorized hosted operation.
+
+## December20 current: cooperative trial negative; exact targets preserved
+
+PR130 remains released at main86e817f8 with its eight exact-head CI jobs and
+verified Vercel production acceptance. The approved143-filea40/public2809 upload
+and sole recovery trial now ran on the existing closed6de deployment. The parent
+enforced the900-second child deadline; the strict verifier rejects forced cleanup.
+All eight downloaded originals match remote size/hash metadata; parent seven-file
+bindings and settled cleanup are verified. All15 older output originals and the
+five reused inputs remain preserved. No retry, worker deployment, Supabase migration, native authority or Start
+occurred. The fixed replay adapter supplies local read-only evidence; no final
+provider/mutation counters were emitted by the killed child.
+
+The69-entry visible progress prefix is not a final replay count:196,434 output
+bytes reached the finite diagnostic allowance. Post-cleanup cumulative memory
+peak471,416,832B with OOM-kill counter0 does not qualify complete recovery or prove
+its cause. Limits stay0.5CPU/effective499,998,720B/swap0. Exact project/workspace/
+environment/service/deployment settings and closed-mode/health checks passed
+again after settlement. Keep the old142-file50f closed worker.
+
+**Offline follow-up, December 20.** The bounded reporter and parent receipt
+passed the full 409-frame schedule and forced-termination tests. Candidate
+`7ce0dcf9` removed seven redundant numeric decodes per entry while keeping both
+independent model reconstructions. The same 244 synthetic entries matched all
+states and heads in both versions, with elapsed time down 29% in the plain pair.
+The 423-entry synthetic replay on arm64 passed in 399.926 seconds with eight
+holdings at Stop. The separate 244-entry emulated Linux quota run timed out
+at 900 seconds without a final count. There is no target-resource acceptance.
+The candidate is an offline repair. The old closed worker and frozen trial
+remain untouched. Review the [offline results and limits](services/vonneumann/research/paper-recovery-profile-20261220/RESULTS.md)
+before preparing any new package. Every further hosted transfer or trial needs
+fresh approval. No key or account setup is needed.
+[Measured negative](services/vonneumann/research/paper-cooperative-hosted-quota-20261219/HOSTED-ATTEMPT01-NEGATIVE-2026-12-20.md)
+· [PR130 acceptance](RELEASE-PR130-ACCEPTANCE-2026-12-19.md) · [Current order](TODO.md).
+These documentation updates are a follow-up, not files in PR130's released tree.
+Older dated notes below retain their historical scope.
+
 ## December19 late: replacement deadline failed; PR129 released
 
 The specifically approved replacement trial settled at its unchanged900-second

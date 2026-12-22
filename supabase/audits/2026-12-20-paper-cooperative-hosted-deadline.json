@@ -1,0 +1,189 @@
+{
+  "bound_seven_hashes_match": true,
+  "cleanup": {
+    "child_created": true,
+    "child_pid": 304,
+    "forced_kill": true,
+    "group_absent": true,
+    "reaped": true,
+    "returncode": -9
+  },
+  "events": {
+    "count": 139,
+    "kinds": {
+      "progress": 139
+    },
+    "last": {
+      "elapsed_seconds": 326.6070637330413,
+      "event": "progress",
+      "stage": "service_recovery",
+      "validated_counts": {
+        "recipe_originals": 2178,
+        "retained_rolling_marks": 1889,
+        "verified_entries": 69
+      }
+    },
+    "results": 0
+  },
+  "format": "dashboard-cooperative-negative-diagnostic-v1",
+  "independent_local_negative_review": {
+    "eight_stable_originals": true,
+    "framed_stdout_equals_event_receipt": true,
+    "negative_result_and_coverage_reviewed": true,
+    "seven_parent_hash_bindings": true,
+    "success_acceptance_established": false
+  },
+  "observed_local_date": "2026-12-20 MST",
+  "originals": {
+    "hosted-attempt-original.json": {
+      "bytes": 1711,
+      "sha256": "1a035e5bcf9ab6a91d21b62b6c9b24238ac5f94d28a29fb2b3a2f177c02aac70"
+    },
+    "hosted-cleanup-original.json": {
+      "bytes": 108,
+      "sha256": "b3e422f9b31e94d53f0ca4319f0d6d3a7896ac5601edbdf0f7caeb909174f114"
+    },
+    "hosted-events-original.json": {
+      "bytes": 196436,
+      "sha256": "cf421ffcfbc0f1408185208bb52f3cc5ae1875aa870bc4dea37a634b97c459a3"
+    },
+    "hosted-parent-verdict-original.json": {
+      "bytes": 1887,
+      "sha256": "4977e85766912fe15c7bb94d363620b664082bef2cfded4366464f4808372eae"
+    },
+    "hosted-process-original.json": {
+      "bytes": 101,
+      "sha256": "1645772f667864eba2a68a96d091cfd1a45d8267db21c22664f0b66d003ee152"
+    },
+    "hosted-samples-original.json": {
+      "bytes": 8473,
+      "sha256": "ad27bb0db5dd871ce0a37b17fa5a0b895bc718695d23c515b7a01cc6c42ffc31"
+    },
+    "hosted-stderr-private.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-stdout-private.bin": {
+      "bytes": 196434,
+      "sha256": "69685debdb5c14da7e5289a0d508429b5c08f675e0e50a3b63f87c5049457ae7"
+    }
+  },
+  "output_coverage": {
+    "final_child_result_count": 0,
+    "partial_prefix_only": true,
+    "progress_bytes_limit": 196608,
+    "progress_bytes_remaining": 174,
+    "reserved_result_bytes": 65536,
+    "retained_stdout_bytes": 196434
+  },
+  "parent": {
+    "all_seven_originals_verified": true,
+    "automatic_retry": false,
+    "events": 139,
+    "fixed_reason": "child_deadline",
+    "group_absent": true,
+    "input_metadata_unchanged": true,
+    "monitor_reason": "child_deadline",
+    "ok": false,
+    "parent_post_cleanup_sample": {
+      "cpu_period_us": 100000,
+      "cpu_quota_us": 50000,
+      "memory_current": 301453312,
+      "memory_max": 499998720,
+      "memory_peak": 471416832,
+      "oom_kill": 0,
+      "parent_elapsed_seconds": 900.2724282499403,
+      "swap_max": 0
+    },
+    "prior_originals_unchanged": true,
+    "production_changes": 0,
+    "reaped": true,
+    "stderr_bytes": 0,
+    "stdout_bytes": 196434,
+    "whole_seconds": 900.5002012830228
+  },
+  "resource_recovery_qualified": false,
+  "retained_artifact_reads": {
+    "active": null,
+    "attempts": 92,
+    "completed": 92,
+    "cpu_seconds": 0.13830279000000045,
+    "failed": 0,
+    "inserted_yields": 0,
+    "max_page_cpu_seconds": 0.0029927309999999707,
+    "max_page_wall_seconds": 0.04779975861310959,
+    "query_changed": false,
+    "rows": 2178,
+    "wall_seconds": 0.24111689254641533,
+    "wire_bytes": 15583492,
+    "worker_threads": 0
+  },
+  "retained_context": {
+    "last": {
+      "initialized": false,
+      "recipe_originals": 2178,
+      "retained_rolling_marks": 1889,
+      "service_phase": "recovering",
+      "verified_entries": 66
+    },
+    "maximum_internal_entries": 66,
+    "top_level_verified_entries": 69
+  },
+  "retained_health": {
+    "coverage": "retained diagnostic prefix only; not whole-trial health history",
+    "latest_completed": {
+      "observed_begin_elapsed_seconds": 317.83246505074203,
+      "observed_end_elapsed_seconds": 317.8390349429101,
+      "ordinal": 61,
+      "outcome": "validated_success",
+      "request_seconds": 0.006378084421157837,
+      "response_status": 200
+    },
+    "maximum_completed_request_seconds": 0.10397439077496529,
+    "maximum_ordinal": 61,
+    "validated_successful_ordinals": 61
+  },
+  "retained_loop_lag": {
+    "interval_seconds": 0.25,
+    "max_lag_seconds": 4.490376550704241,
+    "over_five_seconds": 0,
+    "over_one_second": 3,
+    "samples": 1158,
+    "sum_lag_seconds": 24.571584437042475
+  },
+  "samples": {
+    "count": 45,
+    "last": {
+      "cpu_period_us": 100000,
+      "cpu_quota_us": 50000,
+      "memory_current": 458797056,
+      "memory_max": 499998720,
+      "memory_peak": 471416832,
+      "oom_kill": 0,
+      "parent_elapsed_seconds": 884.6975852735341,
+      "swap_max": 0
+    },
+    "maximum_memory_current": 467447808,
+    "maximum_memory_peak": 471416832,
+    "oom_values": [
+      0
+    ]
+  },
+  "scope": {
+    "candidate_executed_in_owned_child": true,
+    "child_final_resource_snapshot_available": false,
+    "complete_replay_proved": false,
+    "partial_count_is_final_count": false,
+    "production_worker_activated": false,
+    "progress_byte_suppression_possible": true
+  },
+  "source": {
+    "artifact_commit": "5598d4030f2b4680608010339400009c06127bdf",
+    "candidate_sha256": "a40ff2fefc4e46ba775c675c891df341687ef17f9c26238de024ddfd1707807e",
+    "implementation_ci_run": 50576934260,
+    "implementation_head": "54c5cbdfd8e1b8dcda7f6f711067911bbda0625c",
+    "operator_sha256": "c22bc951f6d10b6088451d6a33e3fff72cb5a0a4321dfa0d68677927e51a1518",
+    "public_package_sha256": "280991be94f37cd8ae1136a9471bafae3137c50449b6ee2189518018b4d0474e"
+  },
+  "strict_verifier_fixed_reason": "cleanup_forced_kill"
+}

@@ -1,0 +1,45 @@
+{
+  "format": "dashboard-synthetic-local-quota-observations-v1",
+  "basis": "selected_operator_and_local_container_output",
+  "public_synthetic": true,
+  "hosted_qualification": false,
+  "full_replay_verified": false,
+  "service_trial": false,
+  "network": "none",
+  "emulated_linux_amd64_on_arm64": true,
+  "accounting": "tmpfs_and_in_memory_synthetic_fixture_included",
+  "image": "sha256:ff65dcc9a8d56f61b82aadc49f1d1b2fb354c7d7579cc16e9fe3d10dd9d15f33",
+  "local_quota_sha256": "f3fd89aeab49c918ef21de988e66403db301ea7821b11e6e22149e6ea67ad6f2",
+  "requested_runtime_sha256": "7ce0dcf9f798c7451e2ce6fdbf964802d91f628ffb814dad656ebfb6e26d48c9",
+  "manifest_sha256": "5a79a8d9042aa4fc0b434bce8373fe878ab6296fcc3fab4cc0ed24239f162e19",
+  "child_alarm_seconds": 900,
+  "outer_timeout_seconds": 960,
+  "cgroup_cpu_max": "50000 100000",
+  "cgroup_memory_max": 499998720,
+  "cgroup_swap_max": 0,
+  "expected_entries": 244,
+  "complete_stdout_samples": [
+    {
+      "matched_prefix": 1,
+      "elapsed_seconds": 106.097
+    },
+    {
+      "matched_prefix": 40,
+      "elapsed_seconds": 379.326
+    },
+    {
+      "matched_prefix": 80,
+      "elapsed_seconds": 749.905
+    }
+  ],
+  "last_observed_is_final_count": false,
+  "final_count": null,
+  "container_exit_code": 142,
+  "stderr_bytes": 0,
+  "terminal_result_absent": true,
+  "peak_memory_bytes": null,
+  "final_oom_kill_count": null,
+  "whole_trace_oracle_matched": null,
+  "cleanup_verified": true,
+  "automatic_retry": false
+}

@@ -1,0 +1,38 @@
+{
+  "boundary_ns": {
+    "sleep_and_budget": [
+      365119083,
+      351657125,
+      351628209
+    ],
+    "sleep_only": [
+      346437875,
+      336103625,
+      326655666
+    ]
+  },
+  "empty_cooperative_boundaries": 25000,
+  "fixture_open_and_validate_ns": 120476625,
+  "fixture_sha256": "5a79a8d9042aa4fc0b434bce8373fe878ab6296fcc3fab4cc0ed24239f162e19",
+  "hash_244_candidate_and_entry_pairs_ns": [
+    24075709,
+    24163041,
+    24145333
+  ],
+  "hosted_qualification": false,
+  "parse_and_snapshot_ns": [
+    2685792,
+    2854500,
+    2713459
+  ],
+  "progress_bytes": 156195,
+  "progress_emit_ns": [
+    3447083,
+    3206125,
+    3161167
+  ],
+  "progress_frames": 409,
+  "recipe_count": 1046,
+  "runtime": "7ce0dcf9f798c7451e2ce6fdbf964802d91f628ffb814dad656ebfb6e26d48c9",
+  "synthetic_only": true
+}

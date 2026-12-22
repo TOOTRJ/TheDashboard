@@ -24,6 +24,16 @@ from ..market import prospective_source_v3 as source
 from ..research.prospective_ga_v3_policy import V3Config, V3Inputs, SourceBinding
 
 
+# Fresh unseeded Starts need the full warmup, evaluation, recovery, closing
+# and one minute of alignment. Ongoing runs retain their own admission policy.
+FINITE_START_MIN_US = ((915 + 60) * 60 + 900 + 120 + 60) * 1_000_000
+FINITE_START_MAX_US = 7 * 86400 * 1_000_000
+
+
+class StartWindowRefused(RuntimeRefused):
+    """This invocation ended before dispatch. Previous replies can still be unknown."""
+
+
 @dataclass(frozen=True, slots=True)
 class SourceBatch:
     mark: source.SourceMark | None
@@ -62,6 +72,7 @@ class ProspectivePaperService:
             raise RuntimeRefused('invalid_prospective_configuration')
         self._monotonic, self._recovery_budget = monotonic, None
         self._native_head, self._closing_original = None, None
+        self._head_sample_started_ns = None
         self._terminal_bundle = None
         self._terminal_prepare_attempted = self._terminal_apply_attempted = False
         self._automatic_close_id = None
@@ -111,6 +122,7 @@ class ProspectivePaperService:
         return value
 
     async def _head(self):
+        started_ns = time.monotonic_ns()
         value = await self._journal.head()
         if (type(value) is not dict or value.get('protocol') != 18
             or type(value.get('sequence')) is not int or value['sequence'] < 0):
@@ -124,6 +136,7 @@ class ProspectivePaperService:
         if 'owner_id' in value and (value['owner_id'], value.get('run_id')) != (self.owner_id, self.run_id):
             raise RuntimeRefused('native_head_scope_mismatch')
         self._native_head = value
+        self._head_sample_started_ns = started_ns
         return value
 
     def _closing_record(self, value):
@@ -750,6 +763,16 @@ class ProspectivePaperService:
                 head = await self._head()
                 if head['phase'] != 'open':
                     raise RuntimeRefused('terminal_run_requires_new_run')
+                # Status is advisory. Sample the authenticated DB clock again
+                # under the control lock, before writing a new warmup Start.
+                if head['sequence'] == 0 and not self._start_window_ok(head):
+                    if (self._last_control is not None and self._last_control['action'] == 'start'
+                        and self._last_control['request_id'] == request_id):
+                        current = self._control(await self._journal.latest_control())
+                        if current == self._last_control:
+                            return await self.status(owner)
+                        raise RuntimePending('original_control_unresolved')
+                    raise StartWindowRefused('finite_start_window_unavailable')
             stop_marker = self._stop_latch
             try:
                 await self._journal.control(request_id, 'start')
@@ -814,23 +837,36 @@ class ProspectivePaperService:
                 self._phase = 'pending'
         return await self.status(owner)
 
+    @staticmethod
+    def _start_window_ok(head, elapsed_us=0):
+        remaining = head['expires_at_us'] - head['db_now_us']
+        return FINITE_START_MIN_US + elapsed_us <= remaining <= FINITE_START_MAX_US
+
     def _operational(self):
         head, closing = self._native_head, self._closing_original
+        # Only age a previous sample for display. Polling must not acquire a
+        # native run lock. A local clock can never extend the DB's allowance.
+        elapsed_us = (0 if self._head_sample_started_ns is None else
+            max(0, time.monotonic_ns() - self._head_sample_started_ns + 999) // 1000)
+        remaining_us = None if head is None else max(0, head['expires_at_us'] - head['db_now_us'] - elapsed_us)
         model_stopped = self._initialized and self.runtime.state is not None and self.runtime.state.to_dict()['status'] == 'stopped'
         terminal = closing is not None or (head is not None and head['phase'] != 'open') or model_stopped
+        blocked = (not terminal and self._initialized and self._phase in ('idle', 'stopped')
+            and head is not None and head['sequence'] == 0 and not self._start_window_ok(head, elapsed_us))
         recovery = None if self._recovery_budget is None else self._recovery_budget.to_dict()
         if recovery is not None:
-            recovery['operator_required'] = not self._initialized and self._phase in ('pending', 'failed')
+            recovery['operator_required'] = (self._phase in ('pending', 'failed')
+                and (not self._initialized or remaining_us == 0))
         return {'protocol': None if head is None else 18,
-            'can_start': self._initialized and not terminal and not self.runtime.pending
+            'start_window_blocked': blocked,
+            'can_start': self._initialized and not terminal and not blocked and not self.runtime.pending
                 and self._closing_intent_id is None and not self._closing and self._phase in ('idle', 'stopped'),
             'terminal': terminal,
             'close_reason': None if closing is None else closing['reason'],
             'capacity': None if head is None else {'accounted_bytes': head['accounted_bytes'],
                 'normal_limit': head['normal_limit'], 'reserve_bytes': head['reserve_bytes'],
                 'remaining_bytes': max(0, head['normal_limit']-head['accounted_bytes'])},
-            'credential_seconds_remaining': None if head is None else max(0,
-                (head['expires_at_us']-head['db_now_us'])//1_000_000),
+            'credential_seconds_remaining': None if remaining_us is None else remaining_us // 1_000_000,
             'recovery': recovery}
 
     def _projection(self):

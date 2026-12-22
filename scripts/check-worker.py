@@ -66,22 +66,27 @@ POSTGRES_HEAVY_MODULE_SHARDS = {
     "tests.postgres.test_allocation_control_v3": 3,
     "tests.postgres.test_assessment_transition": 1,
     "tests.postgres.test_locked_checkpoint": 1,
-    "tests.postgres.test_numeric_wire": 4,
+    # In run 50946529302 SQL4 reached occurrence 305/321 at the 2400s
+    # deadline. SQL1 and SQL2 used 1063s and 1420s. Numeric wire and
+    # canonical v5 took roughly 229s and 172s on that runner. Keep their
+    # repeated fixture segments together and preserve the original order.
+    "tests.postgres.test_numeric_wire": 1,
     "tests.postgres.test_checkpoint_reference": 1,
     "tests.postgres.test_command_adapter": 1,
     "tests.postgres.test_decimal_lineage_contract": 1,
-    "tests.postgres.test_exact_transition_contract": 1,
     "tests.postgres.test_harness": 1,
     "tests.postgres.test_causal_risk": 2,
-    # Run50572043290 exhausts SQL4's2400s with its final15 source-transition
-    # aliases unstarted. Its first15-occurrence segment uses about304s including
-    # setup; SQL1 completes in1352s. Move the complete30-occurrence module to1,
-    # preserving both original fixture segments, all783 occurrences and limits.
-    # These inclusive timings guide balance; fresh full CI must prove completion.
-    "tests.postgres.test_source_transition": 1,
+    # Run 50703122110 exhausted SQL1. In 50710435621 SQL1 passed in
+    # ~1934s, but SQL2's causal risk segment grew from ~639s to ~1026s.
+    # Move both source segments to SQL3 (~1399s), offset some of that
+    # work with closing on SQL4, and move the smaller adversarial fixture
+    # off SQL2 as well. Retain all occurrences, deadlines and opt-in rules.
+    "tests.postgres.test_source_transition": 3,
+    "tests.postgres.test_prospective_closing": 4,
+    "tests.postgres.test_exact_transition_contract": 4,
     "tests.postgres.test_fenced_commands": 2,
     "tests.postgres.test_lifecycle_contract": 2,
-    "tests.postgres.test_lifecycle_adversarial": 2,
+    "tests.postgres.test_lifecycle_adversarial": 4,
     "tests.postgres.test_lifecycle_delivery": 2,
     "tests.postgres.test_transition_coordinator": 2,
     # Run 49987401711 exhausted SQL1's 2400s after both assessment segments;
@@ -106,7 +111,7 @@ POSTGRES_HEAVY_MODULE_SHARDS = {
     "tests.postgres.test_session_auth": 4,
     "tests.postgres.test_native_issuer": 4,
     "tests.postgres.test_native_operator": 4,
-    "tests.postgres.test_canonical_v5": 4,
+    "tests.postgres.test_canonical_v5": 2,
     "tests.postgres.test_forward_cutover": 4,
     "tests.postgres.test_paper_service": 4,
     "tests.postgres.test_provider_contract": 4,

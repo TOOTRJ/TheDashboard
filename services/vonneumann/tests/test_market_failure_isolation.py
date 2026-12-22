@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import time
 import unittest
 import json
 import math
@@ -26,6 +25,8 @@ with deny_network():
 
 ASSET = "SOL/USDC"
 OTHER_ASSET = "JUP/USDC"
+CANDLE_END = 1_800_000_000  # UTC minute boundary
+SIGNAL_AT = CANDLE_END + 30.0
 
 
 class FixedStrategy(EvolutionStrategy):
@@ -41,11 +42,12 @@ class FixedStrategy(EvolutionStrategy):
 
 class MutableFeed:
     def __init__(self):
+        # Genesis reads this simulation clock for the probes and candle store.
+        self.current_timestamp = SIGNAL_AT
         self.response = self.prices()
 
-    @staticmethod
-    def prices(price=100.0):
-        return {asset: MarketTick(asset, price, 1_000.0, time.time())
+    def prices(self, price=100.0):
+        return {asset: MarketTick(asset, price, 1_000.0, self.current_timestamp)
                 for asset in (ASSET, OTHER_ASSET)}
 
     async def get_candles(self, assets, *, warmup=False):
@@ -100,11 +102,10 @@ class MarketFailureIsolationTests(OfflineTestMixin, unittest.IsolatedAsyncioTest
         controller, feed, (bad, healthy) = await self.controller()
         trade = self.open_position(healthy)
         feed.response = feed.prices(80.0)
-        end = int(time.time()) // 60 * 60
         controller.candle_history.ingest([
-            MinuteCandle(asset, end - 60, 100, 100, 100, 100, 1000, "test")
+            MinuteCandle(asset, CANDLE_END - 60, 100, 100, 100, 100, 1000, "test")
             for asset in (ASSET, OTHER_ASSET)
-        ], available_at=time.time())
+        ], available_at=feed.current_timestamp)
         failure = RuntimeError("simulated signal calculation failure")
         with patch.object(bad, "_has_entry_signal", side_effect=failure), \
              patch.object(healthy, "tick", wraps=healthy.tick) as healthy_decisions:
@@ -165,7 +166,7 @@ class MarketFailureIsolationTests(OfflineTestMixin, unittest.IsolatedAsyncioTest
         missing.on_price_update(OTHER_ASSET, 80.0, 1_000.0)
         controller._latest_prices[OTHER_ASSET] = 80.0
         old_buffer = missing._marks.get(OTHER_ASSET)
-        feed.response = {ASSET: MarketTick(ASSET, 80.0, 1_000.0, time.time())}
+        feed.response = {ASSET: MarketTick(ASSET, 80.0, 1_000.0, feed.current_timestamp)}
         with patch.object(missing, "tick", wraps=missing.tick) as decisions:
             with self.assertRaises(MarketValueError):
                 await controller._tick_all()
@@ -181,14 +182,14 @@ class MarketFailureIsolationTests(OfflineTestMixin, unittest.IsolatedAsyncioTest
     async def test_bad_market_ticks_cannot_poison_buffers_or_controller_cache(self):
         bad_ticks = (
             None,
-            MarketTick(OTHER_ASSET, 80.0, 1_000.0, time.time()),
-            MarketTick(ASSET, 0.0, 1_000.0, time.time()),
-            MarketTick(ASSET, float("nan"), 1_000.0, time.time()),
-            MarketTick(ASSET, float("inf"), 1_000.0, time.time()),
-            MarketTick(ASSET, False, 1_000.0, time.time()),
-            MarketTick(ASSET, 80.0, -1.0, time.time()),
-            MarketTick(ASSET, 80.0, float("nan"), time.time()),
-            MarketTick(ASSET, 80.0, True, time.time()),
+            MarketTick(OTHER_ASSET, 80.0, 1_000.0, SIGNAL_AT),
+            MarketTick(ASSET, 0.0, 1_000.0, SIGNAL_AT),
+            MarketTick(ASSET, float("nan"), 1_000.0, SIGNAL_AT),
+            MarketTick(ASSET, float("inf"), 1_000.0, SIGNAL_AT),
+            MarketTick(ASSET, False, 1_000.0, SIGNAL_AT),
+            MarketTick(ASSET, 80.0, -1.0, SIGNAL_AT),
+            MarketTick(ASSET, 80.0, float("nan"), SIGNAL_AT),
+            MarketTick(ASSET, 80.0, True, SIGNAL_AT),
             MarketTick(ASSET, 80.0, 1_000.0, None),
             MarketTick(ASSET, 80.0, 1_000.0, -1.0),
             MarketTick(ASSET, 80.0, 1_000.0, float("nan")),
@@ -263,28 +264,28 @@ class MarketFailureIsolationTests(OfflineTestMixin, unittest.IsolatedAsyncioTest
         self.assertEqual(second.capital, 90.0)
         self.assertEqual(len([e for e in attempted if e.event_type == EventType.TRADE_CLOSED]), 1)
 
+    def queue_entries(self, controller, feed, probe):
+        controller.candle_history.ingest([
+            MinuteCandle(asset, CANDLE_END - 60, 100, 100, 100, 100, 1000, "test")
+            for asset in (ASSET, OTHER_ASSET)
+        ], available_at=feed.current_timestamp)
+        for tick in feed.response.values():
+            probe.on_quote(tick)
+        with patch.object(probe, "_has_entry_signal", return_value=(True, {})):
+            self.assertEqual(probe.tick(), [])
+        self.assertEqual(list(probe._pending_intents), [ASSET, OTHER_ASSET])
+
     async def test_completed_decision_event_is_persisted_before_later_asset_failure(self):
         controller, feed, (bad, healthy) = await self.controller()
-        feed.response = feed.prices(100.0)
+        self.queue_entries(controller, feed, bad)
         failure = MarketValueError()
-
-        end = int(time.time()) // 60 * 60
-        controller.candle_history.ingest([
-            MinuteCandle(asset, end - 60, 100, 100, 100, 100, 1000, "test")
-            for asset in (ASSET, OTHER_ASSET)
-        ], available_at=time.time())
-        for tick in feed.response.values():
-            bad.on_quote(tick)
-        with patch.object(bad, "_has_entry_signal", return_value=(True, {})):
-            self.assertEqual(bad.tick(), [])  # Both signals queue without filling.
         original_open = bad._open_position
         def open_or_fail(asset, price, signals):
             if asset == OTHER_ASSET:
                 raise failure
             return original_open(asset, price, signals)
-        stamp = time.time() + 0.1  # A later modeled quote, without sleeping.
-        feed.response = {asset: MarketTick(asset, 100, 1000, stamp)
-                         for asset in (ASSET, OTHER_ASSET)}
+        feed.current_timestamp += 0.1  # Later receipt, still inside the fill window.
+        feed.response = feed.prices()
         with patch.object(bad, "_open_position", side_effect=open_or_fail), \
              patch.object(healthy, "tick", wraps=healthy.tick) as healthy_decisions:
             with self.assertRaises(MarketValueError) as raised:
@@ -298,6 +299,25 @@ class MarketFailureIsolationTests(OfflineTestMixin, unittest.IsolatedAsyncioTest
         self.assertEqual(opened[0].data["trade_id"], bad.open_positions[ASSET].trade_id)
         self.assertEqual(healthy.capital, 100.0)
         self.assertEqual(healthy.open_positions, {})
+
+    async def test_later_quote_past_the_minute_expires_both_entries_without_filling(self):
+        # Expiry applies to both the quote timestamp and the controller clock.
+        for now in (CANDLE_END + 59.99, CANDLE_END + 60.09):
+            with self.subTest(now=now):
+                controller, feed, (probe, _) = await self.controller()
+                feed.current_timestamp = CANDLE_END + 59.99
+                feed.response = feed.prices()
+                self.queue_entries(controller, feed, probe)
+                feed.response = {asset: MarketTick(asset, 100, 1000, CANDLE_END + 60.09)
+                                 for asset in (ASSET, OTHER_ASSET)}
+                feed.current_timestamp = now
+                with patch.object(probe, "_open_position", wraps=probe._open_position) as opened:
+                    await controller._tick_all()
+                    opened.assert_not_called()
+                self.assertEqual(probe._pending_intents, {})
+                self.assertEqual(probe.open_positions, {})
+                self.assertEqual(probe.capital, 100.0)
+                self.assertFalse(any(event.event_type == EventType.TRADE_OPENED for event in self.events))
 
     async def test_simulation_timestamp_zero_is_valid_and_does_not_imply_stale_feed(self):
         controller, feed, probes = await self.controller()

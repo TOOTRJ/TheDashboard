@@ -59,6 +59,19 @@ class PaperV6APITests(OfflineTestMixin, unittest.IsolatedAsyncioTestCase):
         app = create_app(self.service if service else None, verify=user)
         return httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="https://paper.invalid")
 
+    async def test_start_window_refusal_is_bound_to_the_request_and_not_an_unknown_write(self):
+        from vonneumann.server.prospective_service import StartWindowRefused
+        async def refused(owner, request):
+            raise StartWindowRefused('hidden fixture diagnostics')
+        self.service.start = refused
+        request = str(uuid4())
+        async with self.client() as client:
+            response = await client.post('/v6/start', json={'request_id': request})
+        self.assertEqual(response.status_code, 409)
+        self.assertEqual(response.json(), {'owner_id':USER_A, 'run_id':self.service.run_id,
+            'version':6, 'dispatched':False, 'reason':'finite_start_window_unavailable', 'request_id':request})
+        self.assertEqual(self.service.calls, [])
+
     async def test_real_start_status_stop_and_history_use_authenticated_owner(self):
         request = str(uuid4())
         async with self.client() as client:

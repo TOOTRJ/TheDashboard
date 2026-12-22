@@ -37,7 +37,7 @@ export type PaperV6Member = { id: string; name: string; generation: number; fast
 export type PaperV6Projection = { reserveCash: string; totalEquity: string | null; asset: string;
   population: number; members: PaperV6Member[]; openPositions: number };
 export type PaperV6Operational = { protocol: 18 | null; canStart: boolean; terminal: boolean;
-  closeReason: string | null; operatorRequired: boolean;
+  closeReason: string | null; operatorRequired: boolean; startWindowBlocked: boolean;
   capacity: { accountedBytes: number; normalLimit: number; reserveBytes: number; remainingBytes: number } | null };
 export type PaperV6Status = { owner: string; run: string; phase: string; sequence: number;
   revision: number | null; generation: number; epoch: number; busy: boolean; requiresReconciliation: boolean;
@@ -96,8 +96,11 @@ function operational(value: unknown): PaperV6Operational | null {
     if (typeof recovery.operator_required !== 'boolean') return unavailable();
     operatorRequired = recovery.operator_required;
   }
+  const startWindowBlocked = row.start_window_blocked === undefined ? false : row.start_window_blocked;
+  if (typeof startWindowBlocked !== 'boolean'
+    || (startWindowBlocked && (row.can_start || row.terminal || row.protocol !== 18))) return unavailable();
   return { protocol: row.protocol as 18 | null, canStart: row.can_start, terminal: row.terminal,
-    closeReason, capacity, operatorRequired };
+    closeReason, capacity, operatorRequired, startWindowBlocked };
 }
 
 export function parsePaperV6Status(value: unknown, owner: string, run?: string): PaperV6Status {
@@ -144,6 +147,11 @@ export function parsePaperV6History(value: unknown, owner: string, run: string, 
   return { run, through, next, hasMore: row.has_more, records };
 }
 
+export class PaperV6StartWindowError extends Error {
+  constructor(readonly owner: string, readonly run: string, readonly request: string) {
+    super('The finite session window does not allow a new Start.');
+  }
+}
 export class PaperV6ClosedError extends Error {
   constructor() { super('The prospective paper worker is closed by configuration.'); }
 }
@@ -174,12 +182,21 @@ async function request(url: string, token: string, args: unknown, signal?: Abort
     for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
     const value = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes));
     if (!response.ok) {
+      if (response.status === 409 && url.endsWith('/v6/start')
+        && response.headers.get('content-type')?.split(';')[0] === 'application/json'
+        && value && Object.keys(value).length === 6 && value.version === 6 && value.dispatched === false
+        && value.reason === 'finite_start_window_unavailable' && value.request_id === object(args).request_id) {
+        throw new PaperV6StartWindowError(identity(value.owner_id), identity(value.run_id), identity(value.request_id));
+      }
       if (response.status === 503 && response.headers.get('content-type')?.split(';')[0] === 'application/json'
         && value && Object.keys(value).length === 1 && value.detail === 'Paper service is closed') throw new PaperV6ClosedError();
       return unavailable();
     }
     return value;
-  } catch (error) { if (error instanceof PaperV6ClosedError) throw error; return unavailable(); }
+  } catch (error) {
+    if (error instanceof PaperV6ClosedError || error instanceof PaperV6StartWindowError) throw error;
+    return unavailable();
+  }
   finally { clearTimeout(timer); signal?.removeEventListener('abort', abort); controller.abort(); }
 }
 

@@ -2,7 +2,7 @@
 
 ## Active production paper plan — November 17, 2026
 
-Updated **December 19, 2026 MST**. This is the authoritative current order; the
+Updated **December 22, 2026 MST**. This is the authoritative current order. The
 November 17 heading retains its existing link anchor. Earlier dated checkpoints
 are historical and do not override this status.
 
@@ -30,8 +30,9 @@ Run `730bbbdb-9af1-4e94-a9cd-d3d5c6b6ebc5` closed with reason `recovery` on
 The original423 entries,2,207 sources,2,178 recipes and retained accounts/holdings
 remain intact. Railway now runs the verified stateless closed maintenance
 deployment `6de5c84c-e346-4fd8-bbc4-9cb766cc166e`, with no collecting service or
-provider/native credentials. Its closed restart passed; recovery of the old
-trading model remains a separate gate. The hourly monitor stopped after
+provider/native credentials. The closed restart passed. The December 22
+retained-copy recovery test also passed. Authenticated native recovery is
+still outstanding. The hourly monitor stopped after
 its first December 2 problem check and is no longer scheduled.
 
 The apparent warmup reset was a new consecutive-minute streak after a 17-minute
@@ -48,28 +49,79 @@ credential expiry are separate. Full forensic replay passed the unchanged shared
 210 pages, 348.462 seconds and 139,788,288 bytes peak host RSS. This verifies original
 correctness on the audit host, not a hosted restart or uninterrupted operation.
 
-**Deployment remains production-only. PR129 is released.** All eight jobs passed
-at reviewed head33bca8c158678335e644625bf73f553ba88d0bfa; normal main merge
-82b34f4db9ab032d3e2243aaf8b378b05683fc17 has the identical tree. Exact Vercel
-production dpl_Gy65mAj4DDne1Xjg1LEEurpSa2pi is READY from that merge with the
-canonical alias and four public boundary checks passing. PR128's earlier
-acceptance remains historical; PR127's guarded migration/owner archive remains
-separate. This release did not deploy the worker or migrate Supabase.
-[PR129 release](RELEASE-PR129-ACCEPTANCE-2026-12-19.md).
+**Deployment remains production-only. PR130 is released.** All eight jobs passed
+at reviewed head54c5cbdfd8e1b8dcda7f6f711067911bbda0625c in run50576934260
+attempt1; normal main merge86e817f8ea1f6758ba8ac8256b624e267347ac4f has the
+identical tested treefdcf880985e38461581870d0b5987ba6d858964d. Exact Vercel
+production dpl_AfRKDuru7cWjrPELC1S4vZRM85Sr is READY from that merge with the
+canonical alias and all four anonymous boundary checks passing. Cooperative
+recovery source is merged; no Railway deployment or Supabase deployment/migration
+occurred. Prior releases and PR127's owner archive retain their historical scope.
+[PR130 acceptance](RELEASE-PR130-ACCEPTANCE-2026-12-19.md). This current-note/release-
+record follow-up is local for the next reviewed commit, not part of PR130's tree.
 
-**Actual-host recovery gate — December19: FAILED.** The separately approved
-replacement attempt was allowed to settle without Console interaction. Its
-independent900-second child deadline terminated the incomplete replay at352/423
-verified entries. The durable eighth parent verdict and all seven bound outputs
-are verified; child208 was killed/reaped and its group is absent. Peak recorded
-whole-cgroup memory470,597,632B and a separate post-trial oom_kill counter0 do not
-qualify complete-recovery memory headroom. The private loopback health maximum
-95.445s and loop-lag maximum71.129s demonstrate long synchronous work. All current
-limits stay unchanged. Source/core cooperative work and scoped resolution are
-now in local implementation/review; the worker stays on closed deployment6de5c84c….
-The first operator-interrupted attempt remains a separate incomplete result.
-[Deadline receipt](supabase/audits/2026-12-19-paper-hosted-recovery-deadline.json) ·
-[Detailed native-host observations](services/vonneumann/research/paper18-hosted-quota-20261216/HOSTED-ATTEMPT02-NEGATIVE-DIAGNOSTIC.md).
+**December 22 · Closed Railway recovery passed.** The [delivery rerun](https://github.com/TOOTRJ/TheDashboard/actions/runs/50953498249/attempts/2)
+completed all eight checks at `5e21ac4`. One approved public upload and one
+trial verified the 143-file `7a824c17` runtime on all 423 originals, eight
+accounts and two retained positions. Child time was 723.009 seconds. The
+recorded cgroup peak left 16.55 MiB below the cap. Preserve existing limits.
+All eight new originals passed the verifier and all 23 prior outputs matched.
+No authority, deployment or Start followed. The approval is spent.
+[Hosted result](services/vonneumann/research/paper-hosted-recovery-20261221/HOSTED-RESULT.md) · [Public receipt](supabase/audits/2026-12-22-paper-bounded-hosted-recovery.json).
+
+**Earlier recovery history through December 21** follows. The current operating
+order resumes at “Immediate dependency order” below. Earlier instructions to
+obtain the December 22 trial approval or run that trial are superseded.
+
+**Actual-host cooperative recovery gate — December20: FAILED.** The user-approved
+public-package upload and sole new trial completed their bounded measurement.
+The independent parent enforced900 seconds; all eight originals total405,150B,
+match remote hashes and retain a negative parent verdict. Child304 was forcibly
+killed/reaped; its process group is absent. The strict local verifier rejects
+`cleanup_forced_kill`. Whole-cgroup peak471,416,832B and OOM-kill counter0 are
+partial/whole-cgroup evidence, not completed-recovery acceptance or a root cause.
+The last visible69-entry/139-event prefix reached the diagnostic byte allowance;
+it does not establish the count at termination. No retry, migration, authority, Start or collecting deployment followed. The
+child emitted no final provider/mutation counters; its fixed adapter uses local
+read-only replay evidence. The old five input
+files and15 output originals remain preserved. Closed6de/142-file50f stays active;
+candidate143-filea40 is staged only. A further hosted trial requires fresh approval.
+[Measured cooperative negative](services/vonneumann/research/paper-cooperative-hosted-quota-20261219/HOSTED-ATTEMPT01-NEGATIVE-2026-12-20.md).
+
+**December 20 offline follow-up.** The new bounded reporter fits all 409 scheduled
+progress frames plus the final reserve, reports interrupted proof and health
+activity, and preserves the last complete frame and high-water count separately.
+The candidate removes seven redundant numeric decodes per journal entry.
+All four 244-entry synthetic comparisons matched every state and head, terminal
+history and identity inventory. Both model reconstructions still run on each
+entry. Native elapsed time fell from 141.99 to 96.79 seconds with detailed
+timing and from 159.85 to 113.49 seconds without it. No hosted qualification,
+production change or new Start follows from these measurements.
+The longer synthetic 423-entry replay passed on arm64 in 399.926 seconds.
+All 423 state and head comparisons matched. It preserved eight positions at
+Stop, eight completed eligible assessments and eight interrupted ineligible
+assessments. The closed production run had two holdings and different originals.
+The separate emulated linux/amd64 quota run ended at its 900-second alarm.
+Entry 80 at 749.905 seconds was the last sample. Final count and memory peak
+are unknown. No local retry or limit increase followed.
+[Offline report and evidence](services/vonneumann/research/paper-recovery-profile-20261220/RESULTS.md).
+
+**December 20 native Linux follow-up.** Candidate `7a824c17` reuses the
+verified prior state only within each reconstruction. Both model passes and
+all exact ledger comparisons remain. The paired 244-entry measurement fell
+from 157.00 to 131.94 seconds under half a CPU, 499,998,720 bytes and zero
+swap. The longer comparison fell from 300.60 to 220.81 seconds. The candidate
+verified all 423 entries with eight positions retained at Stop and a sampled cgroup peak of
+166,490,112 bytes. The two real retained positions, actual service health,
+full source inventory and hosted limits still need verification together.
+This work changes no operating authority. Keep production closed.
+[Native comparison and limits](services/vonneumann/research/paper-native-recovery-20261220/RESULTS.md).
+
+The earlier replacement trial independently failed900 seconds at352/423; its
+eight outputs remain verified. The first operator-interrupted attempt remains a
+separate incomplete result. Neither prior result is overwritten by this trial.
+[Earlier deadline receipt](supabase/audits/2026-12-19-paper-hosted-recovery-deadline.json) ·
+[Earlier native-host observations](services/vonneumann/research/paper18-hosted-quota-20261216/HOSTED-ATTEMPT02-NEGATIVE-DIAGNOSTIC.md).
 
 **Preserved local resource gate — December16: FAILED.**
 The reviewed handoff contains all4808 records/100,010,546 original wire bytes.
@@ -103,10 +155,10 @@ full service recovery, cancellation and hosted acceptance remain unproved.
 | ID | Current status | Remaining evidence |
 | --- | --- | --- |
 | PAPER-01 | Two-EMA mechanism released; actual first replacement verified | Preserve equal capital,460-pair domain, deterministic mutation and lineage. Empirical strategy edge remains PAPER-07. |
-| PAPER-02 | Full audit-host replay accepted; actual-target replacement failed900s at352/423; cooperative repair unshipped | Measure the exact hosted target, repair demonstrated limits, then prove complete quota recovery, transport tails and interruptions. External file-cache coldness is not yet proved. |
+| PAPER-02 | All 423 retained entries passed on Railway with the sealed December 21 package. Eight new receipts and cleanup verified. | Recheck recovery with the release source and a finite native session. Keep the earlier timeouts and interruption as evidence. |
 | PAPER-03 | Independent owner archive released and actual owner accepted after expiry | Larger history/lineage stress, run-selection usability and remaining broader browser acceptance. Core PAPER-03B release is complete. |
 | PAPER-04 | Production release/canary accepted; finite run terminal; closed maintenance baseline accepted | Fresh finite native authority and an explicit operating/continuation plan precede a successor pilot. Replacement provider keys are already preserved; no new portal key setup is currently needed. |
-| PAPER-05 | Exact native Stop/headroom verified; three negative local trials retained; actual closed restart/resources accepted | Replacement actual-host attempt failed900s; all eight originals and cleanup are verified. Full repaired recovery, sustained CPU/RAM/storage/quota/cost and seeded hosted acceptance remain. Keep $20/month pilot ceiling. |
+| PAPER-05 | Closed recovery passed in 723.009 seconds for the child. The whole service had 16.55 MiB of measured memory headroom. | Verify seeded recovery, interruption and sustained CPU, memory, storage, quota and cost on the release runtime. Keep the $20/month pilot ceiling. |
 | PAPER-06 | **First full evaluation/replacement and following generation verified** | Second complete generation, indefinite operation and profitability are separate claims. |
 | PAPER-07 | Strategy and execution research open | Equal-budget random/fixed EMA/cash/passive controls, representative data, realistic all-outcome costs, multiple seeds and untouched holdouts. |
 | PAPER-08 | Native closing released; local source decoder memory repair measured below 500 MB; portable source-only candidate prepared | Review maintained composition of source+kernel/tail/held state and prove native key/receipt/operator lifecycle; hosted continuation remains unshipped. |
@@ -156,55 +208,34 @@ new writer, collecting deployment, migration or Start followed.
 
 **Immediate dependency order for the finite MVP:**
 
-1. **PAPER-02/05 — Repair and requalify recovery (P1, in progress).**
-   The approved attempt02 completed its bounded measurement and failed900s at
-   352/423; preserve that negative, the first interruption and all local evidence.
-   Implement shared synchronous/cooperative proof steps in the existing parser,
-   source history/resolver and independent model/ledger/runtime paths. Yield
-   inside meaningful record/anchor/node work, reuse only the exact scope-bound
-   resolver and retain bounded caches. Keep full independent replay, immutable
-   original snapshots, hidden partial state and a final no-yield ledger/runtime
-   publication. Cancellation and budget exhaustion must settle owned work and
-   preserve pending provider/Stop originals. In particular, live provider-result
-   encoding and the existing pending latch must remain one atomic handoff.
-   Three disjoint implementation lanes plus service integration are implemented
-   locally and have independent source review. Focused parser/provider (45),
-   source/artifact/feed (81) and composed service/transport/budget (32) cases pass.
-   Final economic/runtime (38) and corrected prior service (14) also pass. The local
-   full protocol18 service batch is incomplete at its 180-second parent limit;
-   all 25 cases remain required in canonical CI. The source-bound public bootstrap
-   probe passes once in 42.719 seconds, with a 33.715 ms largest scheduler gap and exact
-   state/history. It covers zero held positions on local arm64; complete hosted CI and
-   actual-target resource acceptance remain open.
-   [Correction and validation scope](PAPER-COOPERATIVE-RECOVERY-2026-12-19.md).
-   Run exact-byte/type/hash/clock/RNG differentials, genuine heartbeat/cancel/Stop,
-   exact budget/refusal and existing model/service regressions, then review a
-   new source-bound resource measurement. No automatic private replay or cap
-   increase follows. Require all423 entries, accounts/held/terminal equality and
-   settled cleanup under0.5CPU/effective499,998,720B/swap0 and unchanged
-   900s/128MiB/4096pages/1024entries. Do not subtract a baseline or claim cold cache.
-   The existing terminal run and closed maintenance deployment are preserved.
-   [Resource investigation](PAPER-WORKER-RESOURCE-TRIAL-2026-12-16.md) ·
-   [Repair scope](services/vonneumann/research/paper18-recovery-quota-20261216/RECOVERY-RESPONSIVENESS-PLAN.md).
-2. **PAPER-FINITE — Qualify the finite session contract (P1; after1 qualifies).**
-   The user chose supervised finite sessions. Use the existing seven-day
-   preparation contract, record its exact absolute native UTC expiry and verify
-   effective role/binding expiry against the database clock before Start. Require
-   a positive remaining window no greater than seven days, with no renewal or
-   automatic extension; do not call it seven days from issuance/Start. The
-   initial18-hour proposal is withdrawn as a requirement: shorter authority
-   would need compatible versioned issuance/validation, but is not necessary for
-   this finite MVP. Recommend supervised Stop after the first verified replacement and following-
-   generation decision, rather than promise an18-hour stop or completed cohort. Retain915 genuine
-   warmup minutes, the60-minute common evaluation, all earlier-closing gates and
-   reserves. Expiry fences admission, not deferred COMMIT termination or an
-   applied Stop during an outage. Test truthful pending/operator-required state,
-   retained holdings and owner archive access after native expiry.
-   [Proposed operating contract and prerequisites](PAPER-FINITE-SESSION-PLAN-2026-12-19.md).
-3. **PAPER-04B — Complete protocol18 hosted acceptance (after1–2).**
-   Implement the dedicated protocol18 entrypoint; older canaries do not qualify
-   it and native getters may allocate/lock a run. Begin with strict TLS/SCRAM
-   metadata and zero native dispatch. Then review finite head0 authority and
+1. **PAPER-02/05 · Closed retained-copy resource test complete.**
+   Preserve the [December 22 result](services/vonneumann/research/paper-hosted-recovery-20261221/HOSTED-RESULT.md),
+   all five reused inputs and 31 outputs. No automatic retry or larger limits.
+   This covers the tested workload and runtime on the maintenance service.
+   A live database restore and ongoing collection still require separate checks.
+2. **PAPER-FINITE · Next, verify a fresh finite session.**
+   The new operator precheck verifies the issued identity, effective deadline,
+   database clock and absence of the run without calling the native dispatcher.
+   Use a new scoped bundle only after authorization. Check before and after the
+   metadata-only transport phase. The first native head request is a separate
+   write. Recheck the authenticated empty head and latest control with a fresh
+   database clock. Require at least 59,580 seconds (16 h 33 min) remaining at
+   the check, including a 60-second alignment margin. The draft worker checks
+   the database clock again before a new unseeded Start. Verify the dashboard
+   refusal and preservation of any earlier unresolved control on the host.
+   Use the seven-day deadline from preparation, with no renewal. A queued
+   operation can be refused after the native run lock. An already admitted
+   Stop can commit after expiry and still be pending. Preserve its ID, the
+   original holdings and owner archive access. Verify these outcomes on host.
+   Supervise through the first verified replacement and one following decision,
+   or stop sooner on a problem.
+   [Finite contract and evidence](PAPER-FINITE-SESSION-PLAN-2026-12-19.md).
+3. **PAPER-04B — Complete protocol 18 hosted acceptance (after 1–2).**
+   The [transport sampler](services/vonneumann/tools/paper_v18_acceptance.py)
+   passed offline tests. Review the isolated launcher and obtain approval for
+   the private handoff. Verify three read-only TLS/SCRAM connections and no
+   allocation. The first native getter can allocate and lock a run, so obtain
+   separate approval for it. Then verify the initial head and
    actual seeded service/held/interruption/owner/expiry/lost-reply behavior.
    Verify the exact targets, source/configuration/CA, declared duration, rollback
    and saved replacement provider credentials before a collecting deployment.
@@ -223,19 +254,18 @@ new writer, collecting deployment, migration or Start followed.
    quota evidence, exact int64 decimal strings/actual receipt time and
    process-local labels, with frontend decoding/rendering. Preserve old fields,
    packets, policies, hashes and clocks. Capture bounded request IDs/failure
-   stages and nullable outcomes in a separately versioned contract. A maintained
-   worker change alters its fingerprint, so finish the frozen resource experiment
-   before composing that runtime release. No provider fault probe/new account is
+   stages and nullable outcomes in a separately versioned contract. Preserve
+   the sealed resource package and qualify the final combined worker separately.
+   No provider fault probe or new account is
    needed for the offline slice.
    [Source/official-doc review](services/vonneumann/research/provider-diagnostics-review-20261216/README.md).
 
-**Release gate:** PR129 is merged and exact production acceptance passes. Its
-five-file CI repair preserves all783 native occurrences/54 repeated IDs and
-1500/2400-second deadlines, with all eight final-head jobs passing. The current
-cooperative working branch is separate and unshipped; its complete composed
-checks, eight-job CI and new source-bound resource proof remain open. Production
-Vercel stays tied to main with previews disabled; the worker has a separate
-reviewed export/release route.
+**Release gate.** PR130 remains the verified main and Vercel baseline.
+[Draft PR131](https://github.com/TOOTRJ/TheDashboard/pull/131) remains unmerged.
+Delivery commit `5e21ac4` passed eight checks across two attempts with 783
+isolated SQL test occurrences. Require fresh checks on any subsequent commit.
+Only main deploys to Vercel. The tested Railway candidate was staged separately.
+The credential-free maintenance service remains active.
 
 **Deferred until after finite paper acceptance — PAPER-08B/08C.** Keep the
 checkpoint/portable-source research and explicit legacy-compatible authority
