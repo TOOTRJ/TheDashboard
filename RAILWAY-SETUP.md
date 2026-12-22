@@ -1,5 +1,15 @@
 # Dashboard-only Railway setup and remaining acceptance
 
+## December 21 closed-worker recovery preparation
+
+The [public delivery and one-trial review](services/vonneumann/research/paper-hosted-recovery-20261221/README.md)
+bind the 143-file runtime, four test and manifest files, three old inventories
+and an exclusive new attempt directory. The offline checks passed. Reverify
+the delivery CI and obtain specific approval for the new upload and one trial.
+Keep the existing worker closed. Require all five prior inputs in place, all
+23 prior outputs unchanged, and the same deployment, source, instance, closed
+mode and limits before proceeding. No new private upload is included.
+
 ## December 20 native Linux comparison
 
 Keep the existing closed maintenance deployment. The local ARM64 candidate

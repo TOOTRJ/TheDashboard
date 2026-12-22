@@ -1,5 +1,18 @@
 # Dashboard configuration and access preflight
 
+## December 21 bounded recovery package
+
+The [offline package](services/vonneumann/research/paper-hosted-recovery-20261221/README.md)
+reproduces the 143-file worker from `ed11af9` and adds four test and manifest
+files. Its delivery and the earlier runtime have separate CI revisions. The
+local review rehashed the three earlier output inventories, including all 23
+original files. No private data or service credentials are packaged.
+The Railway identity and deployment metadata matched the pinned target.
+Fresh in-container checks and explicit approval for the new file and single
+trial remain necessary. Keep the earlier failure and closed maintenance state
+in force. No new deployment, configuration, key or database change is required
+for this preparation.
+
 ## December 20 native Linux measurement
 
 The offline candidate `7a824c17` verified the 244- and 423-entry synthetic

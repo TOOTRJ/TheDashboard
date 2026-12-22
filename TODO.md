@@ -2,7 +2,7 @@
 
 ## Active production paper plan — November 17, 2026
 
-Updated **December 20, 2026 MST**. This is the authoritative current order; the
+Updated **December 21, 2026 MST**. This is the authoritative current order; the
 November 17 heading retains its existing link anchor. Earlier dated checkpoints
 are historical and do not override this status.
 
@@ -58,6 +58,16 @@ recovery source is merged; no Railway deployment or Supabase deployment/migratio
 occurred. Prior releases and PR127's owner archive retain their historical scope.
 [PR130 acceptance](RELEASE-PR130-ACCEPTANCE-2026-12-19.md). This current-note/release-
 record follow-up is local for the next reviewed commit, not part of PR130's tree.
+
+**December 21 recovery delivery prepared offline.** The 143 worker files match
+the reviewed runtime on `ed11af9`. All eight checks for that revision passed.
+The new 147-member public package binds the bounded reporter and all three
+earlier receipt inventories. All 23 local originals match. The local suite
+passed 19 recovery tests and 73 nested delivery tests. The previous hosted
+failure remains in force. Check the separate delivery revision and obtain
+specific approval for its public upload and one closed-worker trial before
+using Railway. No new private transfer, provider keys or Start are needed.
+[Package, limits and acceptance](services/vonneumann/research/paper-hosted-recovery-20261221/README.md).
 
 **Actual-host cooperative recovery gate — December20: FAILED.** The user-approved
 public-package upload and sole new trial completed their bounded measurement.
@@ -141,7 +151,7 @@ full service recovery, cancellation and hosted acceptance remain unproved.
 | ID | Current status | Remaining evidence |
 | --- | --- | --- |
 | PAPER-01 | Two-EMA mechanism released; actual first replacement verified | Preserve equal capital,460-pair domain, deterministic mutation and lineage. Empirical strategy edge remains PAPER-07. |
-| PAPER-02 | Audit-host replay accepted. Both completed hosted measurements timed out. The bounded reporter and native Linux synthetic replay passed offline. | Review the new runtime and CI. Bind the next package and verify interruption handling before requesting fresh hosted approval. Service health and transport tails remain open. |
+| PAPER-02 | Audit-host replay accepted. Both completed hosted measurements timed out. The new package and interruption checks passed offline. | Verify delivery CI and obtain specific approval for one hosted trial. Check all 423 entries, service health, transport tails, resources, final verdict and cleanup. |
 | PAPER-03 | Independent owner archive released and actual owner accepted after expiry | Larger history/lineage stress, run-selection usability and remaining broader browser acceptance. Core PAPER-03B release is complete. |
 | PAPER-04 | Production release/canary accepted; finite run terminal; closed maintenance baseline accepted | Fresh finite native authority and an explicit operating/continuation plan precede a successor pilot. Replacement provider keys are already preserved; no new portal key setup is currently needed. |
 | PAPER-05 | Exact native Stop/headroom verified; three negative local trials retained; actual closed restart/resources accepted | Replacement actual-host attempt failed900s; all eight originals and cleanup are verified. Full repaired recovery, sustained CPU/RAM/storage/quota/cost and seeded hosted acceptance remain. Keep $20/month pilot ceiling. |
@@ -220,10 +230,11 @@ new writer, collecting deployment, migration or Start followed.
    canonical profiling work is complete. The native ARM64 Linux measurements
    now cover both synthetic journals, including held positions. The earlier
    emulated timeout remains incomplete. Interruption and stale-state tests
-   pass locally. Review the measured runtime and exact CI revision, then bind
-   the new reporter, driver, supervisor, verifier, runtime and all 23 prior
-   output receipts. Test that the new package refuses incomplete evidence,
-   wrong source pins and forced cleanup before requesting hosted approval.
+   pass locally. The measured runtime, CI source, reporter, driver, supervisor,
+   verifier and 23 earlier originals are now bound. The new delivery rejects
+   incomplete evidence, stale sources, forced cleanup and an occupied latch.
+   [Review delivery CI and obtain fresh approval](services/vonneumann/research/paper-hosted-recovery-20261221/README.md)
+   before uploading the one public file or performing the next trial.
    Never reuse the old trial latch or permission.
    Preserve the five reused inputs,15 old outputs and eight new outputs. No new
    private upload or key/account setup is currently needed. Candidate143-filea40
