@@ -155,10 +155,10 @@ full service recovery, cancellation and hosted acceptance remain unproved.
 | ID | Current status | Remaining evidence |
 | --- | --- | --- |
 | PAPER-01 | Two-EMA mechanism released; actual first replacement verified | Preserve equal capital,460-pair domain, deterministic mutation and lineage. Empirical strategy edge remains PAPER-07. |
-| PAPER-02 | Audit-host replay accepted. Both completed hosted measurements timed out. The new package and interruption checks passed offline. | Verify delivery CI and obtain specific approval for one hosted trial. Check all 423 entries, service health, transport tails, resources, final verdict and cleanup. |
+| PAPER-02 | All 423 retained entries passed on Railway with the sealed December 21 package. Eight new receipts and cleanup verified. | Recheck recovery with the release source and a finite native session. Keep the earlier timeouts and interruption as evidence. |
 | PAPER-03 | Independent owner archive released and actual owner accepted after expiry | Larger history/lineage stress, run-selection usability and remaining broader browser acceptance. Core PAPER-03B release is complete. |
 | PAPER-04 | Production release/canary accepted; finite run terminal; closed maintenance baseline accepted | Fresh finite native authority and an explicit operating/continuation plan precede a successor pilot. Replacement provider keys are already preserved; no new portal key setup is currently needed. |
-| PAPER-05 | Exact native Stop/headroom verified; three negative local trials retained; actual closed restart/resources accepted | Replacement actual-host attempt failed900s; all eight originals and cleanup are verified. Full repaired recovery, sustained CPU/RAM/storage/quota/cost and seeded hosted acceptance remain. Keep $20/month pilot ceiling. |
+| PAPER-05 | Closed recovery passed in 723.009 seconds for the child. The whole service had 16.55 MiB of measured memory headroom. | Verify seeded recovery, interruption and sustained CPU, memory, storage, quota and cost on the release runtime. Keep the $20/month pilot ceiling. |
 | PAPER-06 | **First full evaluation/replacement and following generation verified** | Second complete generation, indefinite operation and profitability are separate claims. |
 | PAPER-07 | Strategy and execution research open | Equal-budget random/fixed EMA/cash/passive controls, representative data, realistic all-outcome costs, multiple seeds and untouched holdouts. |
 | PAPER-08 | Native closing released; local source decoder memory repair measured below 500 MB; portable source-only candidate prepared | Review maintained composition of source+kernel/tail/held state and prove native key/receipt/operator lifecycle; hosted continuation remains unshipped. |
@@ -220,7 +220,9 @@ new writer, collecting deployment, migration or Start followed.
    metadata-only transport phase. The first native head request is a separate
    write. Recheck the authenticated empty head and latest control with a fresh
    database clock. Require at least 59,580 seconds (16 h 33 min) remaining at
-   the check, including a 60-second alignment margin. Recheck just before Start.
+   the check, including a 60-second alignment margin. The draft worker checks
+   the database clock again before a new unseeded Start. Verify the dashboard
+   refusal and preservation of any earlier unresolved control on the host.
    Use the seven-day deadline from preparation, with no renewal. A queued
    operation can be refused after the native run lock. An already admitted
    Stop can commit after expiry and still be pending. Preserve its ID, the
@@ -228,10 +230,12 @@ new writer, collecting deployment, migration or Start followed.
    Supervise through the first verified replacement and one following decision,
    or stop sooner on a problem.
    [Finite contract and evidence](PAPER-FINITE-SESSION-PLAN-2026-12-19.md).
-3. **PAPER-04B — Complete protocol18 hosted acceptance (after1–2).**
-   Implement the dedicated protocol18 entrypoint; older canaries do not qualify
-   it and native getters may allocate/lock a run. Begin with strict TLS/SCRAM
-   metadata and zero native dispatch. Then review finite head0 authority and
+3. **PAPER-04B — Complete protocol 18 hosted acceptance (after 1–2).**
+   The [transport sampler](services/vonneumann/tools/paper_v18_acceptance.py)
+   passed offline tests. Review the isolated launcher and obtain approval for
+   the private handoff. Verify three read-only TLS/SCRAM connections and no
+   allocation. The first native getter can allocate and lock a run, so obtain
+   separate approval for it. Then verify the initial head and
    actual seeded service/held/interruption/owner/expiry/lost-reply behavior.
    Verify the exact targets, source/configuration/CA, declared duration, rollback
    and saved replacement provider credentials before a collecting deployment.
@@ -250,9 +254,9 @@ new writer, collecting deployment, migration or Start followed.
    quota evidence, exact int64 decimal strings/actual receipt time and
    process-local labels, with frontend decoding/rendering. Preserve old fields,
    packets, policies, hashes and clocks. Capture bounded request IDs/failure
-   stages and nullable outcomes in a separately versioned contract. A maintained
-   worker change alters its fingerprint, so finish the frozen resource experiment
-   before composing that runtime release. No provider fault probe/new account is
+   stages and nullable outcomes in a separately versioned contract. Preserve
+   the sealed resource package and qualify the final combined worker separately.
+   No provider fault probe or new account is
    needed for the offline slice.
    [Source/official-doc review](services/vonneumann/research/provider-diagnostics-review-20261216/README.md).
 

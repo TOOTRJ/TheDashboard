@@ -40,6 +40,10 @@ function harness(options={}) {
   async command(action,request,signal){calls.push({kind:action,request,signal,owner:activeOwner,run:state.run_id});
    if(options.gate)await options.gate.promise;
    if(failures-->0)throw Error('private-transport-error');
+   if(action==='start'&&options.windowRefusal){
+    state.operational={protocol:18,can_start:false,terminal:false,start_window_blocked:true,close_reason:null,capacity:null,recovery:null};
+    throw new protocol.PaperV6StartWindowError(activeOwner,options.wrongRun?other:state.run_id,request);
+   }
    state.phase=action==='start'?(options.warmupLifecycle?'warming_up':'running'):'stopped';state.last_request_id=request;
    if(!options.warmupLifecycle){state.sequence++;state.revision++;}
    return {...state,owner_id:activeOwner};}};
@@ -72,6 +76,21 @@ function harness(options={}) {
   timerCount:()=>timers.size};
 }
 
+test('finite refusal disables new Starts and distinguishes a declined first attempt from uncertainty',async()=>{
+ const h=harness({windowRefusal:true});await h.flush();h.click('Start paper trading');await h.flush();
+ assert.equal(h.disabled('Start paper trading'),true);
+ assert.match(h.text(),/16 hours 33 minutes/);assert.match(h.text(),/declined Start before recording/);
+ assert.doesNotMatch(h.text(),/request retained|acknowledgment is uncertain/);h.dispose();
+});
+test('a refused retry or a cross-run response cannot clear a previously uncertain Start',async()=>{
+ for(const wrongRun of [false,true]){
+  const h=harness({failures:wrongRun?0:1,windowRefusal:true,wrongRun});await h.flush();
+  h.click('Start paper trading');await h.flush();
+  if(!wrongRun){h.click('Retry original start');await h.flush();assert.match(h.text(),/earlier Start is still unconfirmed/);}
+  assert.match(h.text(),/Original start request retained/);
+  assert.equal(h.disabled('Stop and retain holdings'),false);h.dispose();
+ }
+});
 test('actual v6 dashboard starts, observes later generations, then stops the owner run',async()=>{
  const h=harness();await h.flush();h.click('Start paper trading');await h.flush();
  assert.match(h.text(),/Worker: running/);assert.equal(h.disabled('Start paper trading'),true);

@@ -14,6 +14,14 @@ allows protocol 18 acceptance before continuous checkpoint work. It still
 requires a separately issued finite role, metadata-only authentication, an
 explicit first run allocation, hosted recovery and owner checks. Do not
 reuse the expired pilot or count the isolated tests as hosted acceptance.
+
+The subsequent draft changes the journal connector, Start check and API
+response. Its 143-file source hash is
+`d9fed40ef9753a7859cae2535e42ce65176076094da052e01e3e1d6010876ffc`.
+The successful hosted measurement applies to the sealed `7a824c17` candidate.
+Recheck the final release source and its resource use before collection.
+The metadata sampler is an operator tool and stays outside the service image.
+
 The older entries below are historical.
 
 ## December 20 native Linux comparison

@@ -39,6 +39,26 @@ test('v6 uses only authenticated bounded worker routes and exact original contro
  for(const origin of ['http://worker.invalid','https://user:password@worker.invalid','https://worker.invalid/path','https://worker.invalid?secret=x'])
   assert.throws(()=>m.paperV6API('x',origin));
 });
+test('only a matching non-dispatched Start can be classified as a finite window refusal',async()=>{
+ const body={version:6,owner_id:owner,run_id:run,request_id:requestId,dispatched:false,reason:'finite_start_window_unavailable'};
+ let reply=body;
+ const m=module(async()=>json(reply,409)),api=m.paperV6API('synthetic','https://worker.invalid');
+ await assert.rejects(api.command('start',requestId),e=>e instanceof m.PaperV6StartWindowError &&
+  e.owner===owner && e.run===run && e.request===requestId);
+ await assert.rejects(api.command('stop',requestId),e=>!(e instanceof m.PaperV6StartWindowError));
+ for(const change of [{version:5},{request_id:member},{run_id:'invalid'},{dispatched:true},{extra:true},{reason:'unknown'}]){
+  reply={...body,...change};
+  await assert.rejects(api.command('start',requestId),e=>!(e instanceof m.PaperV6StartWindowError));
+ }
+});
+test('a blocked finite window cannot enable Start or pretend to be a terminal Stop',()=>{
+ const m=module(),value=status();
+ value.operational={protocol:18,can_start:false,terminal:false,start_window_blocked:true,close_reason:null,capacity:null,recovery:null};
+ assert.equal(m.parsePaperV6Status(value,owner).operational.startWindowBlocked,true);
+ for(const change of [{can_start:true},{terminal:true},{protocol:null},{start_window_blocked:1}]){
+  assert.throws(()=>m.parsePaperV6Status({...value,operational:{...value.operational,...change}},owner));
+ }
+});
 test('curated v6 status preserves exact balances and validates owner, run, genes and reconciliation',()=>{
  const m=module(),s=m.parsePaperV6Status(status(),owner,run);
  assert.equal(s.projection.totalEquity,'1000.000000000000000001');assert.equal(s.projection.members[0].fast,3);

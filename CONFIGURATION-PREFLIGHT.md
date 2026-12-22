@@ -16,6 +16,18 @@ transport sampling. A success does not verify native login or authorize a
 first head request. No new production credential has been issued in this step.
 See the [finite contract](PAPER-FINITE-SESSION-PLAN-2026-12-19.md) for the order.
 
+The [protocol 18 sampler](services/vonneumann/tools/paper_v18_acceptance.py)
+shares the journal's pinned connection settings. It is excluded from the worker
+export. It checks three sequential, read-only sessions against the current
+backend only, then rolls each one back and closes it. Offline checks covered
+the SQL, identity, redaction, timeout and cleanup paths. An isolated local
+socket failed the required TLS/SCRAM checks and left the run table empty.
+Hosted credentials and connectivity remain unverified. Before a hosted test,
+review the isolated launcher, verify independent scope and CA pins, disable
+dotenv, bound the process lifetime and approve the in-memory credential handoff.
+Retain only the sanitized result. Recheck the binding and absence of the
+run independently even if the sampler fails.
+
 ## December 20 native Linux measurement
 
 The offline candidate `7a824c17` verified the 244- and 423-entry synthetic

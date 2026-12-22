@@ -169,6 +169,18 @@ class ProspectiveClosingSQLTests(unittest.TestCase):
         reader = self.management_reader()
         before = operator._credential_readback(reader, record, finite=True)
         self.assertIs(before['unallocated'], True)
+        # Exercise the exact metadata statement under the restricted test
+        # login. Socket-only PostgreSQL must fail TLS/SCRAM acceptance.
+        from tools.paper_v18_acceptance import METADATA, _validated
+        query = METADATA % (operator._literal(LOGIN), operator._literal(LOGIN), record['role_oid'])
+        observed = json.loads(self.db.scalar("BEGIN READ ONLY; SELECT row_to_json(m) FROM ("
+            + query + ") AS m(a,b,c,d,e,f,g,h,i,j); ROLLBACK;", role=LOGIN))
+        row = tuple(observed[k] for k in 'abcdefghij')
+        self.assertEqual(row[:3], (True, True, True))
+        self.assertIs(row[4], True)
+        self.assertIs(row[5], False)
+        with self.assertRaises(ValueError):
+            _validated(row, before['expires_at_us'])
         self.assertEqual(self.db.scalar('SELECT count(*) FROM vn_paper_v6.runs;'), '0')
         first = operator.finite_window(record, before)
         head = self.rpc('head')

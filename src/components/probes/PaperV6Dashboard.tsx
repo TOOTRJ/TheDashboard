@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { displayUSD } from '@/lib/probes/durable-read-model';
-import { paperV6API, parsePaperV6History, parsePaperV6Status, PaperV6ClosedError,
+import { paperV6API, parsePaperV6History, parsePaperV6Status, PaperV6ClosedError, PaperV6StartWindowError,
   type PaperV6API, type PaperV6History, type PaperV6Status } from '@/lib/probes/paper-v6-api';
 
 type Props = { owner: string; token: string; apiOverride?: PaperV6API; includeHistory?: boolean };
@@ -119,7 +119,8 @@ export function PaperV6DashboardSession({ owner, token, apiOverride, includeHist
 
   async function command(action: 'start' | 'stop') {
     if (!api || !status || active.current !== credentials || operation.current || !verified || !sameTarget) return;
-    if (action === 'start' && terminal) return;
+    if (action === 'start' && (terminal || status.operational?.startWindowBlocked)) return;
+    const retry = intent.current !== null;
     if (intent.current && intent.current.action !== action && !(intent.current.action === 'start' && action === 'stop')) return;
     const interruptedStart = action === 'stop' && intent.current?.action === 'start' ? intent.current : null;
     if (interruptedStart) setEarlierStart(interruptedStart);
@@ -137,8 +138,19 @@ export function PaperV6DashboardSession({ owner, token, apiOverride, includeHist
         after: previous?.after ?? 0 }));
       if (!result.requiresReconciliation && result.phase !== 'pending') { intent.current = null; setIntent(null); }
       setVerifiedFor(credentials); setReadProblem(null); setClosed(false); setRefresh(n => n + 1);
-    } catch {
-      if (active.current === credentials) setProblem('The control acknowledgment is uncertain. Refresh status or retry the retained original request; its identity is preserved.');
+    } catch (error) {
+      if (active.current !== credentials) return;
+      if (action === 'start' && error instanceof PaperV6StartWindowError && error.owner === owner
+        && error.run === original.run && error.request === original.request) {
+        // A refusal on retry says nothing about the earlier submission.
+        if (!retry) { intent.current = null; setIntent(null); }
+        commandEpoch.current += 1;
+        setVerifiedFor(null); setRefresh(n => n + 1);
+        setProblem(retry ? 'The worker declined the retry. The earlier Start is still unconfirmed.'
+          : 'The worker declined Start before recording a control. Check the session window.');
+      } else {
+        setProblem('The control acknowledgment is uncertain. Refresh status or retry the retained original request. Its identity is preserved.');
+      }
     } finally {
       if (operation.current === flight) operation.current = null;
       if (active.current === credentials) setInFlight(null);
@@ -155,9 +167,10 @@ export function PaperV6DashboardSession({ owner, token, apiOverride, includeHist
       <div className="flex flex-wrap gap-3">
         <button className="rounded border px-3 py-2 disabled:opacity-50" disabled={!canStart} onClick={() => void command('start')}>Start paper trading</button>
         <button className="rounded border px-3 py-2 disabled:opacity-50" disabled={!verified || busy || !sameTarget || retainedIntent?.action === 'stop' || (!['recovering', 'warming_up', 'waiting_data', 'running', 'risk_halted', 'failed', 'pending'].includes(status?.phase ?? '') && retainedIntent?.action !== 'start')} onClick={() => void command('stop')}>Stop and retain holdings</button>
-        {retainedIntent && <button className="rounded border px-3 py-2 disabled:opacity-50" disabled={!verified || busy || !sameTarget || (terminal && retainedIntent.action === 'start')} onClick={() => void command(retainedIntent.action)}>Retry original {retainedIntent.action}</button>}
+        {retainedIntent && <button className="rounded border px-3 py-2 disabled:opacity-50" disabled={!verified || busy || !sameTarget || ((terminal || status?.operational?.startWindowBlocked) && retainedIntent.action === 'start')} onClick={() => void command(retainedIntent.action)}>Retry original {retainedIntent.action}</button>}
         <button className="rounded border px-3 py-2" onClick={() => setRefresh(n => n + 1)}>{includeHistory ? 'Refresh status and history' : 'Refresh worker status'}</button>
       </div>
+      {verified && status.operational?.startWindowBlocked && <p role="alert">Start is unavailable. A new warmup requires between 16 hours 33 minutes and 7 days of verified time remaining. Check the session deadline before trying again.</p>}
       {retainedIntent && <p role="status">Original {retainedIntent.action} request retained. Refreshing does not create another request.</p>}
       {earlierStart && <p role="status" className="break-all">Earlier uncertain Start retained as {earlierStart.request}. The independent Stop addresses the same run and does not issue another Start.</p>}
       {!sameTarget && <p role="alert">The worker run changed while a control was unresolved. Inspect the original run before sending another control.</p>}
@@ -180,7 +193,7 @@ export function PaperV6DashboardSession({ owner, token, apiOverride, includeHist
       {status?.operational?.operatorRequired && <p role="alert">An operator must verify the retained original operation before another pilot can be started.</p>}
       {status?.operational?.capacity && <p className="text-sm">Paper data budget used: {(status.operational.capacity.accountedBytes / 1048576).toFixed(2)} MiB. Collection is bounded separately from the space reserved for closing.</p>}
       {status?.phase === 'stopped' && !terminal && (stoppedBeforeSeeding
-        ? <p>Paper trading stopped before candidates were seeded. Retained reference observations remain available.{canStart ? ' Start paper trading again to continue collecting for this run.' : ' Start remains unavailable until the worker state and original controls are verified.'}</p>
+        ? <p>Paper trading stopped before candidates were seeded. Retained reference observations remain available.{canStart ? ' Start paper trading again to continue collecting for this run.' : !status.operational?.startWindowBlocked && ' Start remains unavailable until the worker state and original controls are verified.'}</p>
         : <p>Paper trading is stopped. Cash, open holdings and evaluation history remain retained. Another pilot requires a separately configured run.</p>)}
       {problem && <p role="alert" className="text-red-400">{problem}</p>}
       {readProblem && <p role="alert" className="text-red-400">{readProblem}</p>}

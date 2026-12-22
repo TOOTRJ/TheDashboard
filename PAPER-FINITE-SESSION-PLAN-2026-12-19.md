@@ -19,7 +19,9 @@ is still closed. No new credentials or run were created.
    not save credential status, dispatch a native request or authorize Start.
 3. Independently qualify the hosted connection in three bounded TLS/SCRAM
    metadata samples with read-only transactions. Then verify absence of the
-   run again. The dedicated hosted sampler still needs implementation and review.
+   run again. The [operator sampler](services/vonneumann/tools/paper_v18_acceptance.py)
+   passed simulated driver and isolated SQL checks. Review a separate launcher
+   with an independent deadline and approved in-memory handoff before hosting it.
 4. Separately approve the first native head request. It allocates and locks
    the run. Pass the authenticated journal head and the latest control to
    `finite_empty_head_window`. Require an empty open head, 512 accounted bytes,
@@ -34,6 +36,16 @@ checked window is **59,580 seconds (16 h 33 min)**, consisting of 915 warmup
 minutes, 60 evaluation minutes, 900 seconds for recovery, 120 seconds for
 closing and the 60-second margin. The guard accepts equality and refuses one
 microsecond less, a changed expiry or more than seven days remaining.
+
+An offline reproduction advanced the database clock until one hour remained
+while the dashboard still had a two-day reading. The previous worker recorded
+a Start and requested data. The updated worker rejected it with zero control
+writes and zero feed requests. Status conservatively ages its cached reading.
+For a new unseeded Start, the worker reads the authenticated head again under
+its control lock. The head check and control transaction are separate, so
+native admission and expiry checks remain necessary. A matching refusal only
+resolves the current request. An earlier uncertain Start retains its original
+ID for reconciliation and the independent Stop remains available.
 
 In isolated PostgreSQL 17, expiration during a run lock wait prevented a new
 control. A Stop admitted before expiry could commit afterward with its original

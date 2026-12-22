@@ -19,7 +19,8 @@ with deny_network():
     from vonneumann.core.prospective_runtime import ProspectiveRuntime, RuntimeRefused, RuntimePending, JournalClosing
     from vonneumann.core.prospective_terminal import prepare_rescue, TerminalBundle
     from vonneumann.research.prospective_ga_v3_policy import V3Config
-    from vonneumann.server.prospective_service import ProspectivePaperService, SourceBatch
+    from vonneumann.server.prospective_service import (ProspectivePaperService, SourceBatch,
+        FINITE_START_MIN_US, FINITE_START_MAX_US, StartWindowRefused)
     from vonneumann.server.prospective_source_feed import ProspectiveSourceFeed
     from vonneumann.market import prospective_source_v3 as source
 
@@ -35,6 +36,68 @@ class V18WarmupTests(unittest.IsolatedAsyncioTestCase):
             artifacts=kwargs.pop('artifacts', EmptyArtifacts()), **kwargs)
         self.addAsyncCleanup(service.close)
         return service
+
+    async def test_idle_status_ages_without_journal_reads_and_start_rechecks_database(self):
+        service = self.service()
+        await service.wait_ready()
+        at = service._head_sample_started_ns
+        self.assertTrue((await service.status(OWNER))['operational']['can_start'])
+        with patch.object(self.journal, 'head', side_effect=AssertionError('status dispatched a native call')), \
+                patch('vonneumann.server.prospective_service.time.monotonic_ns', return_value=at + 47 * 3600 * 10**9):
+            status = (await service.status(OWNER))['operational']
+            self.assertEqual(status['credential_seconds_remaining'], 3600)
+            self.assertTrue(status['start_window_blocked'])
+            self.assertFalse(status['can_start'])
+        self.journal.now_us = self.journal.expiry_us - 3600 * 10**6
+        with self.assertRaises(StartWindowRefused):
+            await service.start(OWNER, str(uuid4()))
+        self.assertTrue((await service.status(OWNER))['operational']['start_window_blocked'])
+        self.assertEqual((self.journal.controls, self.feed.calls), ([], 0))
+
+    async def test_expired_unconfirmed_owner_stop_remains_pending_for_an_operator(self):
+        service = self.service()
+        await service.wait_ready()
+        request = str(uuid4())
+        async def lost(request_id, action):
+            self.assertEqual((request_id, action), (request, 'stop'))
+            raise TimeoutError()
+        self.journal.control = lost
+        with self.assertRaises(RuntimePending):
+            await service.stop(OWNER, request)
+        at = service._head_sample_started_ns
+        with patch('vonneumann.server.prospective_service.time.monotonic_ns', return_value=at + 48 * 3600 * 10**9):
+            status = await service.status(OWNER)
+        self.assertEqual(status['phase'], 'pending')
+        self.assertTrue(status['requires_reconciliation'])
+        self.assertTrue(status['operational']['recovery']['operator_required'])
+        self.assertEqual(status['operational']['credential_seconds_remaining'], 0)
+        self.assertFalse(status['operational']['can_start'])
+        self.assertFalse(status['operational']['terminal'])
+        self.assertEqual(self.journal.controls, [])
+
+    async def test_finite_window_exact_db_bounds_and_no_duplicate_on_original_readback(self):
+        self.assertEqual((FINITE_START_MIN_US, FINITE_START_MAX_US), (59_580_000_000, 604_800_000_000))
+        service = self.service()
+        await service.wait_ready()
+        for remaining in (FINITE_START_MIN_US-1, FINITE_START_MAX_US+1):
+            self.journal.expiry_us = self.journal.now_us + remaining
+            with self.assertRaises(StartWindowRefused):
+                await service.start(OWNER, str(uuid4()))
+            self.assertEqual((self.journal.controls, self.feed.calls), ([], 0))
+        self.journal.expiry_us = self.journal.now_us + FINITE_START_MIN_US
+        original = str(uuid4())
+        await service.start(OWNER, original)
+        await asyncio.wait_for(self.feed.entered.wait(), 2)
+        self.journal.now_us += 1
+        self.assertEqual((await service.start(OWNER, original))['last_request_id'], original)
+        with self.assertRaises(StartWindowRefused):
+            await service.start(OWNER, str(uuid4()))
+        self.assertEqual(len(self.journal.controls), 1)
+        await service.stop(OWNER, str(uuid4()))
+        self.feed.release.set()
+        await service._task
+        self.assertEqual([c['action'] for c in self.journal.controls], ['start','stop'])
+        self.assertFalse((await service.status(OWNER))['operational']['can_start'])
 
     async def test_normal_preseed_stop_resumes_but_capacity_head0_stop_is_permanent(self):
         service = self.service()
