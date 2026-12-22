@@ -575,10 +575,17 @@ def verify_credentials(client, record=None, *, closed=False, allow_expired=False
         return _verify_credentials_locked(client, current, closed=closed, allow_expired=allow_expired)
 
 
-def _verify_credentials_locked(client, record, *, closed=False, allow_expired=False):
+def _credential_readback(client, record, *, closed=False, allow_expired=False, finite=False):
     owner = _record_owner(record)
     client.verify()
-    row = _one(client, "SELECT r.oid AS role_oid, b.owner_id=$2::uuid AND b.run_id=$3::uuid AS binding_exact, "
+    # One management snapshot. Even the native 'head' operation inserts and
+    # locks a run, so the pre-allocation check must never dispatch an RPC.
+    extra = (
+        "ceil(extract(epoch FROM clock_timestamp())*1000000)::bigint AS db_now_us, "
+        "floor(extract(epoch FROM least(b.expires_at,r.rolvaliduntil))*1000000)::bigint AS expires_at_us, "
+        "NOT EXISTS(SELECT 1 FROM vn_paper_v6.runs x WHERE x.owner_id=$2::uuid AND x.run_id=$3::uuid) AS unallocated, "
+    ) if finite else ""
+    row = _one(client, "SELECT " + extra + "r.oid::bigint AS role_oid, b.owner_id=$2::uuid AND b.run_id=$3::uuid AS binding_exact, "
         "NOT(r.rolsuper OR r.rolcreatedb OR r.rolcreaterole OR r.rolinherit OR r.rolreplication OR r.rolbypassrls) AND r.rolconnlimit=2 AS restricted, "
         "r.rolcanlogin AS can_login, r.rolvaliduntil=$4::timestamptz AS role_deadline, "
         "b.expires_at=$4::timestamptz AS binding_deadline, b.expires_at>clock_timestamp() AS binding_active, "
@@ -588,6 +595,7 @@ def _verify_credentials_locked(client, record, *, closed=False, allow_expired=Fa
         "FROM pg_roles r JOIN vn_paper_v6.bindings b ON b.login=r.rolname WHERE r.rolname=$1",
         (record['db_login'], owner, record['run_id'], record['valid_until']))
     _require(all(row.get(key) is True for key in ('binding_exact', 'restricted', 'role_deadline', 'no_memberships', 'direct_rpc', 'no_table_access')))
+    _require(type(row.get('role_oid')) is int and row['role_oid'] > 0, 'invalid_role_identity')
     if 'role_oid' in record:
         _require(row['role_oid'] == record['role_oid'], 'original_login_identity_changed')
     if closed:
@@ -595,11 +603,93 @@ def _verify_credentials_locked(client, record, *, closed=False, allow_expired=Fa
     else:
         _require(row['can_login'] is True and row['binding_deadline'] is True
             and (allow_expired or row['binding_active'] is True))
+    return row
+
+
+def _verify_credentials_locked(client, record, *, closed=False, allow_expired=False):
+    row = _credential_readback(client, record, closed=closed, allow_expired=allow_expired)
     record['role_oid'] = row['role_oid']
     record['state'] = 'closed_verified' if closed else 'issued_verified'
     _save_credential_status_locked(record)
-    return {'state': record['state'], 'owner_id': owner, 'run_id': record['run_id'],
+    return {'state': record['state'], 'owner_id': _record_owner(record), 'run_id': record['run_id'],
         'valid_until': record['valid_until'], 'credential_output': False}
+
+
+FINITE_ALIGNMENT_SECONDS = 60
+FINITE_RESERVE_SECONDS = 900 + 120
+FINITE_MINIMUM_US = ((915 + 60) * 60 + FINITE_RESERVE_SECONDS + FINITE_ALIGNMENT_SECONDS) * 1_000_000
+FINITE_MAXIMUM_US = 7 * 86400 * 1_000_000
+FINITE_RPC_SHA256 = '68b4e05da3ca906562687318578978d167af8c7ba24df6dff1f9c80156e9d60a'
+
+
+def finite_window(record, observation):
+    """Compare the original UTC deadline with a trusted DB sample, never a browser clock."""
+    prepared, expiry = (datetime.fromisoformat(record[key]) for key in ('prepared_at', 'valid_until'))
+    _require(prepared.utcoffset() == expiry.utcoffset() == timedelta(0)
+        and expiry - prepared == timedelta(days=7), 'finite_original_deadline_required')
+    # Avoid float timestamps at the one-microsecond admission boundary.
+    expected = (expiry - datetime(1970, 1, 1, tzinfo=timezone.utc)) // timedelta(microseconds=1)
+    now, effective = observation.get('db_now_us'), observation.get('expires_at_us')
+    _require(type(now) is type(effective) is int and 0 < now < effective == expected,
+        'finite_database_clock_or_deadline_mismatch')
+    remaining = effective - now
+    _require(FINITE_MINIMUM_US <= remaining <= FINITE_MAXIMUM_US, 'finite_remaining_window_refused')
+    return {'observed_at_us': now, 'expires_at_us': effective, 'remaining_us': remaining,
+        'minimum_us': FINITE_MINIMUM_US, 'alignment_seconds': FINITE_ALIGNMENT_SECONDS,
+        'recovery_and_closing_seconds': FINITE_RESERVE_SECONDS, 'start_authorized': False}
+
+
+def verify_finite_unallocated(client, *, owner_id, run_id):
+    """Verify an issued, unrenewed original before and after transport sampling.
+
+    Does not issue credentials, persist status or execute any native operation.
+    A later native head must be checked again with its own database timestamp.
+    """
+    _require(SELECTED_BUNDLE is not None and type(owner_id) is str and type(run_id) is str
+        and str(UUID(owner_id)) == owner_id and str(UUID(run_id)) == run_id,
+        'explicit_finite_scope_required')
+    with _credential_guard():
+        for marker in ('renewals', 'credential-status-after-renewal.json'):
+            path = CREDENTIAL_STATE.parent / marker
+            _require(not path.exists() and not path.is_symlink(), 'finite_original_only')
+        record = _initial_credentials()
+        _require((record.get('owner_id'), record.get('run_id')) == (owner_id, run_id)
+            and record.get('state') == 'issued_verified'
+            and record.get('owner_selection') == 'explicit-confirmed-app-account-v1'
+            and type(record.get('role_oid')) is int and record['role_oid'] > 0
+            and 'renewal_operation_id' not in record and 'initial_valid_until' not in record,
+            'finite_original_scope_or_state_refused')
+        closing = verify_closing(client)
+        _require(type(closing.get('protocol')) is int and closing['protocol'] == 18
+            and closing.get('rpc_body_sha256') == FINITE_RPC_SHA256,
+            'finite_protocol_mismatch')
+        verify_owner(client, owner_id, record['owner_email'])
+        row = _credential_readback(client, record, finite=True)
+        _require(row.get('unallocated') is True, 'finite_run_already_allocated')
+        return {'scope': 'management_preallocation_only', 'run_absent': True, 'native_rpc_calls': 0,
+            'native_authentication_verified': False, **finite_window(record, row)}
+
+
+def finite_empty_head_window(record, head, *, latest_control):
+    """Stage B policy on a separately authenticated journal head and control.
+
+    The caller must obtain both through the native journal in the same new
+    scope. This pure check neither dispatches them nor proves their origin.
+    """
+    _require(type(head) is dict and latest_control is None and 'closed' not in head
+        and record.get('state') == 'issued_verified' and 'renewal_operation_id' not in record
+        and 'initial_valid_until' not in record
+        and (head.get('owner_id'), head.get('run_id')) == (record['owner_id'], record['run_id'])
+        and head.get('rpc_body_sha256') == FINITE_RPC_SHA256
+        and head.get('phase') == 'open' and head.get('rescue_ready') is False,
+        'finite_head_scope_or_control_refused')
+    for key, value in (('protocol', 18), ('sequence', 0), ('bytes', 512), ('accounted_bytes', 512),
+                       ('normal_limit', 1070596096), ('reserve_bytes', 3145728)):
+        _require(type(head.get(key)) is int and head[key] == value, 'finite_head_counters_refused')
+    for key in ('sha256', 'request_id', 'reason', 'closing_reason', 'frozen_sequence', 'frozen_sha256',
+                'bundle_wire', 'bundle_sha256', 'rescue_sha256', 'rescue_for_sequence', 'rescue_for_sha256'):
+        _require(key in head and head[key] is None, 'finite_head_not_empty')
+    return {'scope': 'empty_head_policy_only', **finite_window(record, head)}
 
 
 def issue_credentials(client):
@@ -669,22 +759,29 @@ def _rollback_locked(client):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument('action', choices=('prepare', 'plan', 'apply-schema', 'verify',
         'prepare-hardening', 'plan-hardening', 'apply-hardening', 'verify-hardening',
         'prepare-closing', 'plan-closing', 'apply-closing', 'verify-closing',
-        'prepare-credentials', 'issue-credentials', 'verify-credentials', 'rollback',
+        'prepare-credentials', 'issue-credentials', 'verify-credentials', 'verify-finite-unallocated', 'rollback',
         'prepare-renewal', 'apply-renewal', 'reconcile-renewal'))
     parser.add_argument('--bundle')
     parser.add_argument('--owner-id')
+    parser.add_argument('--run-id')
     parser.add_argument('--owner-email')
     parser.add_argument('--new-valid-until')
     parser.add_argument('--renewal-id')
     args = parser.parse_args(argv); action = args.action
     credential_actions = {'prepare-credentials', 'issue-credentials', 'verify-credentials', 'rollback', 'prepare-renewal', 'apply-renewal', 'reconcile-renewal'}
-    _require(args.bundle is None or action in credential_actions, 'bundle_only_for_credential_actions')
-    _require((args.owner_id is None and args.owner_email is None) or action == 'prepare-credentials',
-        'owner_input_only_for_new_preparation')
+    if action == 'verify-finite-unallocated':
+        _require(args.bundle and args.owner_id and args.run_id and args.owner_email is None,
+            'explicit_finite_scope_required')
+        select_bundle(args.bundle)
+    else:
+        _require(args.run_id is None, 'run_input_only_for_finite_verification')
+        _require(args.bundle is None or action in credential_actions, 'bundle_only_for_credential_actions')
+        _require((args.owner_id is None and args.owner_email is None) or action == 'prepare-credentials',
+            'owner_input_only_for_new_preparation')
     _require(args.new_valid_until is None or action == 'prepare-renewal')
     _require(args.renewal_id is None or action in ('apply-renewal', 'reconcile-renewal'))
     if action in credential_actions: select_bundle(args.bundle)
@@ -725,6 +822,8 @@ def main(argv=None):
                 if action == 'prepare-renewal': result = store._prepare(client, args.new_valid_until)
                 elif action == 'apply-renewal': result = store._apply(client, args.renewal_id)
                 else: result = store._reconcile(client, args.renewal_id)
+        elif action == 'verify-finite-unallocated':
+            result = verify_finite_unallocated(client, owner_id=args.owner_id, run_id=args.run_id)
         elif action == 'issue-credentials': result = issue_credentials(client)
         elif action == 'verify-credentials':
             record = _credentials()

@@ -2,7 +2,7 @@
 
 ## Active production paper plan — November 17, 2026
 
-Updated **December 21, 2026 MST**. This is the authoritative current order; the
+Updated **December 22, 2026 MST**. This is the authoritative current order. The
 November 17 heading retains its existing link anchor. Earlier dated checkpoints
 are historical and do not override this status.
 
@@ -30,8 +30,9 @@ Run `730bbbdb-9af1-4e94-a9cd-d3d5c6b6ebc5` closed with reason `recovery` on
 The original423 entries,2,207 sources,2,178 recipes and retained accounts/holdings
 remain intact. Railway now runs the verified stateless closed maintenance
 deployment `6de5c84c-e346-4fd8-bbc4-9cb766cc166e`, with no collecting service or
-provider/native credentials. Its closed restart passed; recovery of the old
-trading model remains a separate gate. The hourly monitor stopped after
+provider/native credentials. The closed restart passed. The December 22
+retained-copy recovery test also passed. Authenticated native recovery is
+still outstanding. The hourly monitor stopped after
 its first December 2 problem check and is no longer scheduled.
 
 The apparent warmup reset was a new consecutive-minute streak after a 17-minute
@@ -59,15 +60,18 @@ occurred. Prior releases and PR127's owner archive retain their historical scope
 [PR130 acceptance](RELEASE-PR130-ACCEPTANCE-2026-12-19.md). This current-note/release-
 record follow-up is local for the next reviewed commit, not part of PR130's tree.
 
-**December 21 recovery delivery prepared offline.** The 143 worker files match
-the reviewed runtime on `ed11af9`. All eight checks for that revision passed.
-The new 147-member public package binds the bounded reporter and all three
-earlier receipt inventories. All 23 local originals match. The local suite
-passed 19 recovery tests and 73 nested delivery tests. The previous hosted
-failure remains in force. Check the separate delivery revision and obtain
-specific approval for its public upload and one closed-worker trial before
-using Railway. No new private transfer, provider keys or Start are needed.
-[Package, limits and acceptance](services/vonneumann/research/paper-hosted-recovery-20261221/README.md).
+**December 22 · Closed Railway recovery passed.** The [delivery rerun](https://github.com/TOOTRJ/TheDashboard/actions/runs/50953498249/attempts/2)
+completed all eight checks at `5e21ac4`. One approved public upload and one
+trial verified the 143-file `7a824c17` runtime on all 423 originals, eight
+accounts and two retained positions. Child time was 723.009 seconds. The
+recorded cgroup peak left 16.55 MiB below the cap. Preserve existing limits.
+All eight new originals passed the verifier and all 23 prior outputs matched.
+No authority, deployment or Start followed. The approval is spent.
+[Hosted result](services/vonneumann/research/paper-hosted-recovery-20261221/HOSTED-RESULT.md) · [Public receipt](supabase/audits/2026-12-22-paper-bounded-hosted-recovery.json).
+
+**Earlier recovery history through December 21** follows. The current operating
+order resumes at “Immediate dependency order” below. Earlier instructions to
+obtain the December 22 trial approval or run that trial are superseded.
 
 **Actual-host cooperative recovery gate — December20: FAILED.** The user-approved
 public-package upload and sole new trial completed their bounded measurement.
@@ -204,65 +208,26 @@ new writer, collecting deployment, migration or Start followed.
 
 **Immediate dependency order for the finite MVP:**
 
-1. **PAPER-02/05 — Review the offline repair and qualify recovery (P1).**
-   The approved attempt02 completed its bounded measurement and failed900s at
-   352/423; preserve that negative, the first interruption and all local evidence.
-   PR130 merges shared synchronous/cooperative parser, source history/resolver
-   and independent model/ledger/runtime proof steps. Meaningful inner-work
-   checkpoints, the exact scope-bound resolver, bounded caches, full independent
-   replay, immutable originals, hidden partial state and atomic publication stay
-   required. Cancellation/budget checks preserve pending provider/Stop originals;
-   live provider-result encoding and its pending latch remain one atomic handoff.
-   Independent source review and all eight exact-head CI jobs pass. Focused local parser/provider (45),
-   source/artifact/feed (81) and composed service/transport/budget (32) cases pass.
-   Final economic/runtime (38) and corrected prior service (14) also pass. The prior
-   local full protocol18 batch remains incomplete at180s; canonical CI completes
-   its full25 cases without dropping scenarios. Sixteen sharding guards, five
-   lineage guards and one owned native33-original/32-control/13-pin/60-readback
-   case also pass. The source-bound public bootstrap
-   probe passes once in 42.719 seconds, with a 33.715 ms largest scheduler gap and exact
-   state/history. It covers zero held positions on local arm64; actual-target
-   resource acceptance remains open. Final helper pins and36 tiny guards pass.
-   The specifically approved public upload/seal and sole target trial now ran.
-   Its parent enforced900 seconds, retained all eight originals and settled owned
-   cleanup. The strict verifier rejects forced kill; diagnostic byte suppression
-   prevents treating69 as its final replay count. The offline diagnostics and
-   canonical profiling work is complete. The native ARM64 Linux measurements
-   now cover both synthetic journals, including held positions. The earlier
-   emulated timeout remains incomplete. Interruption and stale-state tests
-   pass locally. The measured runtime, CI source, reporter, driver, supervisor,
-   verifier and 23 earlier originals are now bound. The new delivery rejects
-   incomplete evidence, stale sources, forced cleanup and an occupied latch.
-   [Review delivery CI and obtain fresh approval](services/vonneumann/research/paper-hosted-recovery-20261221/README.md)
-   before uploading the one public file or performing the next trial.
-   Never reuse the old trial latch or permission.
-   Preserve the five reused inputs,15 old outputs and eight new outputs. No new
-   private upload or key/account setup is currently needed. Candidate143-filea40
-   is staged only; closed6de/142-file50f remains unchanged.
-   [Correction and validation scope](PAPER-COOPERATIVE-RECOVERY-2026-12-19.md).
-   Review the new source-bound resource measurement; no automatic private replay
-   or cap increase follows. Require all423 entries, accounts/held/terminal equality,
-   a good durable eighth parent verdict, strict local verification and
-   settled cleanup under0.5CPU/effective499,998,720B/swap0 and unchanged
-   900s/128MiB/4096pages/1024entries. Do not subtract a baseline or claim cold cache.
-   The existing terminal run and closed maintenance deployment are preserved.
-   [Resource investigation](PAPER-WORKER-RESOURCE-TRIAL-2026-12-16.md) ·
-   [Repair scope](services/vonneumann/research/paper18-recovery-quota-20261216/RECOVERY-RESPONSIVENESS-PLAN.md).
-2. **PAPER-FINITE — Qualify the finite session contract (P1; after1 qualifies).**
-   The user chose supervised finite sessions. Use the existing seven-day
-   preparation contract, record its exact absolute native UTC expiry and verify
-   effective role/binding expiry against the database clock before Start. Require
-   a positive remaining window no greater than seven days, with no renewal or
-   automatic extension; do not call it seven days from issuance/Start. The
-   initial18-hour proposal is withdrawn as a requirement: shorter authority
-   would need compatible versioned issuance/validation, but is not necessary for
-   this finite MVP. Recommend supervised Stop after the first verified replacement and following-
-   generation decision, rather than promise an18-hour stop or completed cohort. Retain915 genuine
-   warmup minutes, the60-minute common evaluation, all earlier-closing gates and
-   reserves. Expiry fences admission, not deferred COMMIT termination or an
-   applied Stop during an outage. Test truthful pending/operator-required state,
-   retained holdings and owner archive access after native expiry.
-   [Proposed operating contract and prerequisites](PAPER-FINITE-SESSION-PLAN-2026-12-19.md).
+1. **PAPER-02/05 · Closed retained-copy resource test complete.**
+   Preserve the [December 22 result](services/vonneumann/research/paper-hosted-recovery-20261221/HOSTED-RESULT.md),
+   all five reused inputs and 31 outputs. No automatic retry or larger limits.
+   This covers the tested workload and runtime on the maintenance service.
+   A live database restore and ongoing collection still require separate checks.
+2. **PAPER-FINITE · Next, verify a fresh finite session.**
+   The new operator precheck verifies the issued identity, effective deadline,
+   database clock and absence of the run without calling the native dispatcher.
+   Use a new scoped bundle only after authorization. Check before and after the
+   metadata-only transport phase. The first native head request is a separate
+   write. Recheck the authenticated empty head and latest control with a fresh
+   database clock. Require at least 59,580 seconds (16 h 33 min) remaining at
+   the check, including a 60-second alignment margin. Recheck just before Start.
+   Use the seven-day deadline from preparation, with no renewal. A queued
+   operation can be refused after the native run lock. An already admitted
+   Stop can commit after expiry and still be pending. Preserve its ID, the
+   original holdings and owner archive access. Verify these outcomes on host.
+   Supervise through the first verified replacement and one following decision,
+   or stop sooner on a problem.
+   [Finite contract and evidence](PAPER-FINITE-SESSION-PLAN-2026-12-19.md).
 3. **PAPER-04B — Complete protocol18 hosted acceptance (after1–2).**
    Implement the dedicated protocol18 entrypoint; older canaries do not qualify
    it and native getters may allocate/lock a run. Begin with strict TLS/SCRAM
@@ -291,17 +256,12 @@ new writer, collecting deployment, migration or Start followed.
    needed for the offline slice.
    [Source/official-doc review](services/vonneumann/research/provider-diagnostics-review-20261216/README.md).
 
-**Release gate:** PR130 is merged normally at86e817f8… with the identical tested
-tree and all eight reviewed-head jobs passing; exact Vercel production acceptance
-passes. The cooperative worker candidate was staged for the approved trial, whose
-source-bound resource proof failed900 seconds. It is not the active worker. No worker or database deployment
-accompanied the web release. Production Vercel stays tied to main with previews
-disabled; worker delivery retains its separate reviewed export/release route.
-Draft PR131's prior run 50703122110 timed out on SQL 1. Run 50710435621
-passed that job but SQL 2 timed out and SQL 4 lost a Docker setup. All six
-affected provider-controller tests passed locally. The next split preserves
-all 783 SQL occurrences across four jobs and the same child deadlines.
-Require all eight checks at the new revision before any merge.
+**Release gate.** PR130 remains the verified main and Vercel baseline.
+[Draft PR131](https://github.com/TOOTRJ/TheDashboard/pull/131) remains unmerged.
+Delivery commit `5e21ac4` passed eight checks across two attempts with 783
+isolated SQL test occurrences. Require fresh checks on any subsequent commit.
+Only main deploys to Vercel. The tested Railway candidate was staged separately.
+The credential-free maintenance service remains active.
 
 **Deferred until after finite paper acceptance — PAPER-08B/08C.** Keep the
 checkpoint/portable-source research and explicit legacy-compatible authority

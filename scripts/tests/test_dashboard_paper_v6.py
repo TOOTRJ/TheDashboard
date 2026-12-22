@@ -1,12 +1,13 @@
 """Original operation retention and bounded exact-target production installer."""
 import base64
+from datetime import datetime, timedelta, timezone
 import importlib.util
 import json
 from pathlib import Path
 import stat
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -264,6 +265,131 @@ class PaperOperatorTests(unittest.TestCase):
             confirm.assert_called_once_with(unittest.mock.ANY, record['owner_id'], record['owner_email'])
             mutation.assert_not_called()
         self.assertEqual(operator.CREDENTIAL_STATE.read_bytes(), before)
+
+    def finite_fixture(self):
+        operator.select_bundle('synthetic-finite')
+        with patch.object(operator, 'verify_schema', return_value={'sha256': operator.BASE_SHA256}), patch.object(operator, 'verify_owner'):
+            record = operator.prepare_credentials(object(), owner_id=str(uuid4()), owner_email='finite@example.test')
+        record.update(role_oid=10203, state='issued_verified')
+        operator._write(operator.CREDENTIAL_STATE, record, replace=True)
+        expiry = datetime.fromisoformat(record['valid_until'])
+        end = (expiry - datetime(1970, 1, 1, tzinfo=timezone.utc)) // timedelta(microseconds=1)
+        row = dict(role_oid=10203, binding_exact=True, restricted=True, role_deadline=True, no_memberships=True,
+                   direct_rpc=True, no_table_access=True, binding_deadline=True, can_login=True, binding_active=True,
+                   unallocated=True, db_now_us=end-60000000000, expires_at_us=end)
+        return record, row
+
+    def test_finite_optional_readback_is_read_only_scoped_and_redacted(self):
+        record, row = self.finite_fixture()
+        client = Mock()
+        client.query.return_value = [row]
+        before = operator.CREDENTIAL_STATE.read_bytes()
+        closing = {'protocol': 18, 'rpc_body_sha256': operator.FINITE_RPC_SHA256}
+        with patch.object(operator, 'verify_closing', return_value=closing), patch.object(operator, 'verify_owner') as owner:
+            result = operator.verify_finite_unallocated(client, owner_id=record['owner_id'], run_id=record['run_id'])
+        owner.assert_called_once_with(client, record['owner_id'], record['owner_email'])
+        client.verify.assert_called_once_with()
+        client.query.assert_called_once()
+        sql, params = client.query.call_args.args
+        self.assertEqual(client.query.call_args.kwargs, {'read_only': True})
+        self.assertEqual(params, (record['db_login'], record['owner_id'], record['run_id'], record['valid_until']))
+        self.assertTrue(sql.startswith('SELECT '))
+        self.assertNotIn('SELECT vn_paper_v6.rpc(', sql)
+        self.assertIn('NOT EXISTS(SELECT 1 FROM vn_paper_v6.runs', sql)
+        self.assertEqual(operator.CREDENTIAL_STATE.read_bytes(), before)
+        for key in ('owner_id', 'owner_email', 'run_id', 'db_login', 'db_password', 'scram_verifier'):
+            self.assertNotIn(record[key], json.dumps(result))
+        self.assertIs(result['native_authentication_verified'], False)
+        self.assertIs(result['start_authorized'], False)
+        self.assertEqual(result['native_rpc_calls'], 0)
+
+    def test_finite_readback_rejects_original_drift_renewal_and_unresolved_issue(self):
+        record, row = self.finite_fixture()
+        scope = dict(owner_id=record['owner_id'], run_id=record['run_id'])
+        client = Mock()
+        client.query.return_value = [row]
+        with patch.object(operator, 'verify_closing') as schema:
+            for key in scope:
+                with self.subTest(key=key), self.assertRaises(operator.Refused):
+                    operator.verify_finite_unallocated(client, **{**scope, key:str(uuid4())})
+            for changes in ({'state':'submitted_or_uncertain'}, {'role_oid':True},
+                            {'renewal_operation_id':str(uuid4())}, {'state':'closed_verified'}):
+                operator._write(operator.CREDENTIAL_STATE, {**record, **changes}, replace=True)
+                with self.subTest(changes=changes), self.assertRaises(operator.Refused):
+                    operator.verify_finite_unallocated(client, **scope)
+            operator._write(operator.CREDENTIAL_STATE, record, replace=True)
+            (operator.CREDENTIAL_STATE.parent/'renewals').mkdir()
+            with self.assertRaises(operator.Refused):
+                operator.verify_finite_unallocated(client, **scope)
+            schema.assert_not_called()
+        client.query.assert_not_called()
+
+    def test_finite_readback_refuses_existing_run_and_changed_role_or_deadlines(self):
+        record, row = self.finite_fixture()
+        client = Mock()
+        scope = dict(owner_id=record['owner_id'], run_id=record['run_id'])
+        with patch.object(operator, 'verify_closing') as schema, patch.object(operator, 'verify_owner'):
+            schema.return_value = {'protocol':18, 'rpc_body_sha256':'0'*64}
+            with self.assertRaises(operator.Refused):
+                operator.verify_finite_unallocated(client, **scope)
+            client.query.assert_not_called()
+            schema.return_value['rpc_body_sha256'] = operator.FINITE_RPC_SHA256
+            for changes in ({'unallocated':False}, {'unallocated':1}, {'binding_deadline':False},
+                            {'role_deadline':False}, {'role_oid':10204}, {'binding_exact':False},
+                            {'no_table_access':False}, {'binding_active':False}, {'can_login':False}):
+                client.query.return_value = [{**row, **changes}]
+                with self.subTest(changes=changes), self.assertRaises(operator.Refused):
+                    operator.verify_finite_unallocated(client, **scope)
+
+    def test_finite_exact_microsecond_bounds_and_utc_original(self):
+        record, row = self.finite_fixture()
+        end = row['expires_at_us']
+        for seconds in (59580, 604800):
+            result = operator.finite_window(record, dict(row, db_now_us=end-seconds*1000000))
+            self.assertEqual(result['remaining_us'], seconds*1000000)
+            self.assertEqual(result['minimum_us'], 59580000000)
+        for bad in (end-59580000000+1, end-604800000000-1, end, end+1, True, float(end), None):
+            with self.subTest(bad=bad), self.assertRaises(operator.Refused):
+                operator.finite_window(record, dict(row, db_now_us=bad))
+        for bad in (end-1, end+1, float(end), True):
+            with self.subTest(bad=bad), self.assertRaises(operator.Refused):
+                operator.finite_window(record, dict(row, expires_at_us=bad))
+        for bad in (record['valid_until'].replace('+00:00',''), record['prepared_at']):
+            with self.assertRaises(operator.Refused):
+                operator.finite_window(dict(record, valid_until=bad), row)
+
+    def test_finite_native_policy_rechecks_scope_fresh_clock_and_empty_controls(self):
+        record, row = self.finite_fixture()
+        head = dict(owner_id=record['owner_id'], run_id=record['run_id'], protocol=18,
+                    rpc_body_sha256=operator.FINITE_RPC_SHA256, phase='open', rescue_ready=False,
+                    bytes=512, accounted_bytes=512, normal_limit=1070596096, reserve_bytes=3145728,
+                    sequence=0, expires_at_us=row['expires_at_us'], db_now_us=row['db_now_us'],
+                    sha256=None, request_id=None, reason=None, closing_reason=None, frozen_sequence=None,
+                    frozen_sha256=None, bundle_wire=None, bundle_sha256=None, rescue_sha256=None,
+                    rescue_for_sequence=None, rescue_for_sha256=None)
+        check = operator.finite_empty_head_window
+        self.assertFalse(check(record, head, latest_control=None)['start_authorized'])
+        for control in (False, {}, {'action':'start'}, {'action':'stop'}):
+            with self.subTest(control=control), self.assertRaises(operator.Refused):
+                check(record, head, latest_control=control)
+        for key in head:
+            with self.subTest(missing=key), self.assertRaises(operator.Refused):
+                check(record, {k:v for k,v in head.items() if k != key}, latest_control=None)
+        for change in ({'closed':True}, {'phase':'closing'}, {'run_id':str(uuid4())}, {'owner_id':str(uuid4())},
+                       {'sequence':False}, {'bytes':512.0}, {'rescue_ready':0}, {'accounted_bytes':1024},
+                       {'reserve_bytes':0}, {'rpc_body_sha256':'0'*64}, {'rescue_sha256':'0'*64},
+                       {'db_now_us':row['expires_at_us'] - operator.FINITE_MINIMUM_US + 1}):
+            with self.subTest(change=change), self.assertRaises(operator.Refused):
+                check(record, dict(head, **change), latest_control=None)
+
+    def test_finite_operator_cli_requires_exact_scope_and_cannot_fall_through(self):
+        with patch.object(operator, '_management') as management, patch.object(operator, 'rollback') as rollback:
+            for args in (['verify-finite-unallocated'], ['verify-finite-unallocated','--bundle','one'],
+                         ['issue-credentials','--run-id',str(uuid4())]):
+                with self.assertRaises(operator.Refused):
+                    operator.main(args)
+            management.assert_not_called()
+            rollback.assert_not_called()
 
     def test_new_bundle_preserves_legacy_original_and_close_sql_uses_each_record_owner(self):
         operator.select_bundle('new-owner')

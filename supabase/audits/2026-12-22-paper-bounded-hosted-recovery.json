@@ -1,0 +1,145 @@
+{
+  "format": "dashboard-paper-hosted-recovery-v2",
+  "observed_local_date": "2026-12-22 MST",
+  "scope": "protocol18_sealed_retained_copies_closed_service",
+  "delivery": {
+    "commit": "5e21ac4c97e29829b49b420c38e9c78fb52ee8a9",
+    "ci_run": 50953498249,
+    "attempts": 2,
+    "passing_jobs": 8,
+    "runtime_commit": "ed11af9e5ac89fdf400b5af95e3fddc2f381e314",
+    "runtime_files": 143,
+    "runtime_sha256": "7a824c170b6d6552328073b71d8fe9d81289bacbce9696101e3b1c59fd6b3cfd",
+    "public_package_bytes": 3037750,
+    "public_package_sha256": "e9a18ad8ea08a390f7ab7e4c951f0365c6973827ffb303fa550e1177069b96e1",
+    "sealed_members": 147,
+    "existing_inputs_reused": 5,
+    "prior_outputs_preserved": 23,
+    "private_inputs_uploaded": 0,
+    "public_uploads": 1,
+    "trials": 1
+  },
+  "limits": {
+    "child_seconds": 900,
+    "parent_seconds": 1050,
+    "recovery_bytes": 134217728,
+    "pages": 4096,
+    "entries": 1024
+  },
+  "verification": {
+    "verified_entries": 423,
+    "accounts": 8,
+    "held_positions": 2,
+    "parent_seconds": 725.62911827676,
+    "child_seconds": 723.0089907292277,
+    "max_recorded_cgroup_peak_bytes": 482648064,
+    "max_health_seconds": 0.06206994131207466,
+    "parent_post_cleanup_sample_verified": true,
+    "model424_terminal_original_equality_checked_by_pinned_driver": true,
+    "resource_recovery_qualified": true,
+    "fresh_native_authentication": false,
+    "mvp_ready": false,
+    "new_start_authorized": false,
+    "profitability_assessed": false
+  },
+  "recovery": {
+    "elapsed_seconds": 719.8230285644531,
+    "fetched_wire_bytes": 100011986,
+    "pages": 208,
+    "replayed_entries": 423
+  },
+  "reads": {
+    "total_bytes": 106134576,
+    "wire_bytes": 102638780,
+    "metadata_bytes": 3495796,
+    "pages": 223,
+    "terminal_gets": 4,
+    "mutation_attempts": 0,
+    "provider_attempts": 0
+  },
+  "health": {
+    "health_samples": 137,
+    "anonymous_status": 401,
+    "max_health_seconds": 0.06206994131207466
+  },
+  "process": {
+    "stdout_bytes": 143090,
+    "stderr_bytes": 0
+  },
+  "cleanup": {
+    "forced_kill": false,
+    "child_created": true,
+    "reaped": true,
+    "group_absent": true,
+    "returncode": 0
+  },
+  "parent": {
+    "ok": true,
+    "automatic_retry": false,
+    "events": 312,
+    "all_seven_originals_verified": true,
+    "input_metadata_unchanged": true,
+    "production_changes": 0
+  },
+  "resources": {
+    "cpu_quota_us": 50000,
+    "cpu_period_us": 100000,
+    "memory_max": 499998720,
+    "swap_max": 0,
+    "memory_peak": 482648064,
+    "oom_kill": 0
+  },
+  "progress": {
+    "progress_frames": 311
+  },
+  "measurement": {
+    "initial_cgroup_peak_bytes": 471416832,
+    "cap_minus_cumulative_peak_bytes": 17350656,
+    "baseline_subtracted": false,
+    "app_pid_cgroup_correlated": false,
+    "cold_cache_proven": false,
+    "standalone_rss_inferred": false
+  },
+  "postcheck": {
+    "deployment": "6de5c84c-e346-4fd8-bbc4-9cb766cc166e",
+    "unchanged_closed_instance": true,
+    "health_status": 200,
+    "test_port_free": true,
+    "native_authority_present": false,
+    "all_eight_remote_hashes_matched": true
+  },
+  "originals": {
+    "hosted-attempt-original.json": {
+      "bytes": 1880,
+      "sha256": "2f83a6ed4029a6814731dff0d85536eaa466f15d8f0dd6910a77d524a7052347"
+    },
+    "hosted-cleanup-original.json": {
+      "bytes": 108,
+      "sha256": "309a1126bc02a9469586d7d7afb0fdbd43c81a3dd2669dc8291d5021decf128e"
+    },
+    "hosted-events-original.json": {
+      "bytes": 143092,
+      "sha256": "37959408be9b7c53f35c853daa8b50350852788c1bc52cc0a8e2cd24432f5a1f"
+    },
+    "hosted-parent-verdict-original.json": {
+      "bytes": 1938,
+      "sha256": "dec59e3827da9b6dfd4965337b9af311d9f25c9d1e68a9362cfaae0b38bddd0b"
+    },
+    "hosted-process-original.json": {
+      "bytes": 736,
+      "sha256": "93a5a47b975275c4443d09ae1091fa3e88addcc2c7acc46526a3b7e90b265e50"
+    },
+    "hosted-samples-original.json": {
+      "bytes": 6958,
+      "sha256": "a5c95046039067da0c4e642a86fcd56336fd84cd837fe32e5452ece859eba5ba"
+    },
+    "hosted-stderr-private.bin": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "hosted-stdout-private.bin": {
+      "bytes": 143090,
+      "sha256": "55624770773aae3ce5497785170392db2d3d3457a37702eb44d231bdc50632b9"
+    }
+  }
+}

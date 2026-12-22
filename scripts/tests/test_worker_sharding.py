@@ -88,15 +88,15 @@ class WorkerShardingTests(unittest.TestCase):
                  'tests.postgres.test_lifecycle_adversarial': 4}
         self.assert_native_rebalance(previous, moved, {
             'tests.postgres.test_source_transition': 30,
-            'tests.postgres.test_prospective_closing': 19,
+            'tests.postgres.test_prospective_closing': 22,
             'tests.postgres.test_lifecycle_adversarial': 11,
-        }, {1: 109, 2: 193, 3: 232, 4: 249})
+        }, {1: 109, 2: 193, 3: 235, 4: 249})
 
     def test_sql4_rebalance_moves_only_the_two_complete_fixtures(self):
         numeric = 'tests.postgres.test_numeric_wire'
         canonical = 'tests.postgres.test_canonical_v5'
         self.assert_native_rebalance({numeric: 4, canonical: 4}, {numeric: 1, canonical: 2},
-                                     {numeric: 11, canonical: 31}, {1: 98, 2: 121, 3: 243, 4: 321})
+                                     {numeric: 11, canonical: 31}, {1: 98, 2: 121, 3: 243, 4: 324})
 
     def assert_native_rebalance(self, previous, moved, occurrences, before_counts):
         original = tuple(worker.flatten_tests(worker.discover_suite('postgres')))
@@ -108,7 +108,8 @@ class WorkerShardingTests(unittest.TestCase):
             unittest.TestSuite(original), 'postgres')
         self.assertEqual(before_tests, after_tests)
         self.assertEqual(after_tests, original)
-        self.assertEqual(len(original), 783)
+        # 783 previous occurrences plus the three protocol 18 finite-session cases.
+        self.assertEqual(len(original), 786)
         self.assertEqual(before_coverage['baseline_repeated_ids'], 54)
         self.assertEqual(after_coverage['baseline_repeated_ids'], 54)
         self.assertEqual(worker.POSTGRES_SHARDS, (1, 2, 3, 4))
@@ -116,7 +117,7 @@ class WorkerShardingTests(unittest.TestCase):
         original_ids = Counter(test.id() for test in original)
         for shards in (before_shards, after_shards):
             self.assertEqual(Counter(index for indices in shards.values() for index in indices),
-                             Counter(range(783)))
+                             Counter(range(len(original))))
             self.assertEqual(Counter(original[index].id() for indices in shards.values() for index in indices),
                              original_ids)
         self.assertEqual(Counter(test.__class__.__module__ for test in original
@@ -131,11 +132,11 @@ class WorkerShardingTests(unittest.TestCase):
             if module in moved:
                 self.assertEqual(before[index], previous[module])
         for shard, indices in after_shards.items():
-            self.assertEqual(indices, tuple(index for index in range(783) if after[index] == shard))
+            self.assertEqual(indices, tuple(index for index in range(len(original)) if after[index] == shard))
         self.assertEqual({shard: len(indices) for shard, indices in before_shards.items()},
                          before_counts)
         self.assertEqual({shard: len(indices) for shard, indices in after_shards.items()},
-                         {1: 109, 2: 152, 3: 243, 4: 279})
+                         {1: 109, 2: 152, 3: 243, 4: 282})
 
     def test_new_cooperative_modules_move_whole_without_changing_actual_discovery(self):
         moved = {'tests.test_cooperative_model_runtime': 3,

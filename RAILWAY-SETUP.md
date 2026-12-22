@@ -1,14 +1,20 @@
 # Dashboard-only Railway setup and remaining acceptance
 
-## December 21 closed-worker recovery preparation
+## December 22 closed-worker recovery passed
 
-The [public delivery and one-trial review](services/vonneumann/research/paper-hosted-recovery-20261221/README.md)
-bind the 143-file runtime, four test and manifest files, three old inventories
-and an exclusive new attempt directory. The offline checks passed. Reverify
-the delivery CI and obtain specific approval for the new upload and one trial.
-Keep the existing worker closed. Require all five prior inputs in place, all
-23 prior outputs unchanged, and the same deployment, source, instance, closed
-mode and limits before proceeding. No new private upload is included.
+[The single approved attempt](services/vonneumann/research/paper-hosted-recovery-20261221/HOSTED-RESULT.md)
+finished successfully on closed deployment `6de5c84c-e346-4fd8-bbc4-9cb766cc166e`.
+The candidate ran from the sealed temporary tree. The production process stayed
+on the 142-file maintenance source. Preserve the temporary evidence and all
+existing resource limits. The cumulative cgroup peak was within 16.55 MiB of
+the cap. No restart or credential change is needed for this completed test.
+
+Keep the public worker closed. The [supervised finite plan](PAPER-FINITE-SESSION-PLAN-2026-12-19.md)
+allows protocol 18 acceptance before continuous checkpoint work. It still
+requires a separately issued finite role, metadata-only authentication, an
+explicit first run allocation, hosted recovery and owner checks. Do not
+reuse the expired pilot or count the isolated tests as hosted acceptance.
+The older entries below are historical.
 
 ## December 20 native Linux comparison
 

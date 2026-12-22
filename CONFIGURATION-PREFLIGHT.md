@@ -1,17 +1,20 @@
 # Dashboard configuration and access preflight
 
-## December 21 bounded recovery package
+## December 22 closed-worker recovery and finite scope
 
-The [offline package](services/vonneumann/research/paper-hosted-recovery-20261221/README.md)
-reproduces the 143-file worker from `ed11af9` and adds four test and manifest
-files. Its delivery and the earlier runtime have separate CI revisions. The
-local review rehashed the three earlier output inventories, including all 23
-original files. No private data or service credentials are packaged.
-The Railway identity and deployment metadata matched the pinned target.
-Fresh in-container checks and explicit approval for the new file and single
-trial remain necessary. Keep the earlier failure and closed maintenance state
-in force. No new deployment, configuration, key or database change is required
-for this preparation.
+[The bounded trial passed](services/vonneumann/research/paper-hosted-recovery-20261221/HOSTED-RESULT.md).
+The reviewed public transfer and the one attempt are complete. The worker is
+still closed on the same deployment. Eight new private receipts match the
+remote lengths and hashes. Their browser downloads and the private local copies
+have mode 0600. Preserve the earlier 23 outputs and the five sealed inputs.
+
+The operator's `verify-finite-unallocated` action is a read-only management
+check for a separately issued, unrenewed bundle. It uses the exact confirmed
+owner, expected run, original role OID, role and binding deadlines, protocol
+18 body and the database clock. It makes no native calls. Check again after
+transport sampling. A success does not verify native login or authorize a
+first head request. No new production credential has been issued in this step.
+See the [finite contract](PAPER-FINITE-SESSION-PLAN-2026-12-19.md) for the order.
 
 ## December 20 native Linux measurement
 

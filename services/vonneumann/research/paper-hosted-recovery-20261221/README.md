@@ -1,10 +1,10 @@
 # Bounded hosted recovery delivery | December 21, 2026
 
-**Offline preparation passed. The hosted gate is open.** The most recent
-[actual-host measurement](../paper-cooperative-hosted-quota-20261219/HOSTED-ATTEMPT01-NEGATIVE-2026-12-20.md)
-exceeded the child deadline. Keep the worker in closed maintenance. The former
-one-use permissions are spent. This directory grants no permission to run code
-on Railway, write to the database or start the paper pilot.
+**December 22 update.** The [approved trial passed](HOSTED-RESULT.md).
+The operator used the public upload and one attempt. Preserve the prior
+[negative result](../paper-cooperative-hosted-quota-20261219/HOSTED-ATTEMPT01-NEGATIVE-2026-12-20.md)
+and its originals. Keep the existing maintenance worker closed. The procedure
+below records the consumed authorization and gives no permission to repeat it.
 
 ## What was reviewed
 
@@ -54,7 +54,7 @@ the reviewed file in a sibling `incoming` directory. It has no network,
 upload or launch action. Verify the manifest and all helper hashes again
 before any authorized transfer. A new package requires a new review.
 
-## Future one-shot operation
+## Completed one-shot procedure
 
 1. Obtain specific approval for this exact upload and one trial. Verify all
    eight checks for the delivery commit. Recheck the project, workspace,

@@ -1,10 +1,47 @@
 # Finite supervised paper MVP — December 19, 2026
 
-The user selected finite supervised sessions before unattended operation. This
-is a prepared operating contract. It does not mark recovery as passed, issue
-authority, deploy a collecting worker or start a run.
+## December 22 progress
 
-## Proposed first successor session
+The [closed Railway trial](services/vonneumann/research/paper-hosted-recovery-20261221/HOSTED-RESULT.md) passed on retained copies.
+Read-only preflight confirmed the exact Supabase project and organization,
+protocol 18 function, security checks and selected app owner. The public worker
+is still closed. No new credentials or run were created.
+
+1. Obtain approval for a distinct finite database login and binding. Verify the
+   project, owner, protocol and rollback. Prepare a private bundle just before
+   issuance. Reconcile any uncertain submission against the same original.
+   The inverse disables that exact login, removes its password and expires its
+   binding after rechecking identity. Never reuse or renew the previous run.
+2. Run `verify-finite-unallocated` in the [operator](scripts/dashboard-paper-v6.py)
+   with the exact bundle, owner ID and new run ID. It requires an issued original
+   with no renewals. It checks both deadlines, role OID, binding, privileges,
+   owner and absence of the run through read-only management queries. It does
+   not save credential status, dispatch a native request or authorize Start.
+3. Independently qualify the hosted connection in three bounded TLS/SCRAM
+   metadata samples with read-only transactions. Then verify absence of the
+   run again. The dedicated hosted sampler still needs implementation and review.
+4. Separately approve the first native head request. It allocates and locks
+   the run. Pass the authenticated journal head and the latest control to
+   `finite_empty_head_window`. Require an empty open head, 512 accounted bytes,
+   intact reserves, no rescue, no control and a fresh database timestamp.
+   The helper only evaluates supplied evidence. The two getters use separate
+   transactions. Recheck before Start and preserve native admission checks.
+5. Complete the hosted service, interruption, holdings, owner and rollback checks
+   before a real paper session. Use distinct simulated capital for the successor.
+
+Allow one minute for alignment with the next observation bucket. The minimum
+checked window is **59,580 seconds (16 h 33 min)**, consisting of 915 warmup
+minutes, 60 evaluation minutes, 900 seconds for recovery, 120 seconds for
+closing and the 60-second margin. The guard accepts equality and refuses one
+microsecond less, a changed expiry or more than seven days remaining.
+
+In isolated PostgreSQL 17, expiration during a run lock wait prevented a new
+control. A Stop admitted before expiry could commit afterward with its original
+ID and phase `closing`. No terminal bundle had been applied. A new native read
+was refused. Report this as pending and require reconciliation. An applied Stop
+needs terminal evidence. Owner archive access uses separate JWT authorization.
+
+## First supervised successor session
 
 Use the existing protocol18, two integer EMA genes and **existing seven-day
 credential preparation contract**. Declare the exact absolute native UTC expiry
@@ -13,7 +50,7 @@ Start, verify the effective deadline is the minimum of role and binding expiry,
 compare it with the native database clock, and retain the actual remaining
 window. Require that observed remaining window to be positive and no more than
 seven days, and enough for the 975-minute minimum plus the 1,020-second
-recovery/closing reserve and a declared alignment margin. This is an allowance,
+recovery/closing reserve and the 60-second alignment margin. This is an allowance,
 not a promise of successful observation coverage. If it does not match the
 declared finite plan, stop before activation;
 do not rewrite the private original or infer a new deadline from browser time.
