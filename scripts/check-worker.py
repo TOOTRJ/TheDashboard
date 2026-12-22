@@ -66,7 +66,11 @@ POSTGRES_HEAVY_MODULE_SHARDS = {
     "tests.postgres.test_allocation_control_v3": 3,
     "tests.postgres.test_assessment_transition": 1,
     "tests.postgres.test_locked_checkpoint": 1,
-    "tests.postgres.test_numeric_wire": 4,
+    # In run 50946529302 SQL4 reached occurrence 305/321 at the 2400s
+    # deadline. SQL1 and SQL2 used 1063s and 1420s. Numeric wire and
+    # canonical v5 took roughly 229s and 172s on that runner. Keep their
+    # repeated fixture segments together and preserve the original order.
+    "tests.postgres.test_numeric_wire": 1,
     "tests.postgres.test_checkpoint_reference": 1,
     "tests.postgres.test_command_adapter": 1,
     "tests.postgres.test_decimal_lineage_contract": 1,
@@ -107,7 +111,7 @@ POSTGRES_HEAVY_MODULE_SHARDS = {
     "tests.postgres.test_session_auth": 4,
     "tests.postgres.test_native_issuer": 4,
     "tests.postgres.test_native_operator": 4,
-    "tests.postgres.test_canonical_v5": 4,
+    "tests.postgres.test_canonical_v5": 2,
     "tests.postgres.test_forward_cutover": 4,
     "tests.postgres.test_paper_service": 4,
     "tests.postgres.test_provider_contract": 4,
