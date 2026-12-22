@@ -17,7 +17,7 @@ HERE = Path(__file__).resolve().parent
 WORKER = HERE.parents[1]
 FROZEN = HERE.parent/'paper-cooperative-hosted-quota-20261219'
 DIAGNOSTICS = HERE.parent/'paper-recovery-profile-20261220'
-MANIFEST = '54aa7bac77925ce840ef441f65f9ba390382f60a7bc4286fa6e17bc05f9295b4'
+MANIFEST = '604bfaf4bc481011d437a5e172c8734757d4f76c0ee22c362760747829927293'
 PACKAGE = 'candidate-public-package.json'
 CHILD = {'PATH': os.defpath, 'LANG': 'C.UTF-8', 'PYTHON_DOTENV_DISABLED': '1', 'VN_DOTENV_DISABLED': '1'}
 

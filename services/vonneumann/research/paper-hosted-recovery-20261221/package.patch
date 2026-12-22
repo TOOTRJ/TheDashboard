@@ -446,6 +446,15 @@
 
 --- a/test_candidate_package.py
 +++ b/test_candidate_package.py
+@@ -20,7 +20,7 @@
+ class Fixture:
+     """142 tiny inert old members and the single new path, under an owned temp."""
+     def __enter__(self):
+-        self.temp=tempfile.TemporaryDirectory(prefix='dashboard-candidate-package-guard-',dir='/private/tmp')
++        self.temp=tempfile.TemporaryDirectory(prefix='dashboard-candidate-package-guard-',dir=HERE.parent)
+         self.root=Path(self.temp.name);self.worker=self.root/'worker';self.harness=self.root/'harness'
+         self.worker.mkdir();self.harness.mkdir();self.legacy=self.root/'old.json'
+         old_paths=sorted([*b.REQUIRED,*[f'vonneumann/module{index:03}.py' for index in range(136)]])
 @@ -35,7 +35,7 @@
               'requirements':{f'package{i}':'1.0' for i in range(51)},'runtime_sha256':b.sha(b.canonical(records))}
          self.legacy.write_bytes(b.canonical(old))
@@ -468,6 +477,15 @@
              self.assertEqual(package['manifest_sha256'],b.sha(outputs['package-manifest.json']))
              self.assertEqual(b.canonical(manifest),outputs['package-manifest.json'])
              current=json.loads(outputs['runtime-manifest.json'])
+@@ -155,7 +155,7 @@
+         with self.assertRaises(b.Refused):b.strict_json(b'{"a":1,"a":2}',100)
+         with self.assertRaises(b.Refused):b.strict_json(b'{"a":NaN}',100)
+         with self.assertRaises(b.Refused):b.strict_json(b'{ "a": 1 }',100,canonical_required=True)
+-        with tempfile.TemporaryDirectory(prefix='dashboard-package-write-guard-',dir='/private/tmp') as directory:
++        with tempfile.TemporaryDirectory(prefix='dashboard-package-write-guard-',dir=HERE.parent) as directory:
+             path=Path(directory)/'public.json';b.save_new(path,b'{}')
+             self.assertEqual(path.stat().st_mode&0o777,0o600)
+             with self.assertRaises(FileExistsError):b.save_new(path,b'changed')
 --- a/test_hosted_operator.py
 +++ b/test_hosted_operator.py
 @@ -18,6 +18,26 @@
